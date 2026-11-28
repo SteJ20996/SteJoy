@@ -1104,6 +1104,12 @@ html.demo #soulring::before, html.demo #soulring::after, html.demo #soulring .st
 .next-card h3 { margin: 2px 0 4px; font-size: 18px; }
 .next-card p { margin: 0; font-size: 14px; line-height: 1.6; }
 .next-card .next-at { margin-top: 4px; color: var(--red-2); }
+
+.next-card .next-chk { list-style: none; margin: 6px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 14px; line-height: 1.5; }
+.next-card .next-chk li { position: relative; padding-left: 22px; margin: 0; }
+.next-card .next-chk li::before { content: ''; position: absolute; left: 0; top: .2em; width: 13px; height: 13px; border: 1.5px solid var(--ink-2); border-radius: 2px; background: rgba(255,255,255,.4); }
+.next-card .next-chk li.on { color: var(--ink-2); }
+.next-card .next-chk li.on::after { content: ''; position: absolute; left: 5px; top: .05em; width: 5px; height: 11px; border: solid var(--red); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); }
 .next-card .next-help { margin-top: 6px; padding: 1px 10px; font-size: 13px; }
 #pause .pause-sound { align-items: center; gap: 10px; } #pause .pause-sound .lab { font-size: 14px; }   
 #pause .seg { display: inline-flex; gap: 2px; padding: 2px; border: 2px solid var(--ink); border-radius: 999px; }
@@ -1319,6 +1325,7 @@ html.rot #keyset .panel { display: flex; flex-direction: column; padding: 8px 14
     <div class="row ks-setrow"><div class="seg" id="ks-kind"><button type="button" data-kind="kb" data-en="Keyboard" data-ja="キーボード">電腦</button><button type="button" data-kind="pad" data-en="Gamepad" data-ja="ゲームパッド">手柄</button></div><div class="seg" id="ks-sets"></div><button id="ks-rename" type="button" class="ghost small" data-en="Rename" data-ja="名前を変える">改名</button><span id="ks-namebox" class="namebox hidden"><input id="ks-setname" type="text" maxlength="12" autocomplete="off" spellcheck="false" data-noconv><button id="ks-name-ok" type="button" class="small" data-en="OK" data-ja="決定">好</button><button id="ks-name-no" type="button" class="ghost small" data-en="Cancel" data-ja="やめる">不改</button></span></div>
     <p id="ks-how" class="dim small ks-how" data-en="Click an action, then press its new key. If that key belongs to another action, the two swap. Esc, Enter, Space, Tab, the arrows and the number keys stay as they are (the arrows still walk). The keys written in the help and hints follow your choice. “Rename” gives this set a name of your own (up to 12 characters)." data-ja="動作をクリックし、新しいキーを押す。そのキーがほかの動作のものなら、二つが入れ替わる。Esc・Enter・スペース・Tab・矢印・数字キーはそのまま（矢印でも歩ける）。説明やヒントに書かれたキーも合わせて変わる。「名前を変える」でこのセットに名前をつけられる（12 文字まで）。">點一個動作，再按新的鍵；那顆鍵原本是別的動作的，兩個就對調。Esc、Enter、空白鍵、Tab、方向鍵、數字鍵不改（方向鍵照舊能走）。說明、提示裡寫的鍵跟著換。按「改名」可以給這一套取名字（十二字以內）。</p>
     <p id="ks-how-pad" class="dim small ks-how hidden" data-en="Click an action (or choose it on the gamepad), then press its new button on the gamepad. If that button belongs to another action, the two swap. The pause button, the d-pad and the two sticks stay as they are. In panels, “press” and “back” move with the buttons; the buttons written in the help and hints follow your choice. Five sets, the same five as the gamepad’s in “Arrange the screen”." data-ja="動作をクリック（ゲームパッドで選んでもいい）してから、ゲームパッドで新しいボタンを押す。そのボタンがほかの動作のものなら、二つが入れ替わる。一時停止のボタン・十字キー・二本のスティックはそのまま。パネルの「決定」「戻る」もボタンについて移り、説明やヒントに書かれたボタンも合わせて変わる。五セット、「画面の配置」のゲームパッド五セットと同じ。">點一個動作（用手柄選也行），再在手柄上按新的那顆；那顆原本是別的動作的，兩個就對調。暫停那顆、十字鍵、兩根搖桿不改。面板裡的「按下」「返回」跟著鍵走，說明、提示裡寫的手柄鍵也跟著換。五套，跟「調整介面」手柄那五套是同一套。</p>
+    <p id="ks-steam" class="dim small ks-how hidden" data-en="Playing through Steam, you can also remap in Steam’s own controller settings. Changes made in both places stack, so pick one." data-ja="Steam で遊ぶときは、Steam 自身のコントローラー設定でも変えられる。両方で変えると重なるので、どちらか一方で。">在 Steam 裡玩，也可以用 Steam 自己的手柄設定改鍵；兩邊都改會疊在一起，挑一邊改就好。</p>
     <div id="ks-list" class="ks-list"></div>
     <p id="ks-note" class="ks-note" aria-live="polite"></p>
     <div class="row"><button id="ks-reset" class="ghost" data-en="Reset this set" data-ja="このセットを元に戻す">還原這一套</button><button id="ks-close" data-en="Close" data-ja="閉じる">合上</button></div>
@@ -2718,7 +2725,7 @@ html.rot #keyset .panel { display: flex; flex-direction: column; padding: 8px 14
   function render() {
     const box = $('ks-list'); if (!box) return; const o = store(); if (!o) return; const pad = S.kind === 'pad', b = o[S.kind];
     const kd = $('ks-kind'); if (kd) kd.querySelectorAll('button').forEach(x => x.classList.toggle('on', x.dataset.kind === S.kind));    
-    { const hk = $('ks-how'), hp = $('ks-how-pad'); if (hk) hk.classList.toggle('hidden', pad); if (hp) hp.classList.toggle('hidden', !pad); }
+    { const hk = $('ks-how'), hp = $('ks-how-pad'); if (hk) hk.classList.toggle('hidden', pad); if (hp) hp.classList.toggle('hidden', !pad); const st = $('ks-steam'); if (st) st.classList.toggle('hidden', !(pad && window.XIEYI_STEAM)); }    
     const L = LAY(), segs = $('ks-sets'); if (segs) segs.innerHTML = b.sets.map((s, i) => '<button type="button" data-i="' + i + '"' + (i === b.cur ? ' class="on"' : '') + '>' + (L && L.setHtml ? L.setHtml(s, i) : esc(s.name || String(i + 1))) + '</button>').join('');
     if (pad) {
       const M = pmap();
@@ -12168,7 +12175,7 @@ window.HELP_GIST = {
   const newGid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
    
    
-  const GAME_VER = 'v0.9.163';    
+  const GAME_VER = 'v0.9.164';    
    
   const SAVE_V = 6, saveV = (s) => s.v === 5 || s.v === 6;
    
@@ -12802,6 +12809,9 @@ window.HELP_GIST = {
       this.toss = null;    
       this.takeAsk = null; this.takeOk = false;    
       this.spawn = this.world.findSpawn();
+       
+       
+      this.homeMass = null; if (G.GEN >= 3) { const hm = G.masses(this.seed).list.find(m => m.home), sm = hm ? null : G.massAt(this.spawn.x, this.spawn.y, this.seed); this.homeMass = hm ? hm.id : sm ? sm.id : null; }
       this.azure = G.azureAt(seed);    
       { const tz = G.zones(seed).find(z => z.id === ""); this.tigerAt = { x: tz.x, y: tz.y }; }    
       { const bz = G.zones(seed).find(z => z.id === ""); this.birdAt = { x: bz.x, y: bz.y }; }     
@@ -13795,7 +13805,7 @@ window.HELP_GIST = {
       { const z = G.zoneAt(p.x, p.y, this.seed), wet = z && (z.type === 'deep' || z.type === 'lake'), onLand = !p.sailing && !p.swimming && td.kind !== 'water';    
         if (z && !(p.zones || {})[z.id] && (wet ? Math.hypot(p.x - z.x, p.y - z.y) <= z.r : onLand)) this.enterZone(z);
         if (onLand && !(z && !wet)) {
-          if (G.GEN >= 3) { const m = G.massAt(p.x, p.y, this.seed); if (m && !m.home && !p.ashore) p.ashore = 1;     if (m && m.area > G.MASS_MIN && !m.home && !m.zone && !(p.masses || {})[m.id]) this.landMass(m); }    
+          if (G.GEN >= 3) { const m = G.massAt(p.x, p.y, this.seed); if (m && !this.isHome(m) && !p.ashore) p.ashore = 1;     if (m && m.area > G.MASS_MIN && !this.isHome(m) && !m.zone && !(p.masses || {})[m.id]) this.landMass(m); }    
           else { const isl = G.isleOf(p.x, p.y, this.seed); if (isl && !(p.isles || {})[isl.id]) this.landIsle(isl); } }
         if (G.GEN >= 3) this.netGates(); }
       this.purseAcc = (this.purseAcc || 0) + dt; if (this.purseAcc >= 1) { this.purseAcc = 0; this.purseTick(); this.tossTick(); }    
@@ -18455,6 +18465,7 @@ window.HELP_GIST = {
       this.toast(tr((z.type === 'deep' || z.type === 'lake' ? '到了' : '登上') + z.name, (z.type === 'deep' || z.type === 'lake' ? 'Reached ' : 'Landed on ') + tn(z.name), tn(z.name) + (z.type === 'deep' || z.type === 'lake' ? 'に着いた' : 'に上陸した')), tr(ZONE_TEXT[z.id][0], EN.full(z.name) + ' — ' + ZONE_TEXT[z.id][1], EN.full(z.name) + '——' + ZONE_TEXT[z.id][2]) + (gain > 0 ? tr(' 膽氣 +', ' Courage +', ' 胆力 +') + fmt(this.shown('isle', gain)) + tr('。', '.', '。') : '') + this.gateNews(gt), 8000); SFX.learn();
     }
      
+    isHome(m) { return !!m && (m.home || m.id === this.homeMass); }    
     landMass(m) {         
       const p = this.player; p.masses = p.masses || {}; p.masses[m.id] = 1; p.massOrder = p.massOrder || []; if (p.massOrder.indexOf(m.id) < 0) p.massOrder.push(m.id);    
       const n = p.massOrder.length, rg = G.regionAt(p.x, p.y, this.seed);    
@@ -18633,7 +18644,7 @@ window.HELP_GIST = {
       if (this.inCun(p.x, p.y)) return tn('村') + ' · ' + bio;    
       if (this.northSea(p.x, p.y) && DB[this.world.get(p.x, p.y)].kind === 'water') return tn("") + ' · ' + bio;    
       if (this.southSea(p.x, p.y) && DB[this.world.get(p.x, p.y)].kind === 'water') return tn("") + ' · ' + bio;    
-      if (G.GEN >= 3) { const m = G.massAt(p.x, p.y, this.seed), rg = G.isleOf(p.x, p.y, this.seed); if (m && m.area > G.MASS_MIN && !m.home && !m.zone) return tn(this.massName(m.id)) + ' · ' + (rg ? tn(rg.name) + ' · ' : '') + bio; return (G.skerryOf(p.x, p.y, this.seed) ? tn("") + ' · ' : '') + bio; }
+      if (G.GEN >= 3) { const m = G.massAt(p.x, p.y, this.seed), rg = G.isleOf(p.x, p.y, this.seed); if (m && m.area > G.MASS_MIN && !this.isHome(m) && !m.zone) return tn(this.massName(m.id)) + ' · ' + (rg ? tn(rg.name) + ' · ' : '') + bio; return (G.skerryOf(p.x, p.y, this.seed) ? tn("") + ' · ' : '') + bio; }
       const isl = G.isleOf(p.x, p.y, this.seed), sk = isl ? null : G.skerryOf(p.x, p.y, this.seed); return (isl ? tn(isl.name) + ' · ' : sk ? tn("") + ' · ' : '') + bio;
     }
     discover(pl) {
@@ -18970,7 +18981,15 @@ window.HELP_GIST = {
         t: tr('砌一座灶', 'Build a stove', 'かまどを築く'),
         d: tr('石六塊在製作欄做一座灶，放在地上，選中木面向它按 F 添柴生火：烤吃的，冷了在火邊取暖。', 'Six stones make a stove in the craft panel. Set it down, then face it with wood selected and press F to light it: grill your food, and warm yourself by it when you are cold.', '石六つで製作からかまどを作り、地面に置く。木を選んで向き合い F で薪をくべて火を起こす：食べ物を焼き、寒ければ火のそばで温まる。') });
       const near = !pastGhost && left <= 2, light = w.lamps.size > 0 || hat;
-      if (!pastGhost && left <= 3) add({ id: 'ghost', cat: 'live', w: left <= 1 ? 95 : 78, help: '魄',
+       
+      const hr = (p.bed && w.roomBy(p.bed.x, p.bed.y)) || this.roomHere(), hs = this.shelterOf(hr), gr = this.diff.ghostRoom || 0;
+      const chk = [
+        { ok: w.lamps.size > 0 || this.count('火把') > 0, t: tr('一盞燈或火把', 'A lamp or a torch', '灯か松明') },
+        { ok: hat, t: tr('戴上燈帽', 'A lamp hat on', '灯帽をかぶる') },
+        room ? { ok: !!(hs && hs.ghost), t: tr('擋得住魄的屋（' + gr + ' 格以內' + (hs && !hs.ghost ? '，現在 ' + hs.n + ' 格' : '') + '）', 'A hut that keeps wraiths out (' + gr + ' tiles or fewer' + (hs && !hs.ghost ? '; now ' + hs.n : '') + ')', '魄の入れない小屋（' + gr + ' マス以内' + (hs && !hs.ghost ? '、いま ' + hs.n + ' マス' : '') + '）') }
+          : { ok: !!(hs && hs.beast), t: tr('擋得住獸的屋（這個難度磚擋不住魄，靠光）', 'A hut that keeps beasts out (on this difficulty bricks don’t stop wraiths; light does)', '獣の入れない小屋（この難易度では煉瓦で魄は防げない。頼りは光）') },
+      ], ready = chk.every(c => c.ok);
+      if (!pastGhost && left <= 3) add({ id: 'ghost', cat: 'live', w: ready ? (left <= 0 ? 60 : 30) : left <= 1 ? 95 : 78, help: '魄', chk,
         t: left <= 0 ? tr('今夜魄會來', 'Wraiths come tonight', '今夜は魄が来る') : tr('準備第 ' + ghost + ' 夜', 'Get ready for night ' + ghost, ghost + ' 夜目に備える'),
         d: tr('第 ' + ghost + ' 夜起，夜裡有魄：怕光、會穿磚。地上的燈三格內魄就煙滅；戴燈帽（麻布二、蠟燭一）或拿著火把，魄只在六格外徘徊，隔一陣撲一次，手上的火把還會被吹熄（燈帽吹不熄）。' + (room ? '睡在夠小的屋子裡最穩。' : '這個難度屋子擋不住魄：屋裡、門口都要點燈。'), 'From night ' + ghost + ' wraiths come out after dark: they fear light and pass through bricks. A lamp on the ground destroys any wraith within three tiles; wear a lamp hat (two hemp cloth, one candle) or hold a torch and they hover six tiles off, lunging now and then — and they can blow out a hand-held torch (not the lamp hat).' + (room ? ' Sleeping in a small enough hut is safest.' : ' On this difficulty huts don’t keep wraiths out: light lamps inside and at the door.'), ghost + ' 夜目から夜に魄が出る：光を嫌い、煉瓦をすり抜ける。地面の灯から三マス以内なら魄は消える。灯の帽子（麻布二・蝋燭一）をかぶるか松明を持てば、魄は六マス先をうろつき、ときどき飛びかかってくる。手に持った松明は吹き消されることもある（灯の帽子は消えない）。' + (room ? '十分に小さな小屋で眠るのがいちばん確か。' : 'この難易度では小屋は魄を防げない。中にも戸口にも灯を置こう。')) });
       if (!light) add({ id: 'lamp', cat: 'live', w: near ? 90 : L < SHIP_LEVEL ? 52 : 21, help: '魄',
@@ -19075,6 +19094,7 @@ window.HELP_GIST = {
       list.innerHTML = pick.map((o, i) => {
         const hi = this.helpIndexOf(o.help), lab = o.cat === 'side' ? labs[2] : i === 0 ? labs[0] : labs[1];    
         return '<div class="next-card' + (i ? '' : ' next-top') + '" data-id="' + o.id + '"><small class="next-lab">' + lab + '</small><h3>' + esc(o.t) + '</h3><p>' + esc(o.d) + '</p>'
+          + (o.chk ? '<ul class="next-chk">' + o.chk.map(c => '<li' + (c.ok ? ' class="on"' : '') + '>' + esc(c.t) + '</li>').join('') + '</ul>' : '')    
           + (o.at ? '<p class="next-at">' + esc(o.at) + '</p>' : '')
           + (hi >= 0 ? '<button class="ghost next-help" data-hi="' + hi + '">' + tr('生存之道裡細看', 'More in The Way to Survive', '生存の道でくわしく') + '</button>' : '') + '</div>';
       }).join('') || '<p class="dim">' + tr('眼下沒有特別要做的事。', 'Nothing in particular calls for you right now.', 'いまは特にやるべきことはない。') + '</p>';
