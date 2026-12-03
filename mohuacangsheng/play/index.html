@@ -4906,7 +4906,9 @@ html.rot #warn.tag > .panel > p:not(.dim) { font-size: 14px; line-height: 1.55; 
   function biomeNameEn(ch) { return BIOME_EN[ch] || (DB[ch] && DB[ch].en) || ch; }
 
   RECIPES.forEach(r => { r.cat = '材料'; for (const c in CAT_OF) if (CAT_OF[c].indexOf(r.id) >= 0) r.cat = c; });
-  root.G = { STELES, NAME_EN, ZONE_NAME_EN, HEAD_EN, TAIL_EN, biomeNameEn, TOOL_EN, DB_EN, ITEM_EN, wildPlant, PLANT_CLEAR, PLUCK_TERMS, ZHE_REST, TEA_REST, TEA_YIELD, WORM_TERMS, WORM_P, WORM_FIND, SILK, TEA_T, TEA_STA, QIN_NOTES, QIN_HZ, QIN_TUNES, QIN_SAN, QIN_SAN_DAY, QIN_SILK, QIN_TUNE_SAN, FESTS, FEST_SAN, FEST_FOOD_SAN, RACE_R, RACE_HIT, LANTERN_N, LANTERN_R, HIGH_R, HIGH_N, CRACKER_R, XIE_LINES, XIE_SEALS, DEFENSE, STROKES, KILN, PLAQUES, WILD_MIX, WILD_CELL, CROPS, POT, HARMONY_T, HARMONY_K, CROP_HOLD, CROP_FROST, FERT_MAX, FERT_REST, FERT_FALLOW, FERT_WILD, FERT_HOED, wildCrop, FISH, MEALS, FISH_MEAL_T, MEAL_CUT, dryAt, DRY_KINDS, natTile, contTheta, contLand, CONT_IRON, namePools, NAME_LIST, regionAt, siteAt, masses, massAt, gateNet, REGION_NAMES, CONT_LAND, MASS_CELL, get MASS_MIN() { return MASS_MIN; }, HOME_SEA, get GATE_LAND_MIN() { return GATE_LAND_MIN; }, get GATE_LAND_MAX() { return GATE_LAND_MAX; }, get GATE_SEA_MIN() { return GATE_SEA_MIN; }, get GATE_SEA_MAX() { return GATE_SEA_MAX; }, GATE_RING, GATE_RING_MAX, zoneTerr, setGen, get GEN() { return GEN; }, get PAPER_NOW() { return PAPER[GEN] || 1; }, GEN_DEMO, GEN_DEMO_OLD, GEN_NEW, GEN_KEEP, demoIsle, DEMO_SWAP, DEMO_ISLE, DEMO_RECIPES, DEMO_NOT, ISLE_R2, skerryAt, skerryOf, skerries, SKERRY_CELL, SKERRY_R, SKERRY_SHOAL, SKERRY_GAP, SKERRY_EDGE, SKERRY_KINDS, reefs, REEF_RING, REEF_AREA, REEF_MIN, REEF_MAX, REEF_GAP, stelePaths, isleWell, INK, DB, ITEMS, TOOL_NAMES, RECIPES, CRAFT_CATS, CRAFT_CATS_EN, COOK, item, baseTile, fields, islet, stelePlan, placePlan, PLACES, biomeName, ISLAND_R, SEA_EDGE, SHIPS, oldTile, get WORLD_R() { return WORLD_R; }, PAPER_K, HOME_BOX, HOME_R, HOME_K, isleAt, isleOf, isles, get ISLE_CELL() { return ISLE_CELL; }, ISLE_NAMES, azureAt, zones, zoneAt, ZONE_DEFS };
+   
+  const RIFT = { 3: [[0, 0], [1, 0], [2, 1]], 7: [[0, 0], [1, 0], [2, 1], [3, 1], [4, 1], [5, 1], [6, 2]] }, RIFT_N = 7;
+  root.G = { RIFT, RIFT_N, STELES, NAME_EN, ZONE_NAME_EN, HEAD_EN, TAIL_EN, biomeNameEn, TOOL_EN, DB_EN, ITEM_EN, wildPlant, PLANT_CLEAR, PLUCK_TERMS, ZHE_REST, TEA_REST, TEA_YIELD, WORM_TERMS, WORM_P, WORM_FIND, SILK, TEA_T, TEA_STA, QIN_NOTES, QIN_HZ, QIN_TUNES, QIN_SAN, QIN_SAN_DAY, QIN_SILK, QIN_TUNE_SAN, FESTS, FEST_SAN, FEST_FOOD_SAN, RACE_R, RACE_HIT, LANTERN_N, LANTERN_R, HIGH_R, HIGH_N, CRACKER_R, XIE_LINES, XIE_SEALS, DEFENSE, STROKES, KILN, PLAQUES, WILD_MIX, WILD_CELL, CROPS, POT, HARMONY_T, HARMONY_K, CROP_HOLD, CROP_FROST, FERT_MAX, FERT_REST, FERT_FALLOW, FERT_WILD, FERT_HOED, wildCrop, FISH, MEALS, FISH_MEAL_T, MEAL_CUT, dryAt, DRY_KINDS, natTile, contTheta, contLand, CONT_IRON, namePools, NAME_LIST, regionAt, siteAt, masses, massAt, gateNet, REGION_NAMES, CONT_LAND, MASS_CELL, get MASS_MIN() { return MASS_MIN; }, HOME_SEA, get GATE_LAND_MIN() { return GATE_LAND_MIN; }, get GATE_LAND_MAX() { return GATE_LAND_MAX; }, get GATE_SEA_MIN() { return GATE_SEA_MIN; }, get GATE_SEA_MAX() { return GATE_SEA_MAX; }, GATE_RING, GATE_RING_MAX, zoneTerr, setGen, get GEN() { return GEN; }, get PAPER_NOW() { return PAPER[GEN] || 1; }, GEN_DEMO, GEN_DEMO_OLD, GEN_NEW, GEN_KEEP, demoIsle, DEMO_SWAP, DEMO_ISLE, DEMO_RECIPES, DEMO_NOT, ISLE_R2, skerryAt, skerryOf, skerries, SKERRY_CELL, SKERRY_R, SKERRY_SHOAL, SKERRY_GAP, SKERRY_EDGE, SKERRY_KINDS, reefs, REEF_RING, REEF_AREA, REEF_MIN, REEF_MAX, REEF_GAP, stelePaths, isleWell, INK, DB, ITEMS, TOOL_NAMES, RECIPES, CRAFT_CATS, CRAFT_CATS_EN, COOK, item, baseTile, fields, islet, stelePlan, placePlan, PLACES, biomeName, ISLAND_R, SEA_EDGE, SHIPS, oldTile, get WORLD_R() { return WORLD_R; }, PAPER_K, HOME_BOX, HOME_R, HOME_K, isleAt, isleOf, isles, get ISLE_CELL() { return ISLE_CELL; }, ISLE_NAMES, azureAt, zones, zoneAt, ZONE_DEFS };
 })();
 
 </script>
@@ -9161,16 +9163,37 @@ window.STARS = {"n":5142,"base":5044,"data":"SAZoOQszREI1DhxCmB2bRyeunF8peyh5xpC
   const WALL_GLOW = [0.24, 0.38, 0.35, 0.16];    
   const AFTER_NIGHT = new Set(['thunder', 'scorch', 'feather', 'stars', 'bolt', 'boltWarn', 'geese', 'kun', 'peng', 'grain']);    
    
-  const TEAR = (() => {
+   
+   
+  const TEAR_SLOPE = 0.74 / 2.95;
+  const tearGeo = (n) => {
     const hs = (a, b, k) => { const v = Math.sin(a * 12.9898 + b * 78.233 + k * 37.719) * 43758.5453; return v - Math.floor(v); }, lerp = (a, b, k) => a + (b - a) * k;
-    const N = 10, A = [-1.45, -0.34], B = [1.5, 0.4], c = [], ux = B[0] - A[0], uy = B[1] - A[1], ul = Math.hypot(ux, uy), nx0 = -uy / ul, ny0 = ux / ul;
-    for (let i = 0; i <= N; i++) { const k = i / N, j = i && i < N ? (hs(i, 7, 71) - 0.5) * 0.3 : 0; c.push([A[0] + ux * k + nx0 * j, A[1] + uy * k + ny0 * j]); }
+    const A = [-1.45, -0.34], len = 2.95 + (n - 3), B = [A[0] + len, A[1] + TEAR_SLOPE * len], N = Math.round(10 * len / 2.95), c = [], ux = B[0] - A[0], uy = B[1] - A[1], ul = Math.hypot(ux, uy), nx0 = -uy / ul, ny0 = ux / ul;
+    const long = n > 3, bend = long ? 0.2 : 0, W0 = long ? 0.25 : 0.21;
+    for (let i = 0; i <= N; i++) { const k = i / N, j = i && i < N ? (hs(i, 7, 71) - 0.5) * 0.3 : 0, m = long ? bend * Math.sin(2 * Math.PI * k) * Math.pow(Math.sin(Math.PI * k), 0.5) : 0; c.push([A[0] + ux * k + nx0 * (j + m), A[1] + uy * k + ny0 * (j + m)]); }
     const Lt = [], Rt = [];
-    for (let i = 0; i <= N; i++) { const k = i / N, w = 0.21 * Math.pow(Math.sin(Math.PI * k), 0.7) * (0.7 + 0.6 * hs(i, 8, 71)), p0 = c[Math.max(0, i - 1)], p1 = c[Math.min(N, i + 1)], dx = p1[0] - p0[0], dy = p1[1] - p0[1], l = Math.hypot(dx, dy), nx = -dy / l, ny = dx / l, w2 = w * (0.7 + 0.6 * hs(i, 9, 71)); Lt.push([c[i][0] + nx * w, c[i][1] + ny * w]); Rt.push([c[i][0] - nx * w2, c[i][1] - ny * w2]); }
+    for (let i = 0; i <= N; i++) { const k = i / N, prof = long ? Math.pow(Math.sin(Math.PI * k), 0.6) * (0.82 + 0.18 * Math.cos(3 * Math.PI * (k - 0.5))) : Math.pow(Math.sin(Math.PI * k), 0.7), w = W0 * prof * (0.7 + 0.6 * hs(i, 8, 71)), p0 = c[Math.max(0, i - 1)], p1 = c[Math.min(N, i + 1)], dx = p1[0] - p0[0], dy = p1[1] - p0[1], l = Math.hypot(dx, dy), nx = -dy / l, ny = dx / l, w2 = w * (0.7 + 0.6 * hs(i, 9, 71)); Lt.push([c[i][0] + nx * w, c[i][1] + ny * w]); Rt.push([c[i][0] - nx * w2, c[i][1] - ny * w2]); }
     const jag = (pts, sd) => { const out = []; for (let i = 0; i < pts.length - 1; i++) { out.push(pts[i]); for (let m = 1; m < 4; m++) { const k = m / 4; out.push([lerp(pts[i][0], pts[i + 1][0], k) + (hs(i, m + sd, 72) - 0.5) * 0.07, lerp(pts[i][1], pts[i + 1][1], k) + (hs(i, m + sd + 7, 72) - 0.5) * 0.07]); } } out.push(pts[pts.length - 1]); return out; };
-    const br = (i, dx, dy) => { const a = c[i]; return [a, [a[0] + dx * 0.5 + 0.05, a[1] + dy * 0.5], [a[0] + dx, a[1] + dy]]; };
-    return { c, poly: jag(Lt, 0).concat(jag(Rt, 20).reverse()), branches: [br(3, -0.22, -0.62), br(7, 0.28, 0.58), br(5, 0.12, -0.45)] };
-  })();
+    let branches;
+    if (!long) { const br = (i, dx, dy) => { const a = c[i]; return [a, [a[0] + dx * 0.5 + 0.05, a[1] + dy * 0.5], [a[0] + dx, a[1] + dy]]; }; branches = [br(3, -0.22, -0.62), br(7, 0.28, 0.58), br(5, 0.12, -0.45)]; }
+    else {    
+      branches = [];
+      for (let b = 0; b < 7; b++) {
+        const i = Math.round(N * (0.12 + 0.76 * (b + 0.5 * hs(b, 3, 81)) / 7)), a = c[Math.min(N - 1, Math.max(1, i))], side = b % 2 ? 1 : -1;
+        const tx = ux / ul, ty = uy / ul, tilt = (hs(b, 4, 81) - 0.5) * 1.1, ln = 0.65 + 0.65 * hs(b, 5, 81), dx = nx0 * side + tx * tilt, dy = ny0 * side + ty * tilt, dl = Math.hypot(dx, dy), ex = dx / dl, ey = dy / dl;
+        const pts = [a]; for (let s = 1; s <= 3; s++) { const k = s / 3, wob = (hs(b, 6 + s, 81) - 0.5) * 0.22 * k; pts.push([a[0] + ex * ln * k - ey * wob, a[1] + ey * ln * k + ex * wob]); }
+        branches.push(pts);
+        if (b === 1 || b === 4) { const f = pts[2], fl = ln * 0.45, fx = ex * Math.cos(0.7) - ey * Math.sin(0.7) * side, fy = ey * Math.cos(0.7) + ex * Math.sin(0.7) * side; branches.push([f, [f[0] + fx * fl * 0.5, f[1] + fy * fl * 0.5], [f[0] + fx * fl, f[1] + fy * fl]]); }
+      }
+    }
+    const yAt = (x) => { for (let i = 0; i < N; i++) if (x >= c[i][0] && x <= c[i + 1][0]) return lerp(c[i][1], c[i + 1][1], (x - c[i][0]) / ((c[i + 1][0] - c[i][0]) || 1)); return x < c[0][0] ? c[0][1] : c[N][1]; };
+    const cells = []; for (let i = 0; i < n; i++) cells.push([i, Math.floor(yAt(i - 1) + 0.9)]);
+    const bbox = c.reduce((o, [x, y]) => [Math.min(o[0], x), Math.min(o[1], y), Math.max(o[2], x), Math.max(o[3], y)], [1e9, 1e9, -1e9, -1e9]), mid = [(bbox[0] + bbox[2]) / 2, (bbox[1] + bbox[3]) / 2], last = cells[n - 1];
+    const lights = long ? [0.17, 0.5, 0.83].map((k) => { const q = c[Math.round(k * N)]; return { cx: q[0], cy: q[1], r: 2.5 }; }) : [{ cx: 0, cy: 0, r: 2.8 }];
+    return { n, N, len, c, poly: jag(Lt, 0).concat(jag(Rt, 20).reverse()), branches, cells, bbox, mid, lights, glyph: [last[0] + 1.05 - 1.5, last[1] + 0.55 - 0.9],
+      reveal: long ? { cx: mid[0], cy: mid[1], rx: len / 2 + 0.3, ry: 0.62 + bend + 0.1, a: Math.atan(TEAR_SLOPE) } : { cx: 0, cy: 0, rx: 1.75, ry: 0.62, a: 0.24 } };
+  };
+  const TEARS = { 3: tearGeo(3), 7: tearGeo(7) }, tearOf = (n) => TEARS[n] || TEARS[G.RIFT_N || 7];
   const CINE_DARK = 0.35;    
   const NIGHT = [12, 16, 36], NIGHT_A = 0.8;    
   const WALL_TINT = { peak: 0.7, width: 0.16, k: [0.45, 0.2, 0.05] };    
@@ -9530,26 +9553,27 @@ window.STARS = {"n":5142,"base":5044,"data":"SAZoOQszREI1DhxCmB2bRyeunF8peyh5xpC
       if (a < 1) ctx.globalAlpha = a0;
       ctx.setTransform(s, 0, 0, s, 0, 0);
     }
-    drawTear(px, py, T, side, t) {    
-      const ctx = this.ctx, TR = TEAR, rnd = (a, b, k) => this.fxRnd(k * 131 + b, a);
+    tearOf(n) { return tearOf(n); }    
+    drawTear(px, py, T, side, t, n, mirror) {    
+      const ctx = this.ctx, TR = tearOf(n), rnd = (a, b, k) => this.fxRnd(k * 131 + b, a);
       const P = TR.poly.map(([x, y]) => [px + x * T, py + y * T]), path = () => { ctx.beginPath(); P.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y))); ctx.closePath(); };
-      const mid = [px + TR.c[5][0] * T, py + TR.c[5][1] * T];
-      const hair = (col, w, a) => { for (const b of TR.branches) { ctx.save(); ctx.globalAlpha = a; ctx.strokeStyle = col; ctx.lineCap = 'round'; for (let k = 0; k < 2; k++) { ctx.lineWidth = w * (1 - k * 0.5); ctx.beginPath(); ctx.moveTo(px + b[k][0] * T, py + b[k][1] * T); ctx.lineTo(px + b[k + 1][0] * T, py + b[k + 1][1] * T); ctx.stroke(); } ctx.restore(); } };
+      const mid = [px + TR.c[Math.round(TR.N / 2)][0] * T, py + TR.c[Math.round(TR.N / 2)][1] * T], LK = TR.len / 2.95, BX = [px + (TR.bbox[0] - 0.7) * T, py + (TR.bbox[1] - 0.7) * T, (TR.bbox[2] - TR.bbox[0] + 1.4) * T, (TR.bbox[3] - TR.bbox[1] + 1.4) * T];    
+      const hair = (col, w, a) => { for (const b of TR.branches) { ctx.save(); ctx.globalAlpha = a; ctx.strokeStyle = col; ctx.lineCap = 'round'; for (let k = 0; k < b.length - 1; k++) { ctx.lineWidth = w * (1 - k / (b.length - 1)); ctx.beginPath(); ctx.moveTo(px + b[k][0] * T, py + b[k][1] * T); ctx.lineTo(px + b[k + 1][0] * T, py + b[k + 1][1] * T); ctx.stroke(); } ctx.restore(); } };
       const fibers = (col, w, a, k0) => { for (let i = 0; i < P.length; i += 2) { const [x, y] = P[i], dx = mid[0] - x, dy = mid[1] - y, l = Math.hypot(dx, dy) || 1, len = T * (0.04 + 0.08 * rnd(i, 5, k0)), an = (rnd(i, 6, k0) - 0.5) * 0.9, cs = Math.cos(an), sn = Math.sin(an), fx = (dx * cs - dy * sn) / l, fy = (dx * sn + dy * cs) / l; ctx.globalAlpha = a; ctx.strokeStyle = col; ctx.lineWidth = Math.max(0.6, T * w); ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + fx * len, y + fy * len); ctx.stroke(); } ctx.globalAlpha = 1; };
-      ctx.save();
+      ctx.save(); if (mirror) { ctx.translate(px, 0); ctx.scale(-1, 1); ctx.translate(-px, 0); }
       if (side === 'front') {
         hair('#2a2420', T * 0.05, 0.85);
         ctx.save(); ctx.shadowColor = 'rgba(60,44,28,0.55)'; ctx.shadowBlur = T * 0.3; ctx.shadowOffsetY = T * 0.07; path(); ctx.fillStyle = '#0c0b0a'; ctx.fill(); ctx.restore();
-        ctx.save(); path(); ctx.clip(); const gr = ctx.createRadialGradient(mid[0], mid[1], 0, mid[0], mid[1], T * 1.6); gr.addColorStop(0, '#1d1a16'); gr.addColorStop(1, '#060505'); ctx.fillStyle = gr; ctx.fillRect(px - T * 2, py - T * 2, T * 4, T * 4);
-        for (let i = 0; i < 10; i++) { const k = 0.1 + 0.8 * rnd(i, 1, 74), q = TR.c[Math.floor(k * 10)], tw = 0.5 + 0.5 * Math.sin(t * (1.5 + rnd(i, 2, 74) * 2) + i * 2); ctx.globalAlpha = 0.25 + 0.5 * tw; ctx.fillStyle = i % 3 ? '#e8dcc4' : '#f2d98a'; ctx.beginPath(); ctx.arc(px + (q[0] + (rnd(i, 3, 74) - 0.5) * 0.12) * T, py + (q[1] + (rnd(i, 4, 74) - 0.5) * 0.1) * T, T * 0.025, 0, 7); ctx.fill(); }
+        ctx.save(); path(); ctx.clip(); const gr = ctx.createRadialGradient(mid[0], mid[1], 0, mid[0], mid[1], T * 1.6 * LK); gr.addColorStop(0, '#1d1a16'); gr.addColorStop(1, '#060505'); ctx.fillStyle = gr; ctx.fillRect(BX[0], BX[1], BX[2], BX[3]);
+        for (let i = 0; i < Math.round(10 * LK); i++) { const k = 0.1 + 0.8 * rnd(i, 1, 74), q = TR.c[Math.floor(k * TR.N)], tw = 0.5 + 0.5 * Math.sin(t * (1.5 + rnd(i, 2, 74) * 2) + i * 2); ctx.globalAlpha = 0.25 + 0.5 * tw; ctx.fillStyle = i % 3 ? '#e8dcc4' : '#f2d98a'; ctx.beginPath(); ctx.arc(px + (q[0] + (rnd(i, 3, 74) - 0.5) * 0.12) * T, py + (q[1] + (rnd(i, 4, 74) - 0.5) * 0.1) * T, T * 0.025, 0, 7); ctx.fill(); }
         ctx.restore(); ctx.globalAlpha = 1;
         path(); ctx.lineJoin = 'round'; ctx.lineWidth = Math.max(1.5, T * 0.06); ctx.strokeStyle = '#fbf6ea'; ctx.stroke(); ctx.lineWidth = Math.max(0.8, T * 0.022); ctx.strokeStyle = 'rgba(150,128,92,0.7)'; ctx.stroke();
         fibers('#fbf6ea', 0.012, 0.85, 75);
       } else {
-        ctx.globalAlpha = 0.32; ctx.drawImage(this.bloom, mid[0] - T * 2.4, mid[1] - T * 2.4, T * 4.8, T * 4.8); ctx.globalAlpha = 1;
+        if (TR.n === 3) { ctx.globalAlpha = 0.32; ctx.drawImage(this.bloom, mid[0] - T * 2.4, mid[1] - T * 2.4, T * 4.8, T * 4.8); } else { ctx.globalAlpha = 0.26; for (const l of TR.lights) ctx.drawImage(this.bloom, px + l.cx * T - T * 2.3, py + l.cy * T - T * 2.3, T * 4.6, T * 4.6); } ctx.globalAlpha = 1;
         hair('#efe5cf', T * 0.045, 0.6);
-        ctx.save(); path(); ctx.clip(); const gr = ctx.createRadialGradient(mid[0], mid[1], 0, mid[0], mid[1], T * 1.6); gr.addColorStop(0, '#fffaf0'); gr.addColorStop(1, '#d9cdb0'); ctx.fillStyle = gr; ctx.fillRect(px - T * 2, py - T * 2, T * 4, T * 4);
-        for (let i = 0; i < 12; i++) { const q = TR.c[1 + Math.floor(rnd(i, 1, 76) * 9)]; ctx.globalAlpha = 0.25; ctx.fillStyle = '#4a4238'; ctx.fillRect(px + (q[0] + (rnd(i, 2, 76) - 0.5) * 0.15) * T, py + (q[1] + (rnd(i, 3, 76) - 0.5) * 0.12) * T, T * 0.05, T * 0.018); }
+        ctx.save(); path(); ctx.clip(); const gr = ctx.createRadialGradient(mid[0], mid[1], 0, mid[0], mid[1], T * 1.6 * LK); gr.addColorStop(0, '#fffaf0'); gr.addColorStop(1, '#d9cdb0'); ctx.fillStyle = gr; ctx.fillRect(BX[0], BX[1], BX[2], BX[3]);
+        for (let i = 0; i < Math.round(12 * LK); i++) { const q = TR.c[1 + Math.floor(rnd(i, 1, 76) * (TR.N - 1))]; ctx.globalAlpha = 0.25; ctx.fillStyle = '#4a4238'; ctx.fillRect(px + (q[0] + (rnd(i, 2, 76) - 0.5) * 0.15) * T, py + (q[1] + (rnd(i, 3, 76) - 0.5) * 0.12) * T, T * 0.05, T * 0.018); }
         ctx.restore(); ctx.globalAlpha = 1;
         path(); ctx.lineJoin = 'round'; ctx.lineWidth = Math.max(1.5, T * 0.06); ctx.strokeStyle = '#1a1714'; ctx.stroke();
         fibers('#1a1714', 0.014, 0.9, 77);
@@ -9920,10 +9944,10 @@ window.STARS = {"n":5142,"base":5044,"data":"SAZoOQszREI1DhxCmB2bRyeunF8peyh5xpC
         if (ch === '缸' && world.jarWater(x, y) >= 1) this.drawGlyph('水', G.INK.water, ox + x * T + T * 0.78, oy + y * T + T * 0.76, T * 0.3, 0, 0.8);    
       }
       if (crackAt && !this.crackHide && Math.abs(crackAt[0] - p.x) < 50 && Math.abs(crackAt[1] - p.y) < 50 && world.get(crackAt[0], crackAt[1]) === "") {    
-        const tx = ox + (crackAt[0] + 1.5) * T, ty = oy + (crackAt[1] + 0.9) * T;
-        this.drawTear(tx, ty, T, 'front', now);
+        const tx = ox + (crackAt[0] + 1.5) * T, ty = oy + (crackAt[1] + 0.9) * T, n = g.crackN ? g.crackN() : 3, TR = tearOf(n);    
+        this.drawTear(tx, ty, T, 'front', now, n);
         if (p.key2) this.drawCrackCord(tx, ty, T, now, 1);
-        this.drawGlyph("", G.INK.black, ox + (crackAt[0] + 3.05) * T, oy + (crackAt[1] + 1.55) * T, T * 0.7, 0.05, 0.9);
+        this.drawGlyph("", G.INK.black, tx + TR.glyph[0] * T, ty + TR.glyph[1] * T, T * 0.7, 0.05, 0.9);
       }
       for (const [sx, sy] of stumps) this.drawStump(ox + (sx + 0.5) * T, oy + (sy + 0.5) * T, T);    
       if (cine && this.cineUnder) this.cineUnder(ctx, ox, oy, T, now);    
@@ -10872,17 +10896,18 @@ window.STARS = {"n":5142,"base":5044,"data":"SAZoOQszREI1DhxCmB2bRyeunF8peyh5xpC
     }
     const sp = W(P.stump); R.drawStump(sp[0], sp[1], T);    
      
-    const hole = W(P.hole), pullK = seg(t, K.pull, K.tear), now = S.now;
+    const hole = W(P.hole), pullK = seg(t, K.pull, K.tear), now = S.now, RN = S.g.crackN ? S.g.crackN() : 3, RG = R.tearOf(RN);    
     if (t < K.slip + 0.7) { c.save(); const gr = c.createRadialGradient(hole[0], hole[1], 0, hole[0], hole[1], T * 0.14); gr.addColorStop(0, 'rgba(8,6,5,0.9)'); gr.addColorStop(1, 'rgba(8,6,5,0)'); c.fillStyle = gr; c.beginPath(); c.arc(hole[0], hole[1], T * 0.14, 0, 7); c.fill(); c.restore(); }
     if (pullK > 0 && t < K.slip + 0.6) for (let i = 0; i < 9; i++) { const a = i / 9 * 6.283 + rnd(i, 1, 33) * 0.4, L = T * (0.25 + 0.75 * pullK) * (0.6 + 0.6 * rnd(i, 2, 33)); c.save(); c.strokeStyle = 'rgba(70,58,44,' + (0.42 * pullK * (1 - seg(t, K.tear, K.slip))).toFixed(3) + ')'; c.lineWidth = 1.3; c.beginPath(); c.moveTo(hole[0] + Math.cos(a) * T * 0.16, hole[1] + Math.sin(a) * T * 0.1); c.quadraticCurveTo(hole[0] + Math.cos(a + 0.2) * L * 0.6, hole[1] + Math.sin(a + 0.2) * L * 0.4, hole[0] + Math.cos(a) * L, hole[1] + Math.sin(a) * L * 0.66); c.stroke(); c.restore(); }
     if (t >= K.tear) {
       const op = eOut(seg(t, K.tear, K.slip + 0.7));
-      if (op < 1) { c.save(); c.beginPath(); c.ellipse(hole[0], hole[1], T * (0.15 + 1.75 * op), T * (0.1 + 0.62 * op), 0.24, 0, 7); c.clip(); R.drawTear(hole[0], hole[1], T, 'front', now); c.restore(); }
-      else R.drawTear(hole[0], hole[1], T, 'front', now);
-      for (let i = 0; i < 16; i++) { const q = seg(t, K.tear + rnd(i, 1, 101) * 1.2, K.tear + 1.1 + rnd(i, 1, 101) * 1.4); if (q <= 0 || q >= 1) continue; const xa = hole[0] + (rnd(i, 2, 101) - 0.5) * T * 2.6 * op, ya = hole[1] + (rnd(i, 6, 101) - 0.5) * T * 0.4, x = xa + (rnd(i, 3, 101) - 0.5) * T * 1.2 * q, y = ya - T * 1.6 * q + T * 1.3 * q * q; c.save(); c.translate(x, y); c.rotate(q * 6 * (rnd(i, 4, 101) - 0.5)); c.globalAlpha = 0.95 * (1 - q); c.fillStyle = '#f5edda'; c.strokeStyle = 'rgba(80,66,50,0.55)'; c.lineWidth = 0.8; const s = T * (0.07 + 0.1 * rnd(i, 5, 101)); c.beginPath(); c.moveTo(-s, -s * 0.6); c.lineTo(s, -s * 0.8); c.lineTo(s * 0.7, s * 0.7); c.lineTo(-s * 0.9, s * 0.5); c.closePath(); c.fill(); c.stroke(); c.restore(); }    
+      const n = RN, RV = RG.reveal;    
+      if (op < 1) { c.save(); c.beginPath(); c.ellipse(hole[0] + RV.cx * T * op, hole[1] + RV.cy * T * op, T * (0.15 + RV.rx * op), T * (0.1 + RV.ry * op), RV.a, 0, 7); c.clip(); R.drawTear(hole[0], hole[1], T, 'front', now, n); c.restore(); }
+      else R.drawTear(hole[0], hole[1], T, 'front', now, n);
+      for (let i = 0; i < 16; i++) { const q = seg(t, K.tear + rnd(i, 1, 101) * 1.2, K.tear + 1.1 + rnd(i, 1, 101) * 1.4); if (q <= 0 || q >= 1) continue; const xa = hole[0] + RV.cx * T * op + (rnd(i, 2, 101) - 0.5) * T * RV.rx * 1.5 * op, ya = hole[1] + RV.cy * T * op + (rnd(i, 6, 101) - 0.5) * T * 0.4, x = xa + (rnd(i, 3, 101) - 0.5) * T * 1.2 * q, y = ya - T * 1.6 * q + T * 1.3 * q * q; c.save(); c.translate(x, y); c.rotate(q * 6 * (rnd(i, 4, 101) - 0.5)); c.globalAlpha = 0.95 * (1 - q); c.fillStyle = '#f5edda'; c.strokeStyle = 'rgba(80,66,50,0.55)'; c.lineWidth = 0.8; const s = T * (0.07 + 0.1 * rnd(i, 5, 101)); c.beginPath(); c.moveTo(-s, -s * 0.6); c.lineTo(s, -s * 0.8); c.lineTo(s * 0.7, s * 0.7); c.lineTo(-s * 0.9, s * 0.5); c.closePath(); c.fill(); c.stroke(); c.restore(); }    
     }
     if (t >= K.slip) R.drawCrackCord(hole[0], hole[1], T, now, seg(t, K.slip, K.gone));
-    if (t >= K.gone - 0.6) R.drawGlyph("", root.G.INK.black, hole[0] + T * 1.55, hole[1] + T * 0.65, T * 0.7, 0.05, 0.9 * seg(t, K.gone - 0.6, K.gone + 0.2));    
+    if (t >= K.gone - 0.6) R.drawGlyph("", root.G.INK.black, hole[0] + T * RG.glyph[0], hole[1] + T * RG.glyph[1], T * 0.7, 0.05, 0.9 * seg(t, K.gone - 0.6, K.gone + 0.2));    
     const named = t >= K.name && t < K.level + 0.6 ? Math.sin(Math.PI * seg(t, K.name, K.level + 0.6)) : 0;
     if (S.L && S.L.p.length > 1) R.drawRope(S.L.p.map(W), T * 0.17, 1, false, true, 0.55 * named + 0.5 * seg(t, K.pull + 0.4, K.slip));
 
@@ -12777,7 +12802,7 @@ window.HELP_GIST = {
   const newGid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
    
    
-  const GAME_VER = 'v0.9.175';    
+  const GAME_VER = 'v0.9.176';    
    
   const SAVE_V = 6, saveV = (s) => s.v === 5 || s.v === 6;
    
@@ -12866,7 +12891,8 @@ window.HELP_GIST = {
   const TALK_PER_PAGE = 2, TALK_PAGE_W = 170;    
   const TOSS_DAYS = 19;    
   const PHOS_N = 8, PHOS_R = 6;    
-  const CRACK = (x, y) => [[x, y], [x + 1, y], [x + 2, y + 1]];    
+  const CRACK = (x, y, n) => (G.RIFT[n] || G.RIFT[G.RIFT_N]).map(([dx, dy]) => [x + dx, y + dy]);    
+  const RIFT_BARE = '土礫沙灰雪草花石';    
   const STUMP_CRACK = [0, 1], STUMP_STELE = [-2, 1];    
   const DUR_OLD = Object.assign({}, ...["", "", ""].map(n => ({ [n]: 199 })), ...['石刀', '石鎬', '石鋤', '石劍', '石斧', '石戈'].map(n => ({ [n]: 40 })), ...['鋼刀', '鋼鎬', '鋼鋤', '鋼劍', '鋼斧', '鋼戈'].map(n => ({ [n]: 56 })), ...['鎢鋼刀', '鎢鋼鎬', '鎢鋼鋤', '鎢鋼劍', '鎢鋼斧', '鎢鋼戈'].map(n => ({ [n]: 112 })));    
   const DUR_OLD2 = Object.assign({ "": 24 }, ...['鋼刀', '鋼鎬', '鋼鋤', '鋼劍', '鋼斧', '鋼戈'].map(n => ({ [n]: 71 })), ...['鎢鋼刀', '鎢鋼鎬', '鎢鋼鋤', '鎢鋼劍', '鎢鋼斧', '鎢鋼戈'].map(n => ({ [n]: 137 })));    
@@ -16034,11 +16060,11 @@ window.HELP_GIST = {
       const p = this.player, w = this.world; if (p.gongStele && w.get(p.gongStele.x, p.gongStele.y) === '碑') return p.gongStele;
       const z = this.bossZone(""); if (!z) return null;
       const flat = (x, y) => { const d = DB[w.get(x, y)]; return d && d.walk > 0 && d.kind !== 'water' && d.kind !== 'object' && d.kind !== 'place' && d.kind !== 'fire' && !d.bog; };
-      const crk = this.crackAt(), onCrack = (x, y) => !!crk && CRACK(crk[0], crk[1]).some(([a, b]) => a === x && b === y);
+      const crk = this.crackAt(), onCrack = (x, y) => !!crk && CRACK(crk[0], crk[1], this.crackN()).some(([a, b]) => a === x && b === y);
       const free = (x, y) => flat(x, y) && !w.stele(x, y) && !this.ents.at(x, y) && !(x === p.x && y === p.y) && !onCrack(x, y);
       const ok = (x, y) => free(x, y) && N8.filter(([dx, dy]) => flat(x + dx, y + dy)).length >= 5;
       const s = this.placeStump(), want = s ? [s.x + STUMP_STELE[0], s.y + STUMP_STELE[1]] : null;
-      const at = want && free(want[0], want[1]) && !CRACK(s.x + STUMP_CRACK[0], s.y + STUMP_CRACK[1]).some(([a, b]) => a === want[0] && b === want[1]) ? want : this.nearestTile(z.x, z.y, ok, 40); if (!at) return null;
+      const at = want && free(want[0], want[1]) && !CRACK(s.x + STUMP_CRACK[0], s.y + STUMP_CRACK[1], this.crackN()).some(([a, b]) => a === want[0] && b === want[1]) ? want : this.nearestTile(z.x, z.y, ok, 40); if (!at) return null;
       w.set(at[0], at[1], '碑'); p.gongStele = { x: at[0], y: at[1] }; return p.gongStele;
     }
     placePhos() {    
@@ -16057,13 +16083,13 @@ window.HELP_GIST = {
       const p = this.player, w = this.world;
       if (p.stump) { if (w.get(p.stump.x, p.stump.y) !== "") w.set(p.stump.x, p.stump.y, ""); return p.stump; }
       const z = this.bossZone(""); if (!z) return null;
-      const crk = this.crackAt(), st = p.gongStele, onCrack = (x, y) => !!crk && CRACK(crk[0], crk[1]).some(([a, b]) => a === x && b === y);
+      const crk = this.crackAt(), st = p.gongStele, onCrack = (x, y) => !!crk && CRACK(crk[0], crk[1], this.crackN()).some(([a, b]) => a === x && b === y);
       const free = (x, y) => this.siteFlat(x, y) && !w.stele(x, y) && !this.ents.at(x, y) && !(x === p.x && y === p.y) && !onCrack(x, y);
       const room = (x, y) => N8.filter(([dx, dy]) => this.siteFlat(x + dx, y + dy)).length >= 5;
       const want = crk ? [crk[0] - STUMP_CRACK[0], crk[1] - STUMP_CRACK[1]] : st ? [st.x - STUMP_STELE[0], st.y - STUMP_STELE[1]] : null;    
       let at = want ? (free(want[0], want[1]) ? want : this.nearestTile(want[0], want[1], free, 4)) : null;
       if (!at) {    
-        const fits = (x, y) => free(x, y) && room(x, y) && CRACK(x + STUMP_CRACK[0], y + STUMP_CRACK[1]).every(([a, b]) => free(a, b)) && free(x + STUMP_STELE[0], y + STUMP_STELE[1]);
+        const fits = (x, y) => free(x, y) && room(x, y) && CRACK(x + STUMP_CRACK[0], y + STUMP_CRACK[1], G.RIFT_N).every(([a, b]) => free(a, b)) && free(x + STUMP_STELE[0], y + STUMP_STELE[1]);    
         at = this.nearestTile(z.x, z.y, fits, 40) || this.nearestTile(z.x, z.y, (x, y) => free(x, y) && room(x, y), 40);
       }
       if (!at) return null;
@@ -16072,12 +16098,23 @@ window.HELP_GIST = {
     crackAt() { const r = this.player.crack; return Array.isArray(r) && r.length === 2 ? r : null; }    
     tearCrack() {    
       const p = this.player, w = this.world, r = this.crackAt();
-      if (r) { for (const [a, b] of CRACK(r[0], r[1])) if (w.get(a, b) !== "") w.set(a, b, ""); return r; }
+      if (r) { const n = this.growCrack(r); for (const [a, b] of CRACK(r[0], r[1], n)) if (w.get(a, b) !== "") w.set(a, b, ""); return r; }
       const s = this.placeStump(); if (!s) return null;
-      const st = p.gongStele, free = (x, y) => this.siteFlat(x, y) && !w.stele(x, y) && !this.ents.at(x, y) && !(x === p.x && y === p.y) && !(st && st.x === x && st.y === y);
-      const fits = (x, y) => CRACK(x, y).every(([a, b]) => free(a, b));
-      const at = fits(s.x + STUMP_CRACK[0], s.y + STUMP_CRACK[1]) ? [s.x + STUMP_CRACK[0], s.y + STUMP_CRACK[1]] : this.nearestTile(s.x + STUMP_CRACK[0], s.y + STUMP_CRACK[1], fits, 6); if (!at) return null;
-      p.crack = [at[0], at[1]]; for (const [a, b] of CRACK(at[0], at[1])) w.set(a, b, ""); return p.crack;
+      const st = p.gongStele, free = (x, y) => this.siteFlat(x, y) && !w.stele(x, y) && !this.ents.at(x, y) && !(x === p.x && y === p.y) && !(st && st.x === x && st.y === y), at0 = [s.x + STUMP_CRACK[0], s.y + STUMP_CRACK[1]];
+      for (const n of [G.RIFT_N, 3]) {    
+        const fits = (x, y) => CRACK(x, y, n).every(([a, b]) => free(a, b)), at = fits(at0[0], at0[1]) ? at0 : this.nearestTile(at0[0], at0[1], fits, 6); if (!at) continue;
+        p.crack = [at[0], at[1]]; p.crackN = n; for (const [a, b] of CRACK(at[0], at[1], n)) w.set(a, b, ""); return p.crack;
+      }
+      return null;
+    }
+    crackN() { const p = this.player, n = p.crackN; return n === 3 || n === 7 ? n : this.crackAt() ? 3 : G.RIFT_N; }    
+    growCrack(r) {    
+      const p = this.player; if (p.crackN === 3 || p.crackN === 7) return p.crackN;
+      const w = this.world, old = CRACK(r[0], r[1], 3), more = CRACK(r[0], r[1], 7).filter(([a, b]) => !old.some(([u, v]) => u === a && v === b));
+      const open = (x, y) => { const ch = w.get(x, y); return ch === "" || (this.siteFlat(x, y) && !w.stele(x, y) && (ch === w.base(x, y) || RIFT_BARE.includes(ch))); };
+      if (!more.every(([a, b]) => open(a, b))) return (p.crackN = 3);
+      if (more.some(([a, b]) => this.ents.at(a, b) || (a === p.x && b === p.y) || (this.riftBlock && this.riftBlock(a, b)))) return 3;    
+      for (const [a, b] of more) w.set(a, b, ""); return (p.crackN = 7);
     }
      
     weiOn() { return !!(window.WEI && !WEI.off && !this.demo()); }    
@@ -21338,7 +21375,7 @@ window.HELP_GIST = {
       if (p.fight) { const e = this.bossEnt(); if (e) Object.assign(p.fight, { hp: Math.max(0.0001, U.r4(e.hp)), x: e.x, y: e.y }, e.type === "" ? { mode: e.shiftT > 0 ? e.next : e.mode, modeT: e.shiftT > 0 ? undefined : U.r4(e.modeT || 0) } : {}); p.fight.lockT = U.r4(p.lockT || 0); p.fight.guardT = U.r4(p.guardT || 0); }    
       return { v: SAVE_V, ver: GAME_VER, edited: this.edited ? 1 : undefined, rush: this.rush ? 1 : undefined, shipFix: 1, seed: this.seed, gid: this.gid, played: this.played, clock: this.clock == null ? undefined : U.r4(this.clock), clockNo: this.lhbNo || undefined, lhb: this.lhbRec || undefined, home: slot ? undefined : this.home, mark: slot ? undefined : this.mark || undefined, diff: this.diff.key, demo: this.demo() ? 1 : undefined, test: (this.test || (slot && slot !== this.slot && TEST_SLOTS.indexOf(slot) >= 0)) || undefined, savedAt: Date.now(), brief: this.brief(), world: this.world.serialize(), ents: this.ents.serialize(), chase: this.demoDone ? undefined : this.pursuit(),
           player: { x: p.x, y: p.y, fx: p.fx, fy: p.fy, hp: p.hp, food: p.food, warm: p.warm, sta: p.sta, staMax: p.staMax, san: p.san, cour: p.cour, bag: p.bag, sel: p.sel, home: p.home, readSteles: p.readSteles,
-            places: p.places, isles: p.isles, ashore: p.ashore || undefined, isleNews: p.isleNews, zones: p.zones, zoneNews: p.zoneNews, creatures: p.creatures, raftTaken: p.raftTaken, dragon: p.dragon, azure: p.azure, bai: p.bai, zhu: p.zhu, deathKeep: p.deathKeep, fallCause: p.fallCause || undefined, yu: p.yu || undefined, cun: p.cun || undefined, fight: p.fight, bosses: p.bosses, feats: p.feats, inBoss: p.inBoss, bossOut: p.bossOut, bossDeclined: p.bossDeclined, bossBuff: p.bossBuff, trialTries: p.trialTries, gates: p.gates, gateCredit: p.gateCredit || undefined, masses: p.masses, massOrder: p.massOrder, massNames: p.massNames, gold: p.gold || undefined, hardOnly: !!p.hardOnly, lowDiff: p.lowDiff, gongLost: p.gongLost, trophies: p.trophies, dead: p.dead, deadText: p.deadText, xuan: p.xuan, scrolls: p.scrolls, xuanjia: p.xuanjia, wish: p.wish, redeemed: p.redeemed, key2: p.key2, gongStele: p.gongStele, phos: p.phos, stump: p.stump, crack: p.crack, wei: p.wei && p.wei.todo && this.weiToasts && this.weiToasts.length ? Object.assign({}, p.wei, { toasts: this.weiToasts.slice(0, WEI_TOASTS_MAX) }) : p.wei, pavilion: p.pavilion, puppet: p.puppet, jingOld: p.jingOld, jingFor: p.jingFor, shade9: p.shade9, jingCour: p.jingCour, testKit: p.testKit, scaleTaken: p.scaleTaken, bed: p.bed, codex: p.codex, finished: p.finished, deaths: p.deaths, burn: p.burn, lastDay: p.lastDay, poisonT: p.poisonT, heatT: p.heatT, poisonPer: p.poisonPer, poisonBy: p.poisonBy || undefined, sailing: p.sailing, tools: p.tools, tool: p.tool, decayAt: p.decayAt, worn: p.worn, hitWin: p.hitWin, totemOff: p.totemOff, pouches: p.pouches, noGhostUntil: p.noGhostUntil, sanBoostUntil: U.r4(p.sanBoostUntil || 0), hpMax: p.hpMax, pillsMade: p.pillsMade, pillsEaten: p.pillsEaten, inFog: p.inFog, ship: p.ship, hold: p.hold || [], nestHints: p.nestHints, swimming: p.swimming, swimT: p.swimT, swimShips: p.swimShips || 0, meal: p.meal || undefined, sideAt: p.sideAt, fishLog: p.fishLog || undefined, mealN: p.mealN || undefined, wuhou: p.wuhou || undefined, visits: p.visits || undefined, firsts: p.firsts || undefined, readRain: p.readRain, readNight: p.readNight, plaqueDay: p.plaqueDay, shelt: p.shelt, granDay: p.granDay, jiao: p.jiao, kun: p.kun, rare: p.rare, regions: p.regions, xiu: p.xiu, zhong: p.zhong, tut: p.tut || undefined, idle: p.idle || undefined, awake: p.awake ? U.r4(p.awake) : undefined, stillT: p.stillT ? U.r4(p.stillT) : undefined, stillX: p.stillT ? p.stillX : undefined, stillY: p.stillT ? p.stillY : undefined, snowT: p.snowT ? U.r4(p.snowT) : undefined, knock: p.knock > 0 ? U.r4(p.knock) : undefined, chokeT: p.chokeT > 0 ? U.r4(p.chokeT) : undefined, chokePer: p.chokeT > 0 ? p.chokePer : undefined, chokeBy: p.chokeT > 0 && p.chokeBy || undefined, fearT: p.fearT > 0 ? U.r4(p.fearT) : undefined, confuseT: p.confuseT > 0 ? U.r4(p.confuseT) : undefined, snuffT: p.snuffT > 0 ? U.r4(p.snuffT) : undefined, craftLog: this.craftLogKeep(), warned: p.warned && typeof p.warned === 'object' && Object.keys(p.warned).length ? p.warned : undefined }, stats: this.stats };    
+            places: p.places, isles: p.isles, ashore: p.ashore || undefined, isleNews: p.isleNews, zones: p.zones, zoneNews: p.zoneNews, creatures: p.creatures, raftTaken: p.raftTaken, dragon: p.dragon, azure: p.azure, bai: p.bai, zhu: p.zhu, deathKeep: p.deathKeep, fallCause: p.fallCause || undefined, yu: p.yu || undefined, cun: p.cun || undefined, fight: p.fight, bosses: p.bosses, feats: p.feats, inBoss: p.inBoss, bossOut: p.bossOut, bossDeclined: p.bossDeclined, bossBuff: p.bossBuff, trialTries: p.trialTries, gates: p.gates, gateCredit: p.gateCredit || undefined, masses: p.masses, massOrder: p.massOrder, massNames: p.massNames, gold: p.gold || undefined, hardOnly: !!p.hardOnly, lowDiff: p.lowDiff, gongLost: p.gongLost, trophies: p.trophies, dead: p.dead, deadText: p.deadText, xuan: p.xuan, scrolls: p.scrolls, xuanjia: p.xuanjia, wish: p.wish, redeemed: p.redeemed, key2: p.key2, gongStele: p.gongStele, phos: p.phos, stump: p.stump, crack: p.crack, crackN: p.crackN, wei: p.wei && p.wei.todo && this.weiToasts && this.weiToasts.length ? Object.assign({}, p.wei, { toasts: this.weiToasts.slice(0, WEI_TOASTS_MAX) }) : p.wei, pavilion: p.pavilion, puppet: p.puppet, jingOld: p.jingOld, jingFor: p.jingFor, shade9: p.shade9, jingCour: p.jingCour, testKit: p.testKit, scaleTaken: p.scaleTaken, bed: p.bed, codex: p.codex, finished: p.finished, deaths: p.deaths, burn: p.burn, lastDay: p.lastDay, poisonT: p.poisonT, heatT: p.heatT, poisonPer: p.poisonPer, poisonBy: p.poisonBy || undefined, sailing: p.sailing, tools: p.tools, tool: p.tool, decayAt: p.decayAt, worn: p.worn, hitWin: p.hitWin, totemOff: p.totemOff, pouches: p.pouches, noGhostUntil: p.noGhostUntil, sanBoostUntil: U.r4(p.sanBoostUntil || 0), hpMax: p.hpMax, pillsMade: p.pillsMade, pillsEaten: p.pillsEaten, inFog: p.inFog, ship: p.ship, hold: p.hold || [], nestHints: p.nestHints, swimming: p.swimming, swimT: p.swimT, swimShips: p.swimShips || 0, meal: p.meal || undefined, sideAt: p.sideAt, fishLog: p.fishLog || undefined, mealN: p.mealN || undefined, wuhou: p.wuhou || undefined, visits: p.visits || undefined, firsts: p.firsts || undefined, readRain: p.readRain, readNight: p.readNight, plaqueDay: p.plaqueDay, shelt: p.shelt, granDay: p.granDay, jiao: p.jiao, kun: p.kun, rare: p.rare, regions: p.regions, xiu: p.xiu, zhong: p.zhong, tut: p.tut || undefined, idle: p.idle || undefined, awake: p.awake ? U.r4(p.awake) : undefined, stillT: p.stillT ? U.r4(p.stillT) : undefined, stillX: p.stillT ? p.stillX : undefined, stillY: p.stillT ? p.stillY : undefined, snowT: p.snowT ? U.r4(p.snowT) : undefined, knock: p.knock > 0 ? U.r4(p.knock) : undefined, chokeT: p.chokeT > 0 ? U.r4(p.chokeT) : undefined, chokePer: p.chokeT > 0 ? p.chokePer : undefined, chokeBy: p.chokeT > 0 && p.chokeBy || undefined, fearT: p.fearT > 0 ? U.r4(p.fearT) : undefined, confuseT: p.confuseT > 0 ? U.r4(p.confuseT) : undefined, snuffT: p.snuffT > 0 ? U.r4(p.snuffT) : undefined, craftLog: this.craftLogKeep(), warned: p.warned && typeof p.warned === 'object' && Object.keys(p.warned).length ? p.warned : undefined }, stats: this.stats };    
     }
     ownsSave() {    
       let own = null; try { own = localStorage.getItem(TAB_KEY + '.' + this.slot); } catch (e) { own = null; }
@@ -21467,7 +21504,7 @@ window.HELP_GIST = {
       this.world.restore(s.world || {}, s.brief && s.brief.day);
       this.ents.restore(s.ents);
       const sp = s.player || {};
-      for (const k of ['x', 'y', 'fx', 'fy', 'hp', 'food', 'warm', 'sta', 'staMax', 'san', 'cour', 'bag', 'hold', 'nestHints', 'sel', 'home', 'readSteles', 'places', 'isles', 'ashore', 'isleNews', 'zones', 'zoneNews', 'creatures', 'raftTaken', 'dragon', 'azure', 'bai', 'zhu', 'deathKeep', 'fallCause', 'fight', 'bosses', 'feats', 'inBoss', 'bossOut', 'bossDeclined', 'bossBuff', 'roundPenal', 'bound', 'trialTries', 'gates', 'gateCredit', 'masses', 'massOrder', 'massNames', 'gold', 'hardOnly', 'lowDiff', 'gongLost', 'trophies', 'dead', 'deadText', 'xuan', 'jing', 'scrolls', 'xuanjia', 'wish', 'redeemed', 'key2', 'gongStele', 'phos', 'stump', 'crack', 'wei', 'pavilion', 'puppet', 'jingOld', 'jingFor', 'shade9', 'jingCour', 'testKit', 'scaleTaken', 'bed', 'codex', 'finished', 'deaths', 'burn', 'lastDay', 'poisonT', 'poisonPer', 'poisonBy', 'heatT', 'sailing', 'tools', 'tool', 'decayAt', 'worn', 'hitWin', 'totemOff', 'pouches', 'noGhostUntil', 'sanBoostUntil', 'hpMax', 'pillsMade', 'pillsEaten', 'inFog', 'ship', 'swimming', 'swimT', 'swimShips', 'meal', 'sideAt', 'fishLog', 'mealN', 'wuhou', 'visits', 'firsts', 'readRain', 'readNight', 'plaqueDay', 'shelt', 'granDay', 'jiao', 'kun', 'rare', 'regions', 'xiu', 'zhong', 'tut', 'idle', 'awake', 'stillT', 'stillX', 'stillY', 'snowT', 'knock', 'chokeT', 'chokePer', 'chokeBy', 'fearT', 'confuseT', 'snuffT', 'craftLog', 'warned', 'yu', 'cun']) if (sp[k] !== undefined) p[k] = sp[k];    
+      for (const k of ['x', 'y', 'fx', 'fy', 'hp', 'food', 'warm', 'sta', 'staMax', 'san', 'cour', 'bag', 'hold', 'nestHints', 'sel', 'home', 'readSteles', 'places', 'isles', 'ashore', 'isleNews', 'zones', 'zoneNews', 'creatures', 'raftTaken', 'dragon', 'azure', 'bai', 'zhu', 'deathKeep', 'fallCause', 'fight', 'bosses', 'feats', 'inBoss', 'bossOut', 'bossDeclined', 'bossBuff', 'roundPenal', 'bound', 'trialTries', 'gates', 'gateCredit', 'masses', 'massOrder', 'massNames', 'gold', 'hardOnly', 'lowDiff', 'gongLost', 'trophies', 'dead', 'deadText', 'xuan', 'jing', 'scrolls', 'xuanjia', 'wish', 'redeemed', 'key2', 'gongStele', 'phos', 'stump', 'crack', 'crackN', 'wei', 'pavilion', 'puppet', 'jingOld', 'jingFor', 'shade9', 'jingCour', 'testKit', 'scaleTaken', 'bed', 'codex', 'finished', 'deaths', 'burn', 'lastDay', 'poisonT', 'poisonPer', 'poisonBy', 'heatT', 'sailing', 'tools', 'tool', 'decayAt', 'worn', 'hitWin', 'totemOff', 'pouches', 'noGhostUntil', 'sanBoostUntil', 'hpMax', 'pillsMade', 'pillsEaten', 'inFog', 'ship', 'swimming', 'swimT', 'swimShips', 'meal', 'sideAt', 'fishLog', 'mealN', 'wuhou', 'visits', 'firsts', 'readRain', 'readNight', 'plaqueDay', 'shelt', 'granDay', 'jiao', 'kun', 'rare', 'regions', 'xiu', 'zhong', 'tut', 'idle', 'awake', 'stillT', 'stillX', 'stillY', 'snowT', 'knock', 'chokeT', 'chokePer', 'chokeBy', 'fearT', 'confuseT', 'snuffT', 'craftLog', 'warned', 'yu', 'cun']) if (sp[k] !== undefined) p[k] = sp[k];    
       if (Array.isArray(p.feats)) for (const f of p.feats) if (f && typeof f.text === 'string') f.text = Game.diffRename(f.text);    
       this.fixNums();    
       if (p.regions && typeof p.regions === 'object' && G.REGION_NAMES) {    
