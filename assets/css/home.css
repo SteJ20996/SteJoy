@@ -77,7 +77,7 @@ body.lang-en .hm-tag { letter-spacing: 0; font-style: italic; }
 .hm-card.litou .hm-stage video { filter: invert(1) hue-rotate(180deg) contrast(1.05); opacity: .55; }
 .hm-card.litou.active .hm-stage video { opacity: .75; }
 .hm-card.litou .hm-stage::after { background: linear-gradient(180deg, rgba(21, 19, 15, .15) 0%, rgba(21, 19, 15, .5) 60%, var(--night) 100%), radial-gradient(ellipse at 30% 20%, rgba(180, 57, 42, .22), transparent 60%); }
-.hm-mark { position: relative; z-index: 2; width: min(78%, 360px); aspect-ratio: 760 / 514; margin: 0 0 -4px 22px; }
+.hm-mark { position: relative; z-index: 2; width: min(78%, 360px); aspect-ratio: 760 / 514; margin: 0 auto -4px; }   /* 置中（2026-12-03，使用者：標誌太靠邊；原本靠左只留 22 點，左下甩出去的尾巴貼著卡片邊）；跟《墨畫蒼生》那張的字標一樣在卡片中間 */
 .hm-mark > * { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .hm-mark .ren { transform-origin: 31.6% 67%; opacity: 0; }
 .hm-mark .ren.land { animation: hm-ren .34s cubic-bezier(.2, .9, .3, 1.25) both; }
@@ -113,6 +113,7 @@ body.lang-en .hm-quote p { letter-spacing: 0; font-style: italic; font-size: 20p
   .hm-deck { font-size: 16px; letter-spacing: .06em; }
   body.lang-en .hm-deck { font-size: 17px; letter-spacing: 0; }
   .hm-body { padding: 0 20px 22px; }
+  .hm-mark { margin-top: 22px; }   /* 手機上卡片照內容長高，標誌原本頂著卡片上緣（2026-12-03）：上面也留一段 */
 }
 @media (prefers-reduced-motion: reduce) {
   .hm-card, .hm-stage video, .hm-pitch, .hm-go b { transition: none; }
