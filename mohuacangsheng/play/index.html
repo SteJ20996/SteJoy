@@ -1360,17 +1360,20 @@ html.rot #marks { zoom: .7; }
 
 
 @media (max-height: 500px) {
-  #talk.scene > .panel, .overlay.tag > .panel { max-width: min(400px, calc(100 * var(--vw) - 24px)); padding: 18px 14px 8px; }
+  #talk.scene > .panel, .overlay.tag > .panel { max-width: min(380px, calc(50 * var(--vw) - 40px)); padding: 18px 14px 8px; }   
   #talk.scene #talk-title, .overlay.tag > .panel > h2 { top: -12px; left: 10px; padding: 1px 9px; font-size: 13px; }
   #talk.scene #talk-text { max-height: calc(34 * var(--vh)); }
+  #talk.scene.few #talk-text { max-height: calc(44 * var(--vh)); }   
+  #talk.scene:not(.lastpg) #talk-text { max-height: calc(54 * var(--vh)); }   
   #talk.scene #talk-text p { margin: 3px 0; font-size: 14px; line-height: 1.5; }
   #talk.scene #talk-row { gap: 4px; max-height: calc(40 * var(--vh)); }
   #talk.scene #talk-row button { font-size: 14px; padding: 6px 14px; }
+  #talk.scene #talk-row.many { display: grid; grid-template-columns: 1fr 1fr; }   
   #talk.scene #talk-pager { margin: 4px 0 2px; }
   #talk.scene #talk-pager #talk-page { font-size: 12px; }
   #talk.scene #talk-pager #talk-next { font-size: 14px; padding: 6px 16px; }
   #talk.scene .dim.small, .overlay.tag .dim.small { font-size: 10px; margin: 2px 0 0; line-height: 1.4; }
-  #talk.scene.obj > .panel, .overlay.tag > .panel { max-width: min(330px, calc(100 * var(--vw) - 24px)); padding: 16px 12px 6px; }
+  #talk.scene.obj > .panel, .overlay.tag > .panel { max-width: min(330px, calc(50 * var(--vw) - 40px)); padding: 16px 12px 6px; }
   #talk.scene.obj #talk-title, .overlay.tag > .panel > h2 { top: -11px; font-size: 12px; }
   #talk.scene.obj #talk-text p, .overlay.tag > .panel > p:not(.dim) { font-size: 14px; line-height: 1.5; margin: 3px 0; }
   #talk.scene.obj #talk-row, .overlay.tag > .panel > .row { margin: 6px 0 2px; }
@@ -1383,19 +1386,25 @@ html.rot #marks { zoom: .7; }
   html.lang-en:not(.lang-ja) #read.tag .vtext h3 { font-size: 18px; margin: 0 0 4px; }
   html.lang-en:not(.lang-ja) #read.tag .vtext p { font-size: 14px; line-height: 1.55; }
   #warn.tag > .panel > p:not(.dim) { font-size: 14px; line-height: 1.55; }
+  .overlay.tag > .panel.fogpanel { display: flex; flex-direction: column; max-height: calc(100 * var(--vh) - 24px); }   
+  .overlay.tag > .panel.fogpanel > p:not(.dim) { overflow-y: auto; min-height: 0; flex: 0 1 auto; }
+  .overlay.tag > .panel.fogpanel > .row, .overlay.tag > .panel.fogpanel > .dim { flex: none; }
 }
 
-html.rot #talk.scene > .panel, html.rot .overlay.tag > .panel { max-width: min(400px, calc(100 * var(--vw) - 24px)); padding: 18px 14px 8px; }
+html.rot #talk.scene > .panel, html.rot .overlay.tag > .panel { max-width: min(380px, calc(50 * var(--vw) - 40px)); padding: 18px 14px 8px; }
 html.rot #talk.scene #talk-title, html.rot .overlay.tag > .panel > h2 { top: -12px; left: 10px; padding: 1px 9px; font-size: 13px; }
 html.rot #talk.scene #talk-text { max-height: calc(34 * var(--vh)); }
+html.rot #talk.scene.few #talk-text { max-height: calc(44 * var(--vh)); }
+html.rot #talk.scene:not(.lastpg) #talk-text { max-height: calc(54 * var(--vh)); }
 html.rot #talk.scene #talk-text p { margin: 3px 0; font-size: 14px; line-height: 1.5; }
 html.rot #talk.scene #talk-row { gap: 4px; max-height: calc(40 * var(--vh)); }
 html.rot #talk.scene #talk-row button { font-size: 14px; padding: 6px 14px; }
+html.rot #talk.scene #talk-row.many { display: grid; grid-template-columns: 1fr 1fr; }
 html.rot #talk.scene #talk-pager { margin: 4px 0 2px; }
 html.rot #talk.scene #talk-pager #talk-page { font-size: 12px; }
 html.rot #talk.scene #talk-pager #talk-next { font-size: 14px; padding: 6px 16px; }
 html.rot #talk.scene .dim.small, html.rot .overlay.tag .dim.small { font-size: 10px; margin: 2px 0 0; line-height: 1.4; }
-html.rot #talk.scene.obj > .panel, html.rot .overlay.tag > .panel { max-width: min(330px, calc(100 * var(--vw) - 24px)); padding: 16px 12px 6px; }
+html.rot #talk.scene.obj > .panel, html.rot .overlay.tag > .panel { max-width: min(330px, calc(50 * var(--vw) - 40px)); padding: 16px 12px 6px; }
 html.rot #talk.scene.obj #talk-title, html.rot .overlay.tag > .panel > h2 { top: -11px; font-size: 12px; }
 html.rot #talk.scene.obj #talk-text p, html.rot .overlay.tag > .panel > p:not(.dim) { font-size: 14px; line-height: 1.5; margin: 3px 0; }
 html.rot #talk.scene.obj #talk-row, html.rot .overlay.tag > .panel > .row { margin: 6px 0 2px; }
@@ -1404,6 +1413,9 @@ html.rot #read.tag > .panel.readpanel { max-width: min(360px, calc(100 * var(--v
 html.rot #read.tag .vtext { max-height: min(calc(48 * var(--vh)), 220px); max-width: min(330px, calc(100 * var(--vw) - 52px)); }
 html.rot #read.tag .vtext h3 { font-size: 18px; margin: 0 0 4px; }
 html.rot #read.tag .vtext p { font-size: 14px; line-height: 1.6; }
+html.rot .overlay.tag > .panel.fogpanel { display: flex; flex-direction: column; max-height: calc(100 * var(--vh) - 24px); }
+html.rot .overlay.tag > .panel.fogpanel > p:not(.dim) { overflow-y: auto; min-height: 0; flex: 0 1 auto; }
+html.rot .overlay.tag > .panel.fogpanel > .row, html.rot .overlay.tag > .panel.fogpanel > .dim { flex: none; }
 html.rot.lang-en:not(.lang-ja) #read.tag .vtext { max-height: min(calc(48 * var(--vh)), 230px); max-width: min(380px, calc(100 * var(--vw) - 52px)); }
 html.rot.lang-en:not(.lang-ja) #read.tag .vtext h3 { font-size: 18px; margin: 0 0 4px; }
 html.rot.lang-en:not(.lang-ja) #read.tag .vtext p { font-size: 14px; line-height: 1.55; }
@@ -12765,7 +12777,7 @@ window.HELP_GIST = {
   const newGid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
    
    
-  const GAME_VER = 'v0.9.174';    
+  const GAME_VER = 'v0.9.175';    
    
   const SAVE_V = 6, saveV = (s) => s.v === 5 || s.v === 6;
    
@@ -15577,7 +15589,7 @@ window.HELP_GIST = {
       paras = paras.filter(x => x !== '' && x != null);    
       const pg = this.talkPages(paras);    
       $('talk-title').textContent = title; $('talk-text').innerHTML = paras.map((x, i) => '<p data-pg="' + pg[i] + '">' + (window.PAD ? PAD.glyphs(String(x)) : x) + '</p>').join(''); this.keepPct($('talk-text'));    
-      const row = $('talk-row'); row.innerHTML = ''; row.classList.toggle('many', choices.length >= 3);
+      const row = $('talk-row'); row.innerHTML = ''; row.classList.toggle('many', choices.length >= 3); $('talk').classList.toggle('few', choices.length < 3);    
       choices.forEach((c, i) => {
         const b = document.createElement('button'); b.textContent = (choices.length > 1 ? (i + 1) + '　' : '') + c.label; b.disabled = !!c.off; if (c.han) b.setAttribute('data-han', '');
         if (choices.length > 1 && i === choices.length - 1) b.className = 'ghost';
@@ -15588,7 +15600,9 @@ window.HELP_GIST = {
       this.talkScene = S ? Object.assign(S, { points: (opt && opt.points) || [] }) : null;
       this.sceneHooks();
       $('talk').classList.toggle('scene', !!S); $('talk').classList.toggle('obj', !!(S && S.obj)); $('talk').classList.toggle('warn', !!(S && S.warn)); $('talk').classList.remove('hidden');
+      this.talkFit();    
       this.talkShow(0);
+      if (S && !this.talkScene) { this.talkFit(); this.talkShow(0); }    
     }
     talkPages(paras) {    
       const wt = (x) => { let n = 0; for (const ch of String(x).replace(/<[^>]*>/g, '')) n += /[⺀-鿿豈-﫿＀-￯]/.test(ch) ? 1 : 0.25; return n; };
@@ -15596,15 +15610,62 @@ window.HELP_GIST = {
       paras.forEach((x) => { const v = wt(x); if (k && (k >= TALK_PER_PAGE || w + v > TALK_PAGE_W)) { pg++; k = 0; w = 0; } out.push(pg); k++; w += v; });
       return out;
     }
+    talkFit() {    
+      const t = this.talking, tk = $('talk'), tx = $('talk-text'); if (!t || !tx || !tx.clientHeight) return;
+      const fits = () => tx.scrollHeight <= tx.clientHeight + 2, show = (set) => { for (const el of tx.children) el.classList.toggle('hidden', !set.includes(el)); };
+      const split = (pages) => {
+        const out = [];
+        for (const pg of pages) {
+          show(pg); if (fits()) { out.push(pg); continue; }
+          for (const p of pg) {
+            show([p]); if (pg.length > 1 && fits()) { out.push([p]); continue; }
+            const ss = this.talkSplit(p.innerHTML); if (ss.length < 2) { out.push([p]); continue; }    
+            const chunks = []; let cur = '';
+            for (const s of ss) { const next = cur ? cur + s : s.replace(/^\s+/, ''); p.innerHTML = next; if (cur && !fits()) { chunks.push(cur); cur = s.replace(/^\s+/, ''); } else cur = next; }
+            if (cur) chunks.push(cur);
+            p.innerHTML = chunks[0]; out.push([p]); let at = p;
+            for (const c of chunks.slice(1)) { const q = document.createElement('p'); q.innerHTML = c; at.after(q); at = q; out.push([q]); }
+          }
+        }
+        return out;
+      };
+      const pages = []; for (const el of tx.children) (pages[+el.dataset.pg] = pages[+el.dataset.pg] || []).push(el);
+      tk.classList.remove('lastpg'); let out = split(pages.filter(Boolean));    
+      if (out.length) { tk.classList.add('lastpg'); out = out.concat(split([out.pop()])); tk.classList.remove('lastpg'); }    
+      out.forEach((set, k) => set.forEach((el) => { el.dataset.pg = k; }));
+      t.pages = Math.max(1, out.length);
+    }
+    talkSplit(h) {    
+      const out = []; let cur = '', depth = 0, i = 0;
+      while (i < h.length) {
+        const c = h[i];
+        if (c === '<') { const j = h.indexOf('>', i); if (j < 0) { cur += h.slice(i); break; } const tag = h.slice(i, j + 1); cur += tag; i = j + 1; if (tag[1] === '/') depth = Math.max(0, depth - 1); else if (!/\/>$/.test(tag) && !/^<(br|img|hr|wbr)\b/i.test(tag)) depth++; continue; }
+        cur += c; i++;
+        if (depth || !/[。！？!?.]/.test(c)) continue;
+        while (i < h.length && /[」』”’"')）】]/.test(h[i])) cur += h[i++];
+        if ('.!?'.includes(c) && i < h.length && !/\s/.test(h[i])) continue;    
+        out.push(cur); cur = '';
+      }
+      if (cur.trim()) out.push(cur);
+      return out;
+    }
     talkShow(n) {    
       const t = this.talking; if (!t) return;
       t.pg = Math.max(0, Math.min(t.pages - 1, n)); const last = t.pg === t.pages - 1;
       for (const el of $('talk-text').children) el.classList.toggle('hidden', +el.dataset.pg !== t.pg);
+      $('talk').classList.toggle('lastpg', last);    
       $('talk-row').classList.toggle('hidden', !last); $('talk-pager').classList.toggle('hidden', last);
       $('talk-hint').classList.toggle('hidden', !last); $('talk-hint-page').classList.toggle('hidden', last);
       if (!last) $('talk-page').textContent = tr((t.pg + 1) + '／' + t.pages, (t.pg + 1) + ' / ' + t.pages, (t.pg + 1) + '／' + t.pages);
-      $('talk-text').scrollTop = 0;
-      if (this.talkScene && !this.placeAt($('talk'), this.talkScene)) { this.talkScene = null; $('talk').classList.remove('scene', 'obj', 'warn'); this.clearMarks($('talk')); }
+      $('talk-text').scrollTop = 0; $('talk').style.visibility = '';
+      if (this.talkScene && !this.placeAt($('talk'), this.talkScene)) {
+        if (!(this.renderer && this.renderer.view) && !this.talkScene.wait) {    
+          this.talkScene.wait = true; $('talk').style.visibility = 'hidden';
+          requestAnimationFrame(() => requestAnimationFrame(() => { if (this.talking && this.talkScene) this.talkShow(this.talking.pg); else $('talk').style.visibility = ''; }));
+          return;
+        }
+        this.talkScene = null; $('talk').classList.remove('scene', 'obj', 'warn'); this.clearMarks($('talk'));
+      }
       else if (!this.talkScene) this.clearMarks($('talk'));
     }
     talkSpeaker(opt) {    
@@ -15648,8 +15709,8 @@ window.HELP_GIST = {
       if (sx < 0 || sx > W || sy < 0 || sy > H) return false;    
       const pn = ov.querySelector(':scope > .panel'), sv = ov.querySelector(':scope > svg'); if (!pn || !sv) return false;
       const pw = pn.offsetWidth, ph = pn.offsetHeight, gap = r.size * 0.9 + (S.obj ? 30 : 22), M = 12, cl = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
-      const keep = [[sx, sy, r.size * 0.9]], me = this.tileRect(this.player.rx === undefined ? this.player.x : this.player.rx, this.player.ry === undefined ? this.player.y : this.player.ry); if (me) keep.push([me.left + me.size / 2, me.top + me.size / 2, me.size * 0.8]);    
-      for (const q of S.points || []) { const pr = this.tileRect(q.x, q.y); if (pr) keep.push([pr.left + pr.size / 2, pr.top + pr.size / 2, pr.size * 1.2]); }
+      const keep = [[sx, sy, r.size * 0.9, 100]], me = this.tileRect(this.player.rx === undefined ? this.player.x : this.player.rx, this.player.ry === undefined ? this.player.y : this.player.ry); if (me) keep.push([me.left + me.size / 2, me.top + me.size / 2, me.size * 0.8, 40]);    
+      for (const q of S.points || []) { const pr = this.tileRect(q.x, q.y); if (pr) keep.push([pr.left + pr.size / 2, pr.top + pr.size / 2, pr.size * 1.2, 10]); }
       const hud = this.hudRects(), mx = me ? me.left + me.size / 2 : sx, my = me ? me.top + me.size / 2 : sy;    
       const R0 = Math.max(sx, mx) + gap, L0 = Math.min(sx, mx) - gap - pw, T0 = Math.min(sy, my) - gap - ph, B0 = Math.max(sy, my) + gap;
       const cand = [[sx + gap, sy - ph * 0.42, 1], [sx - gap - pw, sy - ph * 0.42, -1], [sx - pw / 2, sy - gap - ph, 0], [sx - pw / 2, sy + gap, 0], [sx + gap, sy - ph + 24, 1], [sx - gap - pw, sy - ph + 24, -1], [sx + gap, sy - 24, 1], [sx - gap - pw, sy - 24, -1],
@@ -15657,7 +15718,7 @@ window.HELP_GIST = {
       let best = null;
       for (const [l0, t0, sd] of cand) {    
         const l = cl(l0, M, W - pw - M), t = cl(t0, M, H - ph - M), moved = Math.abs(l - l0) + Math.abs(t - t0);
-        const hits = keep.reduce((n, [x, y, rr], i) => n + (x + rr > l && x - rr < l + pw && y + rr > t && y - rr < t + ph ? (i === 0 ? 100 : 10) : 0), 0)
+        const hits = keep.reduce((n, [x, y, rr, wgt]) => n + (x + rr > l && x - rr < l + pw && y + rr > t && y - rr < t + ph ? wgt : 0), 0)
           + hud.reduce((n, q) => n + (q.l < l + pw && q.r > l && q.t < t + ph && q.b > t ? 3 : 0), 0);
         const score = hits * 1000 + moved + Math.hypot(l + pw / 2 - sx, t + ph / 2 - sy) * 0.3; if (!best || score < best[3]) best = [l, t, sd, score];
       }
@@ -15705,13 +15766,15 @@ window.HELP_GIST = {
       const hud = this.hudRects(), me = this.tileRect(this.player.rx === undefined ? this.player.x : this.player.rx, this.player.ry === undefined ? this.player.y : this.player.ry);
       const mR = me ? { l: me.left - me.size * 0.6, t: me.top - me.size * 0.6, r: me.left + me.size * 1.6, b: me.top + me.size * 1.6 } : null;    
       const cand = [[A.r + gap, cy - ph / 2], [A.l - gap - pw, cy - ph / 2], [cx - pw / 2, A.b + gap], [cx - pw / 2, A.t - gap - ph], [A.r + gap, A.t], [A.r + gap, A.b - ph]];    
-      if (mR) cand.push([A.r + gap, mR.t - 12 - ph], [A.r + gap, mR.b + 12], [A.l - gap - pw, mR.t - 12 - ph], [mR.l - 12 - pw, cy - ph / 2]);    
+      if (mR) cand.push([A.r + gap, mR.t - 12 - ph], [A.r + gap, mR.b + 12], [A.l - gap - pw, mR.t - 12 - ph], [mR.l - 12 - pw, cy - ph / 2], [mR.r + 12, cy - ph / 2], [mR.r + 12, mR.t - 12 - ph], [mR.r + 12, mR.b + 12]);    
+      const crossMe = (x1, y1, x2, y2) => { if (!mR) return false; for (let k = 0; k <= 16; k++) { const x = x1 + (x2 - x1) * k / 16, y = y1 + (y2 - y1) * k / 16; if (x > mR.l && x < mR.r && y > mR.t && y < mR.b) return true; } return false; };    
       let best = null;
       for (const [l0, t0] of cand) {
         const l = cl(l0, M, W - pw - M), t = cl(t0, M, H - ph - M);
         const over = Math.max(0, Math.min(l + pw, A.r + 8) - Math.max(l, A.l - 8)) * Math.max(0, Math.min(t + ph, A.b + 8) - Math.max(t, A.t - 8));
+        const lx = cl(cx, l, l + pw), ly = cl(cy, t, t + ph);
         const hits = hud.reduce((n, q) => n + (q.l < l + pw && q.r > l && q.t < t + ph && q.b > t && !(q.l <= A.l && q.r >= A.r && q.t <= A.t && q.b >= A.b) ? 1 : 0), 0)
-          + (mR && mR.l < l + pw && mR.r > l && mR.t < t + ph && mR.b > t ? 4 : 0);
+          + (mR && mR.l < l + pw && mR.r > l && mR.t < t + ph && mR.b > t ? 15 : 0) + (crossMe(lx, ly, cl(lx, B.l, B.r), cl(ly, B.t, B.b)) ? 1 : 0);    
         const score = over * 10 + hits * 3000 + Math.abs(l - l0) + Math.abs(t - t0) + Math.hypot(l + pw / 2 - cx, t + ph / 2 - cy) * 0.3; if (!best || score < best[2]) best = [l, t, score];
       }
       const [left, top] = best; pn.style.left = Math.round(left) + 'px'; pn.style.top = Math.round(top) + 'px';
@@ -16631,7 +16694,7 @@ window.HELP_GIST = {
       choices.push({ label: tr("", "", ""), fn: () => this.message(tr("", "", "")) });
       if (this.heldDmg()) choices.push({ label: tr("" + this.activeTool().n + '）', "" + tn(this.activeTool().n) + ')', "" + tn(this.activeTool().n) + '）'), fn: () => this.talk(tr("人", "", "人"), [tr("" + (j.hit ? "" : "") + "", "" + (j.hit ? "" : "") + "", "" + (j.hit ? "" : "") + "")], [{ label: tr('不了', 'No', 'やめる') }, { label: tr('動手', 'Strike', ""), fn: () => this.jiaoHurt(e) }], { who: e }) });    
       choices.push({ label: tr('走開', "", "") });
-      this.talk(tr("人", "", "人"), paras.length ? paras : [tr("", "", "")], choices);
+      this.talk(tr("人", "", "人"), paras.length ? paras : [tr("", "", "")], choices, { who: e });    
     }
     jiaoHurt(e) {
       const p = this.player, j = p.jiao || (p.jiao = {}); j.hit = (j.hit || 0) + 1; this.ents.remove(e); this.jiaoRoll = this.nightNo();
@@ -23692,7 +23755,7 @@ window.HELP_GIST = {
     g.talk(tr('引路', 'Tutorial', '手引き'), [
       tr('要不要有人引路？紅框一步一步領你走，看每個鍵是做什麼的：照著做了，才往下走。遊戲照走，隨時可以結束。', 'Would you like a tutorial? It shows you what each key does, one step at a time: do what it says and it moves on. The game keeps running, and you can stop at any time.', '手引きをやってみる？キーが何をするか、一歩ずつ教える。言われたとおりにやれば次へ進む。ゲームは止まらず、いつでもやめられる。'),
       tr('用鍵盤、滑鼠玩的選「鍵盤」，用手柄玩的選「手柄」，用手指點螢幕的選「觸控」。', 'Pick Keyboard if you play with keyboard and mouse, Gamepad if you play with a controller, Touch if you tap the screen.', 'キーボードとマウスで遊ぶなら「キーボード」、コントローラーなら「ゲームパッド」、画面をタップして遊ぶなら「タッチ」を選ぼう。'),
-    ], (pad ? [pd, kb, tc] : touch ? [tc, kb, pd] : [kb, pd, tc]).concat([{ label: tr('不用了', 'No thanks', 'いらない'), fn: () => { if (T) finish(false); store('off'); if (g.toast) g.toast(tr('引路', 'Tutorial', '手引き'), tr('想看的時候，暫停面板裡有「引路」。', 'Whenever you want it, the pause panel has “Tutorial”.', 'やりたくなったら、一時停止画面に「手引き」がある。'), 5000); } }]));
+    ], (pad ? [pd, kb, tc] : touch ? [tc, kb, pd] : [kb, pd, tc]).concat([{ label: tr('不用了', 'No thanks', 'いらない'), fn: () => { if (T) finish(false); store('off'); if (g.toast) g.toast(tr('引路', 'Tutorial', '手引き'), tr('想看的時候，暫停面板裡有「引路」。', 'Whenever you want it, the pause panel has “Tutorial”.', 'やりたくなったら、一時停止画面に「手引き」がある。'), 5000); } }]), { obj: { x: g.player.x, y: g.player.y } });    
     return true;
   }
   function tick(dt) {
