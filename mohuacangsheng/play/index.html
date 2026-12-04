@@ -58,7 +58,7 @@ small, sup { font-size: max(13px, .83em); }
 #seal span:nth-child(4) { grid-column: 1; grid-row: 2; }
 
 
-#vitals { position: absolute; left: calc(24px + env(safe-area-inset-left, 0px)); top: calc(110px + env(safe-area-inset-top, 0px)); display: flex; gap: 24px; align-items: flex-start; }
+#vitals { position: absolute; left: calc(24px + env(safe-area-inset-left, 0px)); top: calc(110px + env(safe-area-inset-top, 0px)); display: flex; gap: calc(24px * var(--fs, 1)); align-items: flex-start; }
 .bar { position: relative; width: 22px; height: 180px; border: 2px solid rgba(28,26,23,.75); border-radius: 12px; background: rgba(239,229,207,.5); overflow: visible; }
 .bar > div { position: absolute; left: 3px; right: 3px; bottom: 3px; height: calc((100% - 6px) * var(--p, 0.3)); border-radius: 9px; transition: height .25s ease; opacity: .88; }
 .bar::after { content: ''; position: absolute; left: 3px; right: 3px; top: 3px; bottom: 3px; pointer-events: none;   
@@ -333,7 +333,7 @@ html.rot .tosspanel h2, html.rot #toss-help { display: none; } html.rot .tosspan
 #craft-cats button small { float: right; color: inherit; opacity: .6; font: 13px var(--ui); margin-left: 6px; }
 #craft-list { flex: 1; display: flex; flex-direction: column; gap: 6px; max-height: calc(calc(100 * var(--vh)) - 220px); overflow: auto; }
 @media (max-width: 720px) { .craftbody { flex-direction: column; } #craft-cats { flex-direction: row; flex-wrap: wrap; } }
-.recipe { display: grid; grid-template-columns: 230px 1fr 56px 1fr 80px; align-items: center; gap: 10px; padding: 6px 10px; position: relative; border: 1px solid rgba(28,26,23,.25); border-radius: 4px; background: rgba(255,248,234,.6); font-size: 14px; }
+.recipe { display: grid; grid-template-columns: 230px 1fr calc(56px * var(--fs, 1)) 1fr calc(80px * var(--fs, 1)); align-items: center; gap: 10px; padding: 6px 10px; position: relative; border: 1px solid rgba(28,26,23,.25); border-radius: 4px; background: rgba(255,248,234,.6); font-size: 14px; }
 .recipe.cant { opacity: .55; }
 
 .recipe .head { display: flex; align-items: center; gap: 8px; align-self: stretch; min-width: 0; }
@@ -1472,12 +1472,12 @@ html.rot #warn.tag > .panel > p:not(.dim) { font-size: 14px; line-height: 1.55; 
   #wornwrap .slot.worn .cost { display: none; }
   #wornwrap .slot.worn .ch.word { font-size: 24px; }
   #wornwrap .slot.worn.empty .ch { font-size: 26px; }
-  html:root #vitals { gap: 36px; }
+  html:root #vitals { gap: calc(36px * var(--fs, 1)); }
   html:root #vitals .bar > span { font-size: 26px; line-height: 1.12; min-width: 0; padding: 0 2px; letter-spacing: -.02em; }
   html:root #vitals .bar > span small { font-size: 26px; letter-spacing: -.06em; margin: 0; }
   html:root.lang-en #vitals .bar > span small { display: block; }
   html:root #vitals .bar { height: 130px; }
-  html:root.lang-en #vitals { gap: 52px; }
+  html:root.lang-en #vitals { gap: calc(52px * var(--fs, 1)); }
   #marks .toast.mk-slip { max-width: calc(min(380px, 50 * var(--vw) - 44px) / .7); }
   #tut { left: 185px; transform: none; width: min(560px, calc(100 * var(--vw) - 285px)); padding: 2px 8px; row-gap: 0; }   
   #tut-head { line-height: 1.2; } #tut .tutbtns button { padding: 0 6px; line-height: 1.15; } #tut-body { line-height: 1.25; margin: 1px 0 0; } #tut-body kbd, #tut-body kbd.pad, #tut-body kbd.tp { line-height: 1.15; padding-top: 0; padding-bottom: 0; } #tut-bar { margin: 2px 0 1px; }
@@ -1514,12 +1514,12 @@ html.rot #bottom .slot .ch.word.long { font-size: calc(7.5px / .464); }
 html.rot #wornwrap .slot.worn .cost { display: none; }
 html.rot #wornwrap .slot.worn .ch.word { font-size: 24px; }
 html.rot #wornwrap .slot.worn.empty .ch { font-size: 26px; }
-html.rot #vitals { gap: 36px; }
+html.rot #vitals { gap: calc(36px * var(--fs, 1)); }
 html.rot #vitals .bar > span { font-size: 26px; line-height: 1.12; min-width: 0; padding: 0 2px; letter-spacing: -.02em; }
 html.rot #vitals .bar > span small { font-size: 26px; letter-spacing: -.06em; margin: 0; }
 html.rot.lang-en #vitals .bar > span small { display: block; }
 html.rot #vitals .bar { height: 130px; }
-html.rot.lang-en #vitals { gap: 52px; }
+html.rot.lang-en #vitals { gap: calc(52px * var(--fs, 1)); }
 html.rot #marks .toast.mk-slip { max-width: calc(min(380px, 50 * var(--vw) - 44px) / .7); }
 html.rot #tut { left: 185px; transform: none; width: min(560px, calc(100 * var(--vw) - 285px)); padding: 2px 8px; row-gap: 0; }
 html.rot #tut-head { line-height: 1.2; } html.rot #tut .tutbtns button { padding: 0 6px; line-height: 1.15; } html.rot #tut-body { line-height: 1.25; margin: 1px 0 0; } html.rot #tut-body kbd, html.rot #tut-body kbd.pad, html.rot #tut-body kbd.tp { line-height: 1.15; padding-top: 0; padding-bottom: 0; } html.rot #tut-bar { margin: 2px 0 1px; }
@@ -1571,12 +1571,12 @@ html.rot #tut-head { line-height: 1.2; } html.rot #tut .tutbtns button { padding
   html:not(.rot) #wornwrap .slot.worn .cost { display: none; }
   html:not(.rot) #wornwrap .slot.worn .ch.word { font-size: 24px; }
   html:not(.rot) #wornwrap .slot.worn.empty .ch { font-size: 26px; }
-  html:not(.rot) #vitals { gap: 36px; }
+  html:not(.rot) #vitals { gap: calc(36px * var(--fs, 1)); }
   html:not(.rot) #vitals .bar > span { font-size: 26px; line-height: 1.12; min-width: 0; padding: 0 2px; letter-spacing: -.02em; }
   html:not(.rot) #vitals .bar > span small { font-size: 26px; letter-spacing: -.06em; margin: 0; }
   html:not(.rot).lang-en #vitals .bar > span small { display: block; }
   html:not(.rot) #vitals .bar { height: 130px; }
-  html:not(.rot).lang-en #vitals { gap: 52px; }
+  html:not(.rot).lang-en #vitals { gap: calc(52px * var(--fs, 1)); }
   html:not(.rot) #tp-btns button { font-size: 13px; }
   html:not(.rot) #tp-btns button.word { font-size: 9px; }
   html:not(.rot) #tp-more button { font-size: 13px; }
@@ -1610,6 +1610,22 @@ html.fit-row #hud #bottom > .rowline { position: relative; left: var(--fit-row-d
 html.layedit #tp-more > button.fold { display: block; }
 html.layedit #tp-more > button.tp-fold, html.layedit #tp-more .tp-pop { display: none !important; }
 #touchpad.gazing #tp-more > button.tp-fold, #touchpad.gazing #tp-more .tp-pop { display: none; }   
+
+#touchpad, .slot, #seal, #soulring, #jingbeads { --fs: 1; }
+
+#pause-textsize button { min-width: 0; }
+html.rows-dx #hud #bottom > .rowline { position: relative; left: var(--rows-dx); }
+#wornstats { line-height: calc(1.55 - .5 * (var(--fs, 1) - 1)); }
+
+#craft.wrapnote .recipe { grid-template-columns: 170px minmax(0, 1fr) calc(56px * var(--fs, 1)) calc(80px * var(--fs, 1)); }
+#craft.wrapnote .recipe .needs > span, #craft.narrow .recipe .needs > span { display: inline-block; }   
+#craft.wrapnote .recipe .head { grid-row: 1; grid-column: 1; } #craft.wrapnote .recipe .needs { grid-row: 1; grid-column: 2; }
+#craft.wrapnote .recipe .sta { grid-row: 1; grid-column: 3; } #craft.wrapnote .recipe .btns { grid-row: 1; grid-column: 4; }
+#craft.wrapnote .recipe .note { grid-row: 2; grid-column: 1 / -1; }
+#craft.wrapnote .recipe.choose .btns { grid-row: 2; grid-column: 2 / -1; } #craft.wrapnote .recipe.choose .note { grid-row: 3; }
+#craft.narrow .recipe { grid-template-columns: calc(150px * var(--fs, 1)) minmax(0, 1fr); } #craft.narrow .recipe .note { display: none; } #craft.narrow .recipe .needs span { white-space: normal; }
+#craft.narrow .recipe.choose .btns { grid-column: 1 / -1; }   
+html.lang-ja .recipe .sta { white-space: normal; }         
 
 </style>
 <canvas id="world"></canvas>
@@ -2224,6 +2240,7 @@ html.layedit #tp-more > button.tp-fold, html.layedit #tp-more .tp-pop { display:
     <p class="dim small" data-en="Everything on the island has stopped. Press <kbd>Esc</kbd> or “Resume” to go back." data-ja="島のすべてが止まった。<kbd>Esc</kbd> か「再開」で戻る。">島上的一切都停了。按 <kbd>Esc</kbd> 或點「繼續」回去。</p>
     <div class="row"><button id="pause-resume" data-en="Resume" data-ja="再開">繼續</button><button id="pause-help" class="ghost" data-en="The Way to Survive" data-ja="生存の道">生存之道</button><button id="pause-tut" class="ghost" title="一步一步教每個鍵（鍵盤或手柄）" data-en-title="What each key does, step by step (keyboard or gamepad)" data-ja-title="キーが何をするか一歩ずつ（キーボードかゲームパッド）" data-en="Tutorial" data-ja="手引き">引路</button><button id="pause-pad" class="ghost" title="手柄的讀數、布局、教一遍（v0.9.74 試做）" data-en-title="Gamepad readout, layout and a short setup (trial, v0.9.74)" data-ja-title="ゲームパッドの読み取り値・配置・設定のやり直し（v0.9.74 試作）" data-en="Gamepad" data-ja="ゲームパッド">手柄</button><button id="pause-home" class="ghost" data-en="Main Menu" data-ja="タイトルへ">回到主頁</button><button id="pause-flee" class="ghost hidden">認輸</button><button id="pause-call" class="ghost hidden" title="" data-en-title="" data-ja-title="" data-en="Call out" data-ja="名乗りを上げる">叫陣</button></div>
     <div class="row pause-langs" id="pause-langs"><span class="dim lab" data-en="Text" data-ja="言語">文字</span><button id="pause-lang" class="ghost" data-noconv data-han title="切換繁體／簡體">简体中文</button><button id="pause-en" class="ghost" data-noconv data-han title="English / 中文">English</button><button id="pause-ja" class="ghost" data-noconv data-han lang="ja" title="日本語 / 中文">日本語</button></div>
+    <div class="row pause-sound" id="pause-text-row"><span class="dim lab" data-en="Text size" data-ja="文字の大きさ">字級</span><div class="seg" id="pause-textsize"></div><span class="dim small" data-en="Only the words grow; buttons, slots and the map stay" data-ja="大きくなるのは文字だけ。ボタン・マス・地図はそのまま">只放大字；按鈕、格子、地圖不變</span></div>
     <div class="row pause-sound" id="pause-sound-row"><span class="dim lab" data-en="Sound" data-ja="音">聲音</span><span class="seg"><button data-sound="on" data-en="On" data-ja="オン">開</button><button data-sound="off" data-en="Off" data-ja="オフ">關</button></span><span class="dim small" data-en="All of it, ambience included; N in the game too." data-ja="環境音もまとめて。ゲーム中は N でも。">連背景聲一起；遊戲裡按 N 也能開關。</span></div>   
     <div class="row pause-amb" id="pause-amb-row"><span class="dim lab" data-en="Ambience" data-ja="環境音">背景聲</span><input type="range" id="pause-amb" min="0" max="100" step="5" value="60" data-en-title="Ambience volume (the sounds of where you stand)" data-ja-title="環境音の大きさ（立っている場所の音）" title="背景聲的大小（照你站的地方換）"><span class="dim small" id="pause-amb-val"></span></div>
     <div class="row pause-touch" id="pause-touch-row"><span class="dim lab" data-en="Touch" data-ja="タッチ">觸控</span><button id="pause-touch" class="ghost"></button><span class="dim small" data-en="A stick at the lower left to walk, buttons at the lower right to take, use, eat and craft" data-ja="左下のスティックで歩き、右下のボタンで取る・置く・食べる・作る">左下搖桿走路，右下按鈕取、放、吃、造</span><button id="pause-layout" class="ghost" data-en="Arrange the screen" data-ja="画面の配置">調整介面</button></div>
@@ -2852,6 +2869,78 @@ html.layedit #tp-more > button.tp-fold, html.layedit #tp-more .tp-pop { display:
    
   const init = () => { if (EN.on) EN.apply(); else { EN.ready = true; EN.sync(); } };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else setTimeout(init, 0);
+})();
+
+</script>
+<script>
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+(function () {
+  'use strict';
+  const KEY = 'xieyi.textsize', SIZES = [100, 115, 130], DECK = 130;    
+  const PX = /(\d*\.?\d+)px/g;
+  let prepped = false, done = 0, shorts = 0;    
+  const T = (zh, en, ja) => (window.tr ? window.tr(zh, en, ja) : zh);
+  function saved() { let v = null; try { v = parseInt(localStorage.getItem(KEY), 10); } catch (e) { v = null; } return SIZES.indexOf(v) >= 0 ? v : null; }
+  function deflt() {    
+    try { const s = window.XIEYI_STEAM; if (s && typeof s.deck === 'function' && s.deck()) return DECK; } catch (e) {   }
+    return 100;
+  }
+  function pref() { return saved() || deflt(); }
+  const scaled = (v) => !!v && v.indexOf('px') >= 0 && v.indexOf('--fs') < 0;
+  const times = (v) => v.replace(PX, 'calc($1px * var(--fs, 1))');
+  function rewrite(rules) {
+    for (const r of rules) {
+      if (r.cssRules && !r.style) { rewrite(r.cssRules); continue; }    
+      const st = r.style; if (!st) continue;
+      const v = st.getPropertyValue('font-size');
+      if (v) { if (scaled(v)) { st.setProperty('font-size', times(v), st.getPropertyPriority('font-size')); done++; } continue; }
+       
+      const f = st.getPropertyValue('font'); if (scaled(f)) { st.setProperty('font', times(f), st.getPropertyPriority('font')); shorts++; }
+    }
+  }
+  function prep() {
+    if (prepped) return; prepped = true;
+    for (const sh of Array.from(document.styleSheets)) { let rules = null; try { rules = sh.cssRules; } catch (e) { rules = null; } if (rules) rewrite(rules); }
+  }
+   
+  function watch() {
+    if (!window.MutationObserver) return;
+    const one = (n) => { const go = () => { let rules = null; try { rules = n.sheet && n.sheet.cssRules; } catch (e) { rules = null; } if (rules) rewrite(rules); }; if (n.sheet) go(); else n.addEventListener('load', go, { once: true }); };
+    const mo = new MutationObserver((ms) => { for (const m of ms) for (const n of m.addedNodes) if (n.tagName === 'STYLE' || (n.tagName === 'LINK' && /stylesheet/i.test(n.rel || ''))) one(n); });
+    if (document.head) mo.observe(document.head, { childList: true });
+    const body = () => { if (document.body) mo.observe(document.body, { childList: true }); };
+    if (document.body) body(); else document.addEventListener('DOMContentLoaded', body);
+  }
+  function apply(v) {
+    prep();
+    const h = document.documentElement; h.style.setProperty('--fs', String(v / 100)); h.dataset.fs = String(v);
+  }
+  function set(v) {
+    if (SIZES.indexOf(v) < 0) return;
+    try { if (v === deflt()) localStorage.removeItem(KEY); else localStorage.setItem(KEY, String(v)); } catch (e) {   }
+    apply(v); rows();
+    const g = window.XIEYI && window.XIEYI.game; if (g) { g.hudSig = ''; if (g.updateHUD) g.updateHUD(); }
+    if (window.FIT && window.FIT.schedule) window.FIT.schedule();    
+  }
+  function rows() {    
+    const box = document.getElementById('pause-textsize'); if (!box) return;
+    if (!box.firstElementChild) for (const v of SIZES) { const b = document.createElement('button'); b.type = 'button'; b.dataset.fs = String(v); b.setAttribute('data-noconv', ''); b.addEventListener('click', () => set(v)); box.appendChild(b); }
+    const cur = pref();
+    for (const b of box.children) { const v = parseInt(b.dataset.fs, 10); b.textContent = v + '%'; b.classList.toggle('on', v === cur); b.title = v === 100 ? T('原本的大小', 'The usual size', '標準の大きさ') : T('字放大到 ' + v + '%', 'Words at ' + v + '%', '文字を ' + v + '% に'); }
+  }
+  apply(pref()); watch();
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => { apply(pref()); rows(); }); else rows();
+  if (window.EN && window.EN.onChange) window.EN.onChange(rows);
+  window.XIEYI_TEXT = { KEY, SIZES, DECK, pref, set, apply, rows, scale: () => pref() / 100, count: () => ({ sizes: done, shorts }) };
 })();
 
 </script>
@@ -13009,7 +13098,7 @@ window.HELP_GIST = {
   const newGid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
    
    
-  const GAME_VER = 'v0.9.183';    
+  const GAME_VER = 'v0.9.184';    
    
   const SAVE_V = 6, saveV = (s) => s.v === 5 || s.v === 6;
    
@@ -13576,6 +13665,7 @@ window.HELP_GIST = {
    
   const viewWH = () => (window.XIEYI_ROT ? window.XIEYI_ROT.size() : [window.innerWidth, window.innerHeight]);
   const viewRect = (el) => (window.XIEYI_ROT && window.XIEYI_ROT.rect ? window.XIEYI_ROT.rect(el) : el.getBoundingClientRect());    
+  const zoomOf = (e) => { let z = 1; for (let n = e; n && n.nodeType === 1; n = n.parentElement) z *= parseFloat(getComputedStyle(n).zoom) || 1; return z || 1; };    
 
   class Game {
     constructor(seed, save, diff, slot) {
@@ -18917,7 +19007,16 @@ window.HELP_GIST = {
       { const bk = $('craft-back'), top = (this.craftBack || [])[(this.craftBack || []).length - 1], tr0 = top && G.RECIPES.find(x => x.id === top.id), nm = tr0 ? (tr0.out || tr0.title || '') : '';
         if (bk) { bk.classList.toggle('hidden', !top); if (top) bk.textContent = nm ? tr('← 回到「' + nm + '」', '← Back to ' + tn(nm), '← 「' + tn(nm) + '」に戻る') : tr('← 回到剛才那一樣', '← Back', '← さっきのものに戻る'); } }
       list.querySelectorAll('button').forEach(b => b.addEventListener('click', (ev) => { ev.stopPropagation(); if (b.dataset.shipfix) { this.repairShip(this.player.ship); this.buildCraft(); return; } if (b.dataset.godfix !== undefined) { this.godFix(this.godsOwned()[+b.dataset.godfix]); return; } this.craft(b.dataset.r, b.dataset.c); }));
+      this.craftFit(list);    
       this.craftHold(list);    
+    }
+    craftFit(list) {    
+      const cr = $('craft'); if (!cr || !list || !list.offsetParent) return;
+      cr.classList.remove('wrapnote', 'narrow');
+      const over = () => list.scrollWidth > list.clientWidth + 2;
+      if (!over()) return;
+      cr.classList.add('wrapnote'); if (!over()) return;
+      cr.classList.remove('wrapnote'); cr.classList.add('narrow');
     }
     craftHold(list) {    
       const sig = this.recipes().length + '|' + innerWidth + 'x' + innerHeight + '|' + EN.lang;
@@ -21180,6 +21279,57 @@ window.HELP_GIST = {
       document.documentElement.style.setProperty('--next-top', y + 'px');
       if (x) document.documentElement.style.setProperty('--next-left', x + 'px'); else document.documentElement.style.removeProperty('--next-left');
     }
+     
+    fitStatus() {    
+      const now = performance.now(); if (this.statusAt && now - this.statusAt < 400) return; this.statusAt = now;
+      const st = $('status'); if (!st) return;
+      const seen = (el) => !!el && el.getClientRects().length > 0;
+      if (this.statusCap) { st.style.removeProperty('max-width'); this.statusCap = 0; }
+      if (!seen(st)) return;
+      const s = viewRect(st); let edge = -Infinity;
+      for (const q of [this.hudBox('#vitals', true), this.hudBox('#seal')]) if (q && q.top < s.bottom + 2 && q.bottom > s.top && q.right + 6 > s.left && q.left < s.right) edge = Math.max(edge, q.right + 8);
+      if (edge === -Infinity) return;
+      const w = Math.floor((s.right - edge) / zoomOf(st)); if (w >= 140) { st.style.maxWidth = w + 'px'; this.statusCap = w; }
+    }
+    placeMsg() {    
+      const now = performance.now(); if (this.msgAt && now - this.msgAt < 400) return; this.msgAt = now;
+      const msg = $('msg'), tp = $('touchpad'); if (!msg) return;
+      const seen = (el) => !!el && el.getClientRects().length > 0;
+      if (this.msgCap) { msg.style.removeProperty('max-width'); this.msgCap = 0; }
+      if ((tp && !tp.classList.contains('hidden')) || !seen(msg) || !msg.textContent.trim()) return;
+      const r = viewRect(msg), z = zoomOf(msg), cx = (r.left + r.right) / 2, lh = (parseFloat(getComputedStyle(msg).lineHeight) || 24) * z, top = r.top - 2 * lh;    
+      let half = Infinity;
+      for (const sel of ['#topright .hudbtns', '#courlabel', '#soulring', '#jingbeads', '#btn-next', '#worn', '#wornstats', '#totemswitch', '#vitals']) {
+        const q = this.hudBox(sel, sel === '#vitals'); if (!q || q.bottom <= top || q.top >= r.bottom) continue;
+        half = Math.min(half, (q.left + q.right) / 2 >= cx ? q.left - 8 - cx : cx - q.right - 8);
+      }
+      if (!(half < (r.right - r.left) / 2)) return;
+      const w = Math.floor(Math.max(280, 2 * half) / z); msg.style.maxWidth = w + 'px'; this.msgCap = w;
+    }
+    placeLeft() {    
+      const now = performance.now(); if (this.leftAt && now - this.leftAt < 400) return; this.leftAt = now;
+      const html = document.documentElement, ts = $('totemswitch'), tp = $('touchpad'), seen = (el) => !!el && el.getClientRects().length > 0;
+      if (this.tsMoved && ts) { ts.style.removeProperty('top'); ts.style.removeProperty('bottom'); this.tsMoved = false; }
+      if (this.rowsDx) { html.classList.remove('rows-dx'); html.style.removeProperty('--rows-dx'); this.rowsDx = 0; }
+      if (tp && !tp.classList.contains('hidden')) return;    
+       
+      const ws = this.hudBox('#wornstats');
+      if (ts && seen(ts) && ws) { const r = viewRect(ts); if (r.top < ws.bottom + 4 && r.bottom > ws.top && r.left < ws.right && r.right > ws.left) { ts.style.top = Math.round(ts.offsetTop + ws.bottom + 4 - r.top) + 'px'; ts.style.bottom = 'auto'; this.tsMoved = true; } }
+       
+      const left = ['#vitals', '#worn', '#wornstats', '#totemswitch'].map(x => this.hudBox(x, x === '#vitals')).filter(Boolean);
+      const rows = [...document.querySelectorAll('#bottom > .rowline')].map(rl => this.hudBox(rl, 'kids')).filter(Boolean);
+      let dx = 0;
+      for (const q of rows) for (const b of left) if (b.top < q.bottom && b.bottom > q.top && b.right + 8 > q.left && b.left < q.right) dx = Math.max(dx, b.right + 8 - q.left);
+      if (!(dx > 0) || !rows.length) return;
+      dx = Math.min(dx, Math.min(...rows.map(q => viewWH()[0] - 16 - q.right)));
+      if (dx > 0) { html.style.setProperty('--rows-dx', Math.ceil(dx) + 'px'); html.classList.add('rows-dx'); this.rowsDx = dx; }
+    }
+    hudBox(sel, all) {    
+      let u = null; const seen = (el) => el.getClientRects().length > 0, root = typeof sel === 'string' ? null : sel;
+      const els = root ? (all === 'kids' ? root.querySelectorAll('*') : [root, ...(all ? root.querySelectorAll('*') : [])]) : document.querySelectorAll(all === 'kids' ? sel + ' *' : all ? sel + ', ' + sel + ' *' : sel);
+      els.forEach(el => { if (seen(el)) { const q = viewRect(el); if (q.right - q.left > 1) u = u ? { left: Math.min(u.left, q.left), top: Math.min(u.top, q.top), right: Math.max(u.right, q.right), bottom: Math.max(u.bottom, q.bottom) } : { left: q.left, top: q.top, right: q.right, bottom: q.bottom }; } });
+      return u;
+    }
     placeBars(force) {
       const flow = $('bars'), top = $('bars-top'), msg = $('msg'), bb = $('bossbar'), mb = $('minibars'), cv = $('world'); if (!flow || !top || !msg || !bb || !mb || !cv) return;
       const toFlow = () => { if (bb.parentNode !== flow) flow.insertBefore(bb, flow.firstChild); if (mb.parentNode !== flow) flow.appendChild(mb); };    
@@ -21262,7 +21412,7 @@ window.HELP_GIST = {
     updateHUD() {
       const p = this.player, w = this.world, t = this.facing();
       this.keysCtx();
-      this.bossBar(); this.miniBars(); this.placeNext(); this.placeBars(); this.buildHold(); if (this.shipUIOpen) this.buildShipUI();
+      this.bossBar(); this.miniBars(); this.fitStatus(); this.placeNext(); this.placeLeft(); this.placeMsg(); this.placeBars(); this.buildHold(); if (this.shipUIOpen) this.buildShipUI();
        
       const hat = this.hat();
       const ws = (this.totemOn() ? 1 : 0) + (this.totemReady() ? 1 : 0) + '|' + (hat ? Math.ceil(hat.fuel / 10) : '') + '|' + Math.round(this.takenMult() * 1000) + '|' + Math.round(this.dmgMult() * 1000) + '|' + Math.round(this.ironSpeed() * 1000) + '|' + this.wornList().map(s => this.effDays(s)).join(',');
@@ -22082,7 +22232,7 @@ window.HELP_GIST = {
   const XFER_KIND = 'xieyi-save';
    
    
-  const BUNDLE_KIND = 'xieyi-bundle', BUNDLE_PREFS = ['xieyi.slot', 'xieyi.lang', 'xieyi.amb', 'xieyi.pad2', 'xieyi.helpmode', 'xieyi.touchpad', 'xieyi.keys', 'xieyi.view'];    
+  const BUNDLE_KIND = 'xieyi-bundle', BUNDLE_PREFS = ['xieyi.slot', 'xieyi.lang', 'xieyi.amb', 'xieyi.pad2', 'xieyi.helpmode', 'xieyi.touchpad', 'xieyi.keys', 'xieyi.view', 'xieyi.textsize'];    
    
    
    
@@ -23996,7 +24146,7 @@ window.HELP_GIST = {
   const ROWS = ['#bars', '#toolbar', '#bagbar'];    
   const VARS = ['--fit-stick-b', '--fit-btns-b', '--fit-more-r', '--fit-more-b', '--fit-more-tr', '--fit-msg-w', '--fit-msg-dx', '--fit-row-dx'];
   const CLS = ['fit-stick', 'fit-btns', 'fit-more', 'fit-msg', 'fit-row'];
-  const S = { pending: false, sig: '', last: null, botTry: null, tried: null, trace: null };
+  const S = { pending: false, sig: '', last: null, botTry: null, tried: null, trace: null, msgWide: 0, msgText: null, msgKey: '' };    
 
   const viewSize = () => (window.XIEYI_ROT && window.XIEYI_ROT.size ? window.XIEYI_ROT.size() : [window.innerWidth, window.innerHeight]);
   const vr = (el) => { const b = window.XIEYI_ROT && window.XIEYI_ROT.rect ? window.XIEYI_ROT.rect(el) : el.getBoundingClientRect(); return [b.left, b.top, b.right, b.bottom]; };
@@ -24039,7 +24189,7 @@ window.HELP_GIST = {
     if (m.msg) {    
       const r = m.msg.r, cs = getComputedStyle(msg), pad = (parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight) + parseFloat(cs.borderLeftWidth) + parseFloat(cs.borderRightWidth)) * m.msg.z;
       const lh = (parseFloat(cs.lineHeight) || parseFloat(cs.fontSize) * 1.2) * m.msg.z;    
-      m.msg.cx = (r[0] + r[2]) / 2; m.msg.h1 = r[3] - r[1]; m.msg.lh = Math.min(lh, r[3] - r[1]); m.msg.pad = pad || 0; m.msg.wm = Math.min(0.9 * W, Math.max(r[2] - r[0], MSG_DESIGN));
+      m.msg.cx = (r[0] + r[2]) / 2; m.msg.h1 = r[3] - r[1]; m.msg.lh = Math.min(lh, r[3] - r[1]); m.msg.pad = pad || 0; m.msg.wm = Math.min(0.9 * W, Math.max(r[2] - r[0], MSG_DESIGN * fsK(), S.msgWide || 0));    
       const w0 = msg.style.width; msg.style.width = 'min-content'; const mc = vr(msg); msg.style.width = w0; m.msg.minw = mc[2] - mc[0];    
     }
     for (const el of document.querySelectorAll('#tp-stick, #tp-btns button, #tp-more > button')) if (seen(el) && placed(el)) m.fixed.push({ k: 'placed', r: vr(el) });
@@ -24251,9 +24401,19 @@ window.HELP_GIST = {
     const lay = [...document.querySelectorAll('[data-lay]')].map(e => (e.id || e.dataset.k || e.className) + (e.style.position === 'fixed' ? '@' + e.style.left + ',' + e.style.top : '') + (e.style.scale || '')).join(',');
     return [Math.round(W), Math.round(H), HTML.classList.contains('rot') ? 1 : 0, (window.EN && window.EN.lang) || '', pad && pad.classList.contains('hidden') ? 0 : 1, pad && pad.classList.contains('gazing') ? 1 : 0,
       HTML.classList.contains('layedit') ? 1 : 0, [...document.querySelectorAll('#tp-more > button:not(.off)')].map(b => b.dataset.k).filter(k => k !== 'Fold').join(','), q('#bagbar .slot'), q('#toolbar .slot'), vis('bars'), vis('bars-top'), vis('debuffs'), vis('hold'), q('#companions > *'),
-      EXTRA.map(x => (seen(document.querySelector(x)) ? 1 : 0)).join(''), lay].join('|');
+      EXTRA.map(x => (seen(document.querySelector(x)) ? 1 : 0)).join(''), lay, fsK(), Math.round((S.msgWide || 0) / 24)].join('|');    
   }
-  function check() { const s = sig(); if (s !== S.sig) { S.sig = s; schedule(); } }
+  const fsK = () => (window.XIEYI_TEXT && window.XIEYI_TEXT.scale ? window.XIEYI_TEXT.scale() : 1);    
+   
+   
+  function msgSeen() {
+    const el = $('msg'); if (!seen(el)) return;
+    const key = ((window.EN && window.EN.lang) || '') + '|' + fsK(); if (key !== S.msgKey) { S.msgKey = key; S.msgWide = 0; S.msgText = null; }
+    const t = el.textContent; if (t === S.msgText) return; S.msgText = t; if (!t.trim()) return;
+    const w0 = el.style.width, m0 = el.style.maxWidth; el.style.maxWidth = 'none'; el.style.width = 'max-content'; const r = vr(el); el.style.width = w0; el.style.maxWidth = m0;
+    const w = Math.min(0.9 * viewSize()[0], r[2] - r[0]); if (w > S.msgWide + 1) S.msgWide = w;
+  }
+  function check() { msgSeen(); const s = sig(); if (s !== S.sig) { S.sig = s; schedule(); } }
   window.addEventListener('resize', schedule);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(schedule);
   const EXTRA = [];
