@@ -14049,7 +14049,7 @@ window.HELP_GIST = {
   const newGid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
    
    
-  const GAME_VER = 'v0.9.190';    
+  const GAME_VER = 'v0.9.191';    
    
   const SAVE_V = 6, saveV = (s) => s.v === 5 || s.v === 6;
    
@@ -14134,7 +14134,9 @@ window.HELP_GIST = {
   const sealHash = (str) => U.seal(str);    
   const ZI_WAIT = 10;    
   const WEI_TOASTS_MAX = 16;    
-  const SLIP_MAX = 4, MEET_MS = 6500, MARK_HUD_MS = 500;    
+  const SLIP_MAX = 4, MEET_MS = 6500, MARK_HUD_MS = 500;
+  const MARK_BOX = ['talk', 'warn', 'seaask', 'fogask', 'takeask', 'read', 'namebox', 'bossask', 'toss'];    
+  let markBoxObs = null;    
   const TALK_PER_PAGE = 2, TALK_PAGE_W = 170;    
   const TOSS_DAYS = 19;    
   const PHOS_N = 8, PHOS_R = 6;    
@@ -22635,6 +22637,10 @@ window.HELP_GIST = {
       for (const e of document.querySelectorAll('#btn-next, #topright .hudbtns button')) { let on = false; if (tags.length && e.getClientRects().length) { const q = viewRect(e); on = tags.some(a => a.l < q.right + P && a.r > q.left - P && a.t < q.bottom + P && a.b > q.top - P); } e.classList.toggle('mk-near', on); }
     }
     markHooks() {    
+      if (!markBoxObs && window.MutationObserver) {    
+        markBoxObs = new MutationObserver((rs) => { const g = window.XIEYI && window.XIEYI.game; if (g && rs.some(r => !(r.target.closest && r.target.closest('svg')))) g.markHudAt = 0; });
+        for (const id of MARK_BOX) { const ov = $(id); if (ov) markBoxObs.observe(ov, { attributes: true, attributeFilter: ['class', 'style'], childList: true, subtree: true }); }
+      }
       if (this.markResize) return;
       this.markResize = () => { this.markHudAt = 0; this.markZoomAt = 0; for (const m of this.marks || []) { this.markSize(m); m.dx = undefined; } this.tickMarks(true); };
       window.addEventListener('resize', this.markResize);
@@ -22650,6 +22656,12 @@ window.HELP_GIST = {
           if (!e.getClientRects().length || e.closest('.hidden')) continue; const r = viewRect(e); if (r.width > 1 && r.height > 1) out.push({ l: r.left, t: r.top, r: r.right, b: r.bottom, sel: q });
         }
         const v = $('vitals'), vu = v && !v.closest('.hidden') && this.unionRect(v); if (vu) out.push(Object.assign(vu, { sel: '#vitals*' }));    
+        for (const id of MARK_BOX) {    
+          const ov = $(id), pn = ov && !ov.classList.contains('hidden') && ov.querySelector(':scope > .panel'); if (!pn || !pn.getClientRects().length) continue;
+          const r = viewRect(pn); if (r.width < 2 || r.height < 2) continue; let u = { l: r.left, t: r.top, r: r.right, b: r.bottom };
+          const h = pn.querySelector(':scope > h2'); if (h && h.getClientRects().length) { const q = viewRect(h); u = { l: Math.min(u.l, q.left), t: Math.min(u.t, q.top), r: Math.max(u.r, q.right), b: Math.max(u.b, q.bottom) }; }
+          out.push({ l: u.l - 4, t: u.t - 4, r: u.r + 4, b: u.b + 4, sel: '#' + id, box: true });
+        }
         this.markHudList = out;
       }
       return this.markHudList || [];
@@ -22679,7 +22691,7 @@ window.HELP_GIST = {
       for (const l0 of xs) for (const t0 of ys) {    
         const l = cl(l0, M, W - w - M), t = cl(t0, M, H - h - M), moved = Math.abs(l - l0) + Math.abs(t - t0);
         const hits = keep.reduce((n, [x, y, rr, wt]) => n + (x + rr > l && x - rr < l + w && y + rr > t && y - rr < t + h ? wt : 0), 0) * 1000
-          + hud.reduce((n, q) => { const ow = Math.min(q.r, l + w) - Math.max(q.l, l), oh = Math.min(q.b, t + h) - Math.max(q.t, t); return n + (ow > 0 && oh > 0 ? 1500 + ow * oh * 0.5 : 0); }, 0)
+          + hud.reduce((n, q) => { const ow = Math.min(q.r, l + w) - Math.max(q.l, l), oh = Math.min(q.b, t + h) - Math.max(q.t, t); return n + (ow > 0 && oh > 0 ? (q.box ? 6000 + ow * oh * 2 : 1500 + ow * oh * 0.5) : 0); }, 0)    
           + (avoid || []).reduce((n, q) => { const ow = Math.min(q.r, l + w) - Math.max(q.l, l), oh = Math.min(q.b, t + h) - Math.max(q.t, t); return n + (ow > 0 && oh > 0 ? 2000 + ow * oh * 0.5 : 0); }, 0);
         const sc = hits + moved + Math.hypot(l + w / 2 - sx, t + h / 2 - sy) * 0.3; if (!best || sc < best[2]) best = [l, t, sc];
       }
@@ -22717,7 +22729,7 @@ window.HELP_GIST = {
           }
           pos.forEach(([l, t], i) => {    
             const m = own[i], a = { l, t, w: m.w, h: m.h }, A = Math.max(1, m.w * m.h); if (l < M || l + m.w > W - M || t < M || t + m.h > H - M) { n += 10; out++; }
-            for (const q of hud) if (hit(a, q)) n += 3 * Math.min(1, 0.25 + (Math.min(l + m.w, q.r) - Math.max(l, q.l)) * (Math.min(t + m.h, q.b) - Math.max(t, q.t)) / A);
+            for (const q of hud) if (hit(a, q)) n += (q.box ? 10 : 3) * Math.min(1, 0.25 + (Math.min(l + m.w, q.r) - Math.max(l, q.l)) * (Math.min(t + m.h, q.b) - Math.max(t, q.t)) / A);    
             n += was.filter(q => hit(a, q)).length * 3;
           });
           const key = side + ',' + dir, sc = n * 100 + (side < 0 ? 1 : 0) + (dir < 0 ? 2 : 0) + (side ? 0 : 4) - (this.slipAt === key ? 50 : 0); if (!best || sc < best[0]) best = [sc, pos, key, out];    
@@ -22736,7 +22748,7 @@ window.HELP_GIST = {
         let best = null;
         for (const [l0, t0, sd, ex] of cand) {
           const l = cl(l0, M, W - wm - M), t = cl(t0, M, H - hs - M), a = { l, t, w: wm, h: hs };
-          const n = hud.filter(q => hit(a, q) && !(q.l <= A.l + 1 && q.r >= A.r - 1 && q.t <= A.t + 1 && q.b >= A.b - 1)).length * 3 + (hit(a, A) ? 5 : 0) + (hit(a, meBox) ? 4 : 0) + placedS.filter(q => hit(a, q)).length + ownB.filter(q => hit(a, q)).length * 2;    
+          const n = hud.reduce((s, q) => s + (hit(a, q) && !(q.l <= A.l + 1 && q.r >= A.r - 1 && q.t <= A.t + 1 && q.b >= A.b - 1) ? (q.box ? 10 : 3) : 0), 0) + (hit(a, A) ? 5 : 0) + (hit(a, meBox) ? 4 : 0) + placedS.filter(q => hit(a, q)).length + ownB.filter(q => hit(a, q)).length * 2;    
           const sc = n * 1000 + Math.abs(l - l0) + Math.abs(t - t0) + ex; if (!best || sc < best[0]) best = [sc, l, t, sd];
         }
         let [, l, t, sd] = best;
