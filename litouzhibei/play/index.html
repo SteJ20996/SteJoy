@@ -15,7 +15,7 @@
 <meta property="og:url" content="https://stejoy.com/litouzhibei/play/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#efe5cf">
-<meta name="generator" content="力透紙背 v0.13.9 demo (tools/litou/play.py)">
+<meta name="generator" content="力透紙背 v0.13.10 demo (tools/litou/play.py)">
 <link rel="icon" href="../../favicon.ico" sizes="any">
 <link rel="icon" href="../../assets/img/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../../assets/img/icon-180.png">
@@ -251,6 +251,37 @@ kbd { display: inline-block; min-width: 1.3em; padding: 0 .3em; border: 1px soli
 .slip.out { opacity: 0; transform: translateY(-8px); }
 @keyframes slip-in { from { opacity: 0; transform: translateY(12px) rotate(-1.5deg); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .slip, #aim .aim-ring { animation: none; } .slip { transition: opacity .3s; } }
+/* v0.13.10 提示分四種、貼在發生的地方（ui.js 的 tagToast／syncTags）：
+   小紙籤 .you（人身旁）、貼條 .bar（墨條、字帖那一格，小尖角對著它）、名籤 .meet（敵頭上，跟著敵走；初見 .first 多一行說明）、題字 .ev（事發處，蓋下去） */
+#tags { position: fixed; inset: 0; pointer-events: none; z-index: 5; }
+.tag { position: absolute; left: 0; top: 0; pointer-events: none; white-space: nowrap; font: 15px/1.35 var(--font); color: var(--ink); }
+.tag.wait { visibility: hidden; }
+.tag.on { animation: tag-fade var(--life, 2s) linear both; }
+.tag.lost { visibility: hidden; }
+.tag.you, .tag.bar, .tag.meet { padding: 2px 9px 3px; background: rgba(255,250,238,.96); border: 1px solid rgba(28,26,23,.45); box-shadow: 2px 2px 0 rgba(28,26,23,.12); }
+.tag.you { border-radius: 2px; }
+.tag.you.on { animation-name: tag-rise; }
+.tag.bar { border-color: rgba(180,57,42,.6); }
+.tag.meet { border-radius: 3px; }
+.tag.red { color: var(--red-2); }
+.tag.gold { color: #8a6414; }
+.tag.dim { color: var(--ink-2); }
+.tag.ev { font-size: 21px; padding: 0 3px; text-shadow: 0 0 2px rgba(255,250,238,1), 0 0 5px rgba(255,250,238,.95), 0 0 10px rgba(255,250,238,.85); }
+.tag.ev.on { animation-name: tag-stamp; }
+.tag.meet.first { white-space: normal; max-width: min(290px, calc(100vw - 24px)); font: 14px/1.5 var(--ui); padding: 5px 11px 6px; border: 1.5px solid var(--ink); border-left: 4px solid var(--red); }
+.tag.meet.first b { font: 16px/1.3 var(--font); color: var(--red-2); margin-right: 6px; }
+/* 小尖角：照擺在錨點的哪一側（data-side），對著 --ax／--ay（錨點中心離框左上多遠） */
+.tag.meet::after, .tag.bar::after { content: ""; position: absolute; width: 8px; height: 8px; background: rgba(255,250,238,.96); border: 0 solid; border-color: inherit; transform: rotate(45deg); }
+.tag.meet[data-side="up"]::after, .tag.bar[data-side="up"]::after { left: calc(var(--ax, 50%) - 5px); bottom: -5px; border-width: 0 1px 1px 0; }
+.tag.meet[data-side="down"]::after, .tag.bar[data-side="down"]::after { left: calc(var(--ax, 50%) - 5px); top: -5px; border-width: 1px 0 0 1px; }
+.tag.meet[data-side="right"]::after, .tag.bar[data-side="right"]::after { top: calc(var(--ay, 50%) - 5px); left: -5px; border-width: 0 0 1px 1px; }
+.tag.meet[data-side="left"]::after, .tag.bar[data-side="left"]::after { top: calc(var(--ay, 50%) - 5px); right: -5px; border-width: 1px 1px 0 0; }
+.tag.meet.first::after { border-color: var(--ink); }
+@keyframes tag-fade { 0% { opacity: 0; } 8% { opacity: 1; } 82% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes tag-rise { 0% { opacity: 0; transform: translateY(8px) rotate(-1.5deg); } 10% { opacity: 1; transform: rotate(-1deg); } 82% { opacity: 1; transform: translateY(-2px) rotate(-1deg); } 100% { opacity: 0; transform: translateY(-9px) rotate(-1deg); } }
+@keyframes tag-stamp { 0% { opacity: 0; transform: scale(1.5) rotate(-5deg); } 9% { opacity: 1; transform: scale(.94) rotate(0); } 15% { transform: none; } 80% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(-10px); } }
+@media (prefers-reduced-motion: reduce) { .tag.on, .tag.you.on, .tag.ev.on { animation-name: tag-fade; } }
+html.touch-land .tag { font-size: 14px; } html.touch-land .tag.ev { font-size: 18px; } html.touch-land .tag.meet.first { font-size: 13px; max-width: min(250px, calc(100vw - 24px)); } html.touch-land .tag.meet.first b { font-size: 15px; }   /* 手機橫拿：字小一點（仍不小於 13 點） */
 #book-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 8px; margin: 10px 0; }
 .bk { display: grid; grid-template-columns: 54px 1fr; gap: 2px 10px; align-items: center; border: 1px solid rgba(28,26,23,.3); padding: 6px 10px; background: rgba(255,250,238,.7); }
 .bk .c { grid-row: span 2; font: 46px/1 var(--font); text-align: center; }
@@ -945,6 +976,8 @@ html.touch #dimcard-body p:has(kbd) { display: none; } html.touch #dimcard-body 
   <!-- v0.13.7 引路的指線（ui.js 的 syncAim）與第一次發生時的小紙籤（slip／tip） -->
   <svg id="aim" class="hidden" aria-hidden="true"><path class="aim-line" d=""/><rect class="aim-ring"/><circle class="aim-dot" r="0"/></svg>
   <div id="slips" aria-live="polite"></div>
+  <!-- v0.13.10 提示分四種、貼在發生的地方（ui.js 的 tagToast／syncTags）：小紙籤、貼條、名籤、題字 -->
+  <div id="tags" aria-live="polite"></div>
   <div id="coach" class="hidden">
     <div class="coach-top"><span id="coach-step" class="dim small"></span><button id="coach-skip" class="ghost small" title="跳過教程（Esc）" data-en-title="Skip the tutorial (Esc)" data-ja-title="チュートリアルを飛ばす（Esc）" data-vi-title="Bỏ qua hướng dẫn (Esc)" data-en="Skip tutorial" data-ja="チュートリアルを飛ばす" data-vi="Bỏ qua hướng dẫn">跳過教程</button></div>
     <div id="coach-vis"></div>
@@ -1368,7 +1401,7 @@ html.touch #dimcard-body p:has(kbd) { display: none; } html.touch #dimcard-body 
   'use strict';
   const R = {};
 
-  R.VERSION = '0.13.9';
+  R.VERSION = '0.13.10';
   R.TITLE = '力透紙背'; R.TITLE_EN = 'Through the Page';
   R.W = 24; R.H = 14;   // 一張紙：寬 24 格、高 14 格（三維時是紙的寬高，深另算）
 
@@ -2705,7 +2738,7 @@ html.touch #dimcard-body p:has(kbd) { display: none; } html.touch #dimcard-body 
     boss(g, e, tg, fdt) {
       const p = g.p, frac = e.hp / e.hpMax;
       const ph = frac > 0.5 ? 1 : frac > 0.25 ? 2 : 3;
-      if (ph !== e.phase) { e.phase = ph; e.sweepT = Math.min(e.sweepT, 2.5); g.emit('toast', { s: ph === 2 ? '塗要降維了：找那道缺口' : '塗急了：橫豎都會掃', k: 'red' }); }
+      if (ph !== e.phase) { e.phase = ph; e.sweepT = Math.min(e.sweepT, 2.5); g.emit('toast', { s: ph === 2 ? '塗要降維了：找那道缺口' : '塗急了：橫豎都會掃', k: 'red', at: { meet: e } }); }
       e.atkT -= fdt;
       if (e.atkT <= 0) {
         e.atkT = (ph === 1 ? 2.6 : 2.1) / g.foeMul('spd');
@@ -2784,7 +2817,7 @@ html.touch #dimcard-body p:has(kbd) { display: none; } html.touch #dimcard-body 
       if (m.T <= 0 && e.id < o.id) {
         for (const x of [e, o]) { x.live = false; g.dropFoe(x); }
         const n = FOES.spawn(g, m.into, mx, my, { merged: true });
-        g.emit('toast', { s: '合 · ' + m.into, k: 'red' });
+        g.emit('toast', { s: '合 · ' + m.into, k: 'red', at: { meet: n } });   // 名籤：掛在合成的那個字頭上（v0.13.10）
         g.text('合', n.x, n.y - 0.8, 'red');
         SFX.merged();
       }
@@ -2936,7 +2969,7 @@ html.touch #dimcard-body p:has(kbd) { display: none; } html.touch #dimcard-body 
     stroke(g, code) {
       const L = g.line, p = g.p;
       g.marks.push({ code, pts: R.STROKES[code].dot ? null : window.ZHAN_INPUT.strokePts(code, p.x + L.face * 1.0, p.y, 1.2), x: p.x + L.face * 0.9, y: p.y, fx: L.face, fy: 0, r: 0.35, t: 0, life: 0.6, seed: (Math.random() * 1e9) | 0, small: true });
-      if (L.stall > 0) { L.queued = code; g.emit('toast', { s: '筆滯', k: 'dim' }); return; }   // 記下來，滯一過就寫（update）
+      if (L.stall > 0) { L.queued = code; g.emit('toast', { s: '筆滯', k: 'dim', at: 'you' }); return; }   // 記下來，滯一過就寫（update）
       const t = LINE.front(g, L.face);
       if (!t) { L.k = 0; if (g.buf.length) { g.buf = []; g.emit('buf'); } return; }
       if (L.target !== t) { L.target = t; L.k = 0; }
@@ -2950,7 +2983,7 @@ html.touch #dimcard-body p:has(kbd) { display: none; } html.touch #dimcard-body 
         L.k = 0; g.buf = []; L.stall = C.stall;
         const lim = p.x + Math.sign(t.x - p.x) * C.stop;
         t.x = Math.sign(t.x - p.x) < 0 ? Math.min(t.x + C.surge, lim) : Math.max(t.x - C.surge, lim);
-        g.emit('toast', { s: '錯筆：「' + t.t + '」是 ' + R.seqNames(t.seq) + '（' + R.seqKeys(t.seq) + '）', k: 'red' });
+        g.emit('toast', { s: '錯筆：「' + t.t + '」是 ' + R.seqNames(t.seq) + '（' + R.seqKeys(t.seq) + '）', k: 'red', at: { meet: t } });
         if (!g.tutor) g.run.lineWrong = (g.run.lineWrong || 0) + 1;   // 一字不差：教程裡寫錯的不算
         g.emit('wrong', t.t); g.emit('buf');
         SFX.fizzle();
@@ -3182,7 +3215,7 @@ html.touch #dimcard-body p:has(kbd) { display: none; } html.touch #dimcard-body 
     nextWave(g) {
       const sp = g.space, w = sp.def.waves[++sp.wave], cnt = g.foeMul('count');
       sp.queue = [];
-      if (w.boss) { SPACE.spawn(g, 'boss'); g.emit('toast', { s: hyper(g) ? '塗來了：字盾散在不同的 w 上，看影子寫掉它們' : '塗來了：先寫掉它的四面字盾', k: 'red' }); }
+      if (w.boss) { const b = SPACE.spawn(g, 'boss'); g.emit('toast', { s: hyper(g) ? '塗來了：字盾散在不同的 w 上，看影子寫掉它們' : '塗來了：先寫掉它的四面字盾', k: 'red', at: { meet: b } }); }
       else {
         for (let i = 0; i < Math.round((w.float || 0) * cnt); i++) sp.queue.push({ kind: 'float', pool: S.chars4 });
         for (let i = 0; i < Math.round((w.shoot || 0) * cnt); i++) sp.queue.push({ kind: 'shoot', pool: S.chars5 });
@@ -3243,7 +3276,7 @@ html.touch #dimcard-body p:has(kbd) { display: none; } html.touch #dimcard-body 
       }
       if (exposed) {
         b.exposedT += fdt;
-        if (b.exposedT > B.regrow) { b.exposedT = 0; SPACE.addShield(g, b); g.emit('toast', { s: '塗又長出一個字盾', k: 'red' }); }
+        if (b.exposedT > B.regrow) { b.exposedT = 0; SPACE.addShield(g, b); g.emit('toast', { s: '塗又長出一個字盾', k: 'red', at: { meet: b } }); }
         if (dist4(g, b) < b.r + p.r && b.touchCd <= 0) { if (g.hurt(10, 'boss')) b.touchCd = 1.2; }
       }
       b.atkT -= fdt;
@@ -3261,10 +3294,11 @@ html.touch #dimcard-body p:has(kbd) { display: none; } html.touch #dimcard-body 
         if (hyper(g)) {   // 四維的降維：一整個三維的體沿 w 壓過來，只留一個方盒子形的洞（x、y、z 都要對準）
           const z0 = U.clamp(p.z - h / 2 + U.rand(-1, 1), 0, Z - 2 - h), from = p.w < H.N / 2 ? H.N + 0.5 : -0.5;
           g.space.sheets.push({ axis: 'w', w: from, dir: from > p.w ? -1 : 1, speed: B.sweepSpd, hole: [x0, y0, x0 + h, y0 + h], z0, z1: z0 + h, warn: 1.6, dmg: 30, hit: false });
-          g.emit('toast', { s: '降維：一整個立體沿 w 壓過來，躲進金色的方盒子', k: 'red' });
+          g.emit('toast', { s: '降維：一整個立體沿 w 壓過來，躲進金色的方盒子', k: 'red', at: { ev: [x0 + h / 2, y0 + h / 2, z0 + h / 2] } });   // 題字：貼在那個方盒子上（v0.13.10）
         } else {   // 降維：一整張紙壓過來，只留一個洞
-          g.space.sheets.push({ z: b.z - 1, speed: B.sweepSpd, hole: [x0, y0, x0 + h, y0 + h], warn: 1.4, dmg: 30, hit: false });
-          g.emit('toast', { s: '降維：一整張紙壓過來，躲進那個洞', k: 'red' });
+          const s = { z: b.z - 1, speed: B.sweepSpd, hole: [x0, y0, x0 + h, y0 + h], warn: 1.4, dmg: 30, hit: false };
+          g.space.sheets.push(s);
+          g.emit('toast', { s: '降維：一整張紙壓過來，躲進那個洞', k: 'red', at: { ev: () => (s.dead || s.z < g.p.z ? null : [x0 + h / 2, y0 + h / 2, s.z]) } });   // 題字：貼在那個洞上，跟著紙壓過來
         }
         SFX.sweep();
       }
@@ -3327,7 +3361,7 @@ html.touch #dimcard-body p:has(kbd) { display: none; } html.touch #dimcard-body 
       }
       if (def.wind) {
         sp.windT -= dt;
-        if (sp.windT <= 0) { sp.windT = def.wind.every; const a = Math.random() * Math.PI * 2; sp.wind = [Math.cos(a) * def.wind.spd, Math.sin(a) * def.wind.spd]; if (fighting) g.emit('toast', { s: '風向變了', k: 'dim' }); }
+        if (sp.windT <= 0) { sp.windT = def.wind.every; const a = Math.random() * Math.PI * 2; sp.wind = [Math.cos(a) * def.wind.spd, Math.sin(a) * def.wind.spd]; if (fighting) g.emit('toast', { s: '風向變了', k: 'dim', at: 'you' }); }
       }
       if (def.fire) {
         const F = def.fire;
@@ -3401,7 +3435,7 @@ html.touch #dimcard-body p:has(kbd) { display: none; } html.touch #dimcard-body 
     shatter(g, e) {
       if (e.kind === 'shield' && e.boss) {
         const b = e.boss; b.shields = b.shields.filter(s => s !== e);
-        if (!b.shields.length) { b.exposedT = 0; g.emit('toast', { s: '字盾全破：塗露出來了，用筆打它，傷加倍', k: 'gold' }); }
+        if (!b.shields.length) { b.exposedT = 0; g.emit('toast', { s: '字盾全破：塗露出來了，用筆打它，傷加倍', k: 'gold', at: { meet: b } }); }
       }
       const n = e.kind === 'boss' ? 36 : 8;
       for (let i = 0; i < n; i++) { const a = Math.random() * Math.PI * 2, s = U.rand(1, 6); g.parts.push({ x: e.x, y: e.y, z: e.z, vx: Math.cos(a) * s, vy: Math.sin(a) * s, t: 0, life: U.rand(0.4, 0.9), s: U.rand(0.06, 0.2), k: 'ink' }); }
@@ -3477,6 +3511,7 @@ html.touch #dimcard-body p:has(kbd) { display: none; } html.touch #dimcard-body 
     },
     draw(r, g, opt) {
       const ctx = r.ctx, p = g.p, cam = SPACE.camera(r, g, opt && opt.back), P = cam.proj, sp = g.space || { orbs: [], sheets: [], bolts: [], fires: [], wind: [0, 0], def: SPACE.def(g) }, def = sp.def;
+      r.cam = cam;   // v0.13.10：題字貼在事發處，照這一幀的鏡頭投影（render.proj）
       const fogD = def.fog || 0, now = performance.now() / 1000;
       const fog = (z) => U.clamp(1 - (z - p.z) / (fogD || Z * 1.2), fogD ? 0.03 : 0.12, 1);
       const line = (s, col, w) => { if (!s) return; ctx.strokeStyle = col; ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(s[0][0], s[0][1]); ctx.lineTo(s[1][0], s[1][1]); ctx.stroke(); };
@@ -3579,20 +3614,23 @@ html.touch #dimcard-body p:has(kbd) { display: none; } html.touch #dimcard-body 
       const form = e.spawnT > 0 ? 1 - Math.min(1, e.spawnT / 0.8) : 1, al = (e.flash > 0 ? 0.45 : 0.95) * form * (0.35 + 0.65 * fog(e.z)) * (e.doomed ? 0.4 : 1);
       const ew = dw(g, e);
       if (hyper(g) && Math.abs(ew) > H.wSlice) { SPACE.drawGhost(r, g, e, cam, ew, form); return; }   // 四維：別的 w 上，只看得到影子
-      if (e.kind === 'dot') { const q = P(e.x, e.y, e.z); if (!q) return; r.dotBrush(ctx, q[0], q[1], 1, 1, e.r * q[2] * 1.1, FOE, al); return; }
+      if (e.kind === 'dot') { const q = P(e.x, e.y, e.z); if (!q) return; r.pin(e, q[0], q[1], Math.max(4, e.r * q[2] * 1.25)); r.dotBrush(ctx, q[0], q[1], 1, 1, e.r * q[2] * 1.1, FOE, al); return; }
       if (!SPACE.seen(g, e)) {   // 水氣裡看不清：只剩一團墨影
         const q = P(e.x, e.y, e.z); if (!q) return;
+        r.pin(e, q[0], q[1], 0.9 * q[2]);
         ctx.fillStyle = 'rgba(' + FOE + ',' + 0.12 * form + ')'; ctx.beginPath(); ctx.arc(q[0], q[1], 0.9 * q[2], 0, 7); ctx.fill(); return;
       }
       const size = e.kind === 'boss' ? 3.6 : e.kind === 'shield' ? 1.5 : 1.8;
       if (e.kind === 'boss') { const q = P(e.x, e.y, e.z); if (q) r.scribble(ctx, q[0], q[1], e.r * q[2] * 1.3, performance.now() / 1000, e.id); }
       const f = SPACE.slab(r, cam, e.t, e.x, e.y, e.z, size, e.kind === 'shield' ? '120,40,30' : FOE, al, e.kind === 'boss' ? 0.8 : 0.35, mir);
       if (!f) return;
+      const hinted = e.seq && e.seq.length >= 2 && e.spawnT <= 0 && !e.doomed && e.z >= p.z - 1.5;
+      r.pin(e, f[0], f[1], size * 0.62 * f[2], hinted ? [f[0], f[1] - size * 0.62 * f[2] - 4, Math.max(12, 0.4 * f[2]), e.seq.length, g.dim === 4] : null);   // v0.13.10 名籤、提示讓位用
       // 在你這張紙上（筆打得到）：一圈紅
       if (SPACE.inSlice(g, e) && e.kind !== 'shield' && !(e.kind === 'boss' && e.shields.length)) { ctx.strokeStyle = 'rgba(' + RED + ',0.7)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.ellipse(f[0], f[1], size * 0.62 * f[2], size * 0.62 * f[2], 0, 0, 7); ctx.stroke(); }
       if (e.kind === 'boss' && !e.shields.length) { const w = 3 * f[2]; ctx.fillStyle = 'rgba(' + INK + ',0.2)'; ctx.fillRect(f[0] - w / 2, f[1] + size * 0.55 * f[2], w, 4); ctx.fillStyle = 'rgba(' + RED + ',0.9)'; ctx.fillRect(f[0] - w / 2, f[1] + size * 0.55 * f[2], w * e.hp / e.hpMax, 4); }
       // 字上方：筆順提示，寫對的亮紅；三維底下寫鍵號，四維只畫筆（v0.13.5 使用者定）
-      if (e.seq && e.seq.length >= 2 && e.spawnT <= 0 && !e.doomed && e.z >= p.z - 1.5) r.hint(ctx, e.seq, f[0], f[1] - size * 0.62 * f[2] - 4, Math.max(12, 0.4 * f[2]), g.hintK(e), Math.max(0.6, fog(e.z)), g.dim === 4);
+      if (hinted) r.hint(ctx, e.seq, f[0], f[1] - size * 0.62 * f[2] - 4, Math.max(12, 0.4 * f[2]), g.hintK(e), Math.max(0.6, fog(e.z)), g.dim === 4);
     },
     // 四維的影子：別的 w 上的敵，w 小偏紅、w 大偏藍，越遠越淡；身上的字照樣看得到、寫得到
     wTint(k) { k = U.clamp(k, 0, 1); return [Math.round(180 + (74 - 180) * k), Math.round(57 + (111 - 57) * k), Math.round(42 + (143 - 42) * k)].join(','); },
@@ -3600,8 +3638,9 @@ html.touch #dimcard-body p:has(kbd) { display: none; } html.touch #dimcard-body 
       const ctx = r.ctx, q = cam.proj(e.x, e.y, e.z); if (!q) return;
       if (Math.abs(ew) > H.ghost) return;
       const col = ew < 0 ? RED : WATER, al = form * U.clamp(0.75 - Math.abs(ew) / H.ghost * 0.6, 0.12, 0.7);
-      if (e.kind === 'dot') { ctx.fillStyle = 'rgba(' + col + ',' + al * 0.7 + ')'; ctx.beginPath(); ctx.arc(q[0], q[1], Math.max(2, e.r * q[2]), 0, 7); ctx.fill(); return; }
+      if (e.kind === 'dot') { r.pin(e, q[0], q[1], Math.max(4, e.r * q[2] * 1.25)); ctx.fillStyle = 'rgba(' + col + ',' + al * 0.7 + ')'; ctx.beginPath(); ctx.arc(q[0], q[1], Math.max(2, e.r * q[2]), 0, 7); ctx.fill(); return; }
       const size = (e.kind === 'boss' ? 3.6 : e.kind === 'shield' ? 1.5 : 1.8) * q[2];
+      r.pin(e, q[0], q[1], size * 0.6, e.seq && e.seq.length >= 2 && e.spawnT <= 0 && !e.doomed && e.z >= g.p.z - 1.5 ? [q[0], q[1] - size * 0.62 - 4, Math.max(12, 0.4 * q[2]), e.seq.length, true] : null);   // v0.13.10
       ctx.strokeStyle = 'rgba(' + col + ',' + al * 0.6 + ')'; ctx.setLineDash([4, 4]); ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(q[0], q[1], size * 0.6, 0, 7); ctx.stroke(); ctx.setLineDash([]);
       r.glyph(ctx, e.t, q[0], q[1], size, 'rgba(' + col + ',' + al + ')');
       r.glyph(ctx, 'w' + (ew > 0 ? '+' : '−') + Math.abs(ew).toFixed(0), q[0] + size * 0.62, q[1] + size * 0.5, Math.max(13, 0.32 * q[2]), 'rgba(' + col + ',' + Math.min(1, al + 0.2) + ')');
@@ -4408,7 +4447,7 @@ window.KAI = {"一":{"d":["M500,520C594,510 727,499 861,520C889,523 912,503 895,
       if (me.x13 === true) store.set(X13_KEY, 1);
       if (Array.isArray(me.taught)) {
         const t = store.get('xieyi.zhan.taught'), a = Array.isArray(t) ? t : [];
-        for (const c of me.taught) if (typeof c === 'string' && /^[㐀-鿿]$/.test(c) && a.indexOf(c) < 0) a.push(c);
+        for (const c of me.taught) if (typeof c === 'string' && /^[\u3400-\u9fff]$/.test(c) && a.indexOf(c) < 0) a.push(c);
         store.set('xieyi.zhan.taught', a);
       }
       if (obj(me.tips)) {
@@ -4940,7 +4979,7 @@ window.KAI = {"一":{"d":["M500,520C594,510 727,499 861,520C889,523 912,503 895,
         if (tg) this.zheng(tg);
         if (o.spell) this.cast(o.spell);
         this.emit('formed', o.ch || o.spell || (foes[0] && foes[0].t));
-      } else { this.scatter(this.pend.splice(0)); if (final && this.tried >= 2) this.emit('toast', { s: '不成字', k: 'dim' }); }
+      } else { this.scatter(this.pend.splice(0)); if (final && this.tried >= 2) this.emit('toast', { s: '不成字', k: 'dim', at: 'you' }); }
       if (this.fork) { this.scatter([this.fork.pe]); this.fork = null; }
       this.buf = []; this.pend = []; this.bufT = 0; this.tried = 0; this.emit('buf');
     }
@@ -4958,7 +4997,7 @@ window.KAI = {"一":{"d":["M500,520C594,510 727,499 861,520C889,523 912,503 895,
       }
       SFX.zheng();
       this.emit('zheng', e.t);
-      this.emit('toast', { s: '正字 · ' + e.t, k: 'gold' });
+      this.emit('toast', { s: '正字 · ' + e.t, k: 'gold', at: { ev: [e.x, e.y, e.z] } });   // 題字：正了的那一處（v0.13.10）
     }
 
     // ---------- 成字（二維的招） ----------
@@ -4966,8 +5005,8 @@ window.KAI = {"一":{"d":["M500,520C594,510 727,499 861,520C889,523 912,503 895,
       const p = this.p, c = R.CHARS[ch], seq = R.SEQ[ch];
       const free = p.freeT > 0;
       const cost = free ? 0 : R.cost(seq, this.boon('心正'));
-      if (this.uses(ch) < 1) { this.emit('toast', { s: '「' + ch + '」用盡了，等它回來', k: 'red' }); SFX.fizzle(); return false; }   // 次數用完：不耗墨、不出招
-      if (p.ink < cost) { this.emit('toast', { s: '墨不足，「' + ch + '」寫不成', k: 'red' }); SFX.fizzle(); return false; }
+      if (this.uses(ch) < 1) { this.emit('toast', { s: '「' + ch + '」用盡了，等它回來', k: 'red', at: { bar: 'cb', ch } }); SFX.fizzle(); return false; }   // 次數用完：不耗墨、不出招
+      if (p.ink < cost) { this.emit('toast', { s: '墨不足，「' + ch + '」寫不成', k: 'red', at: { bar: 'ink' } }); SFX.fizzle(); return false; }
       p.ink -= cost; p.inkWait = Math.max(p.inkWait, P.inkDelay * 0.5);
       this.run.uses[ch] = Math.max(0, this.uses(ch) - 1);
       if (free) p.freeT = 0;
@@ -5039,7 +5078,7 @@ window.KAI = {"一":{"d":["M500,520C594,510 727,499 861,520C889,523 912,503 895,
       this.lvHit = true;   // 毫髮無傷：這一關挨過了
       if (this.god()) {   // 無敵格：挨打的樣子照舊（閃紅、晃、被壓扁），命、玉、墨都不扣
         p.hurtT = 0.25; this.shake = Math.max(this.shake, 0.18); SFX.hurt();
-        if (src === 'sweep') { p.flatT = 0.6; this.emit('toast', { s: '被壓成一張紙', k: 'red' }); }
+        if (src === 'sweep') { p.flatT = 0.6; this.emit('toast', { s: '被壓成一張紙', k: 'red', at: 'you' }); }
         return true;
       }
       dmg *= this.foeMul('dmg');
@@ -5048,7 +5087,7 @@ window.KAI = {"一":{"d":["M500,520C594,510 727,499 861,520C889,523 912,503 895,
       p.hp = U.r4(p.hp - dmg); p.hurtT = 0.25; p.inkWait = P.inkDelay;
       this.shake = Math.max(this.shake, 0.18);
       SFX.hurt();
-      if (src === 'sweep') { p.flatT = 0.6; this.emit('toast', { s: '被壓成一張紙', k: 'red' }); }
+      if (src === 'sweep') { p.flatT = 0.6; this.emit('toast', { s: '被壓成一張紙', k: 'red', at: 'you' }); }
       if (p.hp <= 0) { p.hp = 0; this.die(); }
       return true;
     }
@@ -5290,7 +5329,7 @@ window.KAI = {"一":{"d":["M500,520C594,510 727,499 861,520C889,523 912,503 895,
     },
     pierce(c) {   // 寸：最近的一個
       const e = near(this, c.range)[0];
-      if (!e) { this.emit('toast', { s: '寸 · 近處無敵', k: 'dim' }); return; }
+      if (!e) { this.emit('toast', { s: '寸 · 近處無敵', k: 'dim', at: 'you' }); return; }
       this.marks.push({ code: 'feibai', ax: this.p.x, ay: this.p.y, bx: e.x, by: e.y, t: 0, life: 0.6, seed: e.id });
       this.hitFoe(e, c.dmg, { stagger: 1 }); this.hitStop = 0.05;
     },
@@ -5322,7 +5361,7 @@ window.KAI = {"一":{"d":["M500,520C594,510 727,499 861,520C889,523 912,503 895,
       this.marks.push({ code: 'D', x, y, fx: p.fx, fy: p.fy, r: c.r, t: 0, life: 1.4, seed: 5 });
       this.shake = Math.max(this.shake, 0.25); this.hitStop = 0.05;
     },
-    slowtime(c, ch) { this.slowT = c.t; this.slowK = c.k; this.emit('toast', { s: ch + ' · 敵慢了', k: 'dim' }); },
+    slowtime(c, ch) { this.slowT = c.t; this.slowK = c.k; this.emit('toast', { s: ch + ' · 敵慢了', k: 'dim', at: 'you' }); },
     surge(c) {
       const p = this.p;
       this.sp.push({ kind: 'shot', look: 'water', x: p.x + p.fx * 0.6, y: p.y + p.fy * 0.6, vx: p.fx * c.speed, vy: p.fy * c.speed, spd: c.speed, range: c.range, half: 1.6, w: 0.8, dmg: c.dmg, push: c.push, hit: new Set() });
@@ -5337,7 +5376,7 @@ window.KAI = {"一":{"d":["M500,520C594,510 727,499 861,520C889,523 912,503 895,
     bolt(c, ch) {
       const ts = near(this, c.range).slice(0, c.n);
       for (const e of ts) { this.marks.push({ code: 'S', pts: [[e.x, -0.5], [e.x, e.y]], t: 0, life: 1.0, seed: e.id, big: 1.3 }); this.hitFoe(e, c.dmg, {}); }
-      if (!ts.length) this.emit('toast', { s: ch + ' · 近處無敵', k: 'dim' });
+      if (!ts.length) this.emit('toast', { s: ch + ' · 近處無敵', k: 'dim', at: 'you' });
     },
     root(c) {
       const p = this.p;
@@ -5354,7 +5393,7 @@ window.KAI = {"一":{"d":["M500,520C594,510 727,499 861,520C889,523 912,503 895,
       if (ts.length) {
         const e = ts[0]; FOES.interrupt(this, e); if (e.merge) FOES.cancelMerge(this, e);
         e.ally = true; e.allyT = c.t; e.st = 'idle'; e.stT = 0; e.cd = 0.5; e.hp = e.hpMax;
-        this.text('正', e.x, e.y - e.r - 0.3, 'gold'); this.emit('toast', { s: '文 · ' + e.t + ' 替你打', k: 'gold' });
+        this.text('正', e.x, e.y - e.r - 0.3, 'gold'); this.emit('toast', { s: '文 · ' + e.t + ' 替你打', k: 'gold', at: { ev: [e.x, e.y] } });
       } else {
         for (const e of this.foes) if (!e.ally && e.live && e.d.dim < 2 && U.dist(e.x, e.y, p.x, p.y) <= c.r + e.r) { e.stunT = Math.max(e.stunT, c.stun); FOES.interrupt(this, e); }
         this.marks.push({ code: 'ring', x: p.x, y: p.y, r: c.r, t: 0, life: 0.6, seed: 7, soft: true });
@@ -5392,7 +5431,7 @@ window.KAI = {"一":{"d":["M500,520C594,510 727,499 861,520C889,523 912,503 895,
       for (const e of this.foes) FOES.interrupt(this, e);
       this.hz = this.hz.filter(h => !h.dead);
       if (c.n) { p.hp = Math.min(p.hpMax, p.hp + c.n); this.text('+' + c.n, p.x, p.y - 0.8, 'green'); }
-      this.emit('toast', { s: ch + ' · 抹掉 ' + n + ' 處墨', k: 'dim' });
+      this.emit('toast', { s: ch + ' · 抹掉 ' + n + ' 處墨', k: 'dim', at: { ev: [p.x, p.y] } });
     },
     jade(c) { const p = this.p; p.jade = c.n; p.jadeT = c.t; },
   };
@@ -5451,6 +5490,31 @@ window.KAI = {"一":{"d":["M500,520C594,510 727,499 861,520C889,523 912,503 895,
     }
     sx(x) { return this.ox + (x - this.camX) * this.T; }   // camX：莫比烏斯環上鏡頭跟著人左右捲
     sy(y) { return this.oy + y * this.T; }
+    // 敵這一幀畫在畫布的哪裡（v0.13.7 起 e.scr 給引路指；v0.13.10 提示貼在事發處：e.scrF 是哪一幀畫的，不是這一幀就是沒畫到——死了、在鏡頭後；
+    // e.scrB 是連頭上筆順提示的外框 [左, 上, 右, 下]，名籤擺在它上面、別的提示讓開它）。hint：[提示中心 x, 底線 y, 一格 s, 筆數, 只畫筆]，照 hint() 的尺寸算
+    pin(e, x, y, r, hint) {
+      e.scr = [x, y, r]; e.scrF = this.frameN;
+      let l = x - r, t = y - r, rr = x + r, b = y + r;
+      if (hint) {
+        const [hx, hy, s, n, bare0] = hint, bare = bare0 || (window.TOUCH && TOUCH.on), w = n * s + (n - 1) * s * 0.28, fs = Math.max(13, Math.round(s * 0.62));
+        l = Math.min(l, hx - w / 2 - 4); rr = Math.max(rr, hx + w / 2 + 4); t = Math.min(t, hy - s - 3); b = Math.max(b, hy - s - 3 + (bare ? s + 6 : s + fs + 7));
+      }
+      e.scrB = [l, t, rr, b];
+    }
+    // 紙上（三維、四維是空間裡）的一點 → 這一幀畫布上的 [x, y, 一格幾點]（v0.13.10 題字貼在事發處用）。
+    // 莫比烏斯環照 wrapAll 的規矩換到人這一份（半圈外的換到另一份、上下顛倒）；轉場中、零維、一維、落在鏡頭後面回 null
+    proj(g, pt) {
+      if (!pt || !g || !g.p || g.state === 'shift') return null;
+      if (g.dim >= 3) return this.cam ? this.cam.proj(pt[0], pt[1], pt[2] !== undefined ? pt[2] : g.p.z || 0) : null;
+      if (g.dim !== 2) return null;
+      let x = pt[0], y = pt[1];
+      if (g.mob) {
+        const L = R.MOBIUS.L, half = L / 2 + 0.5;
+        for (let i = 0; i < 4 && x - g.p.x > half; i++) { x -= L; y = R.H - y; }
+        for (let i = 0; i < 4 && x - g.p.x < -half; i++) { x += L; y = R.H - y; }
+      }
+      return [this.sx(x), this.sy(y), this.T];
+    }
     // 螢幕座標 → 紙上的格（測試與滑鼠用）
     toWorld(px, py) { return [(px - this.ox) / this.T + this.camX, (py - this.oy) / this.T]; }
 
@@ -5540,6 +5604,7 @@ window.KAI = {"一":{"d":["M500,520C594,510 727,499 861,520C889,523 912,503 895,
     draw(g) {
       const ctx = this.ctx, now = performance.now() / 1000;
       this.you = null;   // 這一幀「人」畫在畫布的哪裡（v0.13.7：引路的指線、小紙籤、教學框避開人；一維的敵另記在 e.scr）
+      this.frameN = (this.frameN || 0) + 1; this.cam = null;   // v0.13.10：第幾幀（敵的 e.scrF 對得上才算這一幀畫到）、三四維這一幀的鏡頭（SPACE.draw 填）
       ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
       if (!this.pattern) this.pattern = ctx.createPattern(this.paper, 'repeat');
       ctx.fillStyle = this.pattern; ctx.fillRect(0, 0, this.w, this.h);
@@ -5678,8 +5743,8 @@ window.KAI = {"一":{"d":["M500,520C594,510 727,499 861,520C889,523 912,503 895,
       const fl = LINE.front(g, -1), fr = LINE.front(g, 1);
       for (const e of g.foes) {
         const [x, y] = this.lineAt(e.x), form = e.spawnT > 0 ? 1 - Math.min(1, e.spawnT / R.LINE.form) : 1;
-        e.scr = [x, y - 0.05 * T, 0.65 * T];   // 引路指著它用（v0.13.7）
         const front = e === fl || e === fr, facing = front && Math.sign(e.x - p.x) === L.face;
+        this.pin(e, x, y - 0.05 * T, 0.65 * T, front && e.spawnT <= 0 ? [x, y - 1.05 * T, Math.max(12, 0.42 * T), e.seq.length] : null);   // 引路指著它用（v0.13.7）、名籤擺在頭上（v0.13.10）
         const al = (e.flash > 0 ? 0.5 : 0.95) * form;
         if (e.seq.length === 1) this.strokeAt(ctx, e.seq, x, y - 0.05 * T, 1.0 * T, 0.3 * T, FOE, al, e.id * 7 + 1);
         else this.glyph(ctx, e.t, x, y - 0.05 * T, 1.25 * T, 'rgba(' + FOE + ',' + al + ')');
@@ -6311,6 +6376,7 @@ window.KAI = {"一":{"d":["M500,520C594,510 727,499 861,520C889,523 912,503 895,
       for (const e of g.foes) {
         const x = this.sx(e.x), y = this.sy(e.y), d = e.d;
         if (e.spawnT > 0) {   // 還沒成形：一滴墨慢慢暈開
+          this.pin(e, x, y, e.r * T * 1.2);
           const k = 1 - Math.min(1, e.spawnT / 0.8);
           ctx.fillStyle = 'rgba(' + FOE + ',' + 0.15 * (0.3 + k) + ')'; ctx.beginPath(); ctx.arc(x, y, (0.2 + 0.6 * k) * e.r * T * 2, 0, 7); ctx.fill();
           continue;
@@ -6320,6 +6386,9 @@ window.KAI = {"一":{"d":["M500,520C594,510 727,499 861,520C889,523 912,503 895,
         if (e.stunT > 0) al *= 0.7;
         { const dd = U.dist(e.x, e.y, p.x, p.y); if (d.dim < 3 && dd < 1.1) al *= 0.35 + 0.65 * dd / 1.1; }   // 疊到人身上的敵淡下去，人才看得見
         const windup = e.st === 'wind';
+        { const sz = d.dim === 3 ? 3.2 : e.t === '大' ? 1.65 : 1.45, hs = Math.max(10, 0.36 * T);   // v0.13.10 記下這一幀畫在哪（連頭上的筆順提示）
+          this.pin(e, x, y, d.dim === 0 ? e.r * T * 1.25 : d.dim === 1 ? 0.8 * T : sz * T / 2,
+            !ally && d.dim === 2 && U.dist(e.x, e.y, p.x, p.y) <= (g.mirror ? 6 : R.MATCH_R) && R.SEQ[e.t] ? [x, y - sz * T * 0.62 - 4, hs, R.SEQ[e.t].length] : null); }
         if (d.dim === 0) {
           this.dotBrush(ctx, x, y, 1, 1, e.r * T * 1.1, rgb, al);
           ctx.strokeStyle = 'rgba(' + RED + ',0.35)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(x, y, e.r * T * 1.25, 0, 7); ctx.stroke();
@@ -7710,7 +7779,7 @@ Legal Terms
     setPause(false); closePanel();
     if (game.state === 'play') game.saveRun(game.homeSave());
     game.state = 'start'; game.tutor = null;
-    ['hud', 'dead', 'win', 'reward', 'demoend', 'dimcard', 'prologue', 'aim'].forEach(id => show(id, false)); $('slips').innerHTML = ''; holdLogo(); show('start', true);
+    ['hud', 'dead', 'win', 'reward', 'demoend', 'dimcard', 'prologue', 'aim'].forEach(id => show(id, false)); $('slips').innerHTML = ''; tagClear(); holdLogo(); show('start', true);
     renderStart(); MARK.play();   // 回到主頁，標誌再寫一次（標題等它起筆一起砸）
   }
   // opts：{ prologue: 從序章開始, tutorial: 一維教程, dim: 直接從第幾章開始（四維樣板鈕） }
@@ -7800,7 +7869,7 @@ Legal Terms
     ui.lastSig = ''; ui.statSig = ''; renderCopybook();
   });
   game.on('toast', (o) => {
-    toast(o.s, o.k);
+    tagToast(o.s, o.k, o.at);   // v0.13.10：帶 at 的貼在發生的地方，沒帶的照舊正上方
     // 小紙籤（v0.13.7）：第一次墨不夠、第一次招字用完，指著那一條、那一列多說一句為什麼、怎麼辦
     if (/^墨不足，/.test(o.s)) tip('ink', T('墨不夠：招字要耗墨。墨會慢慢回來；正一個錯字不耗墨。', 'Not enough ink: spells cost ink. It refills over time, and correcting an enemy costs none.', '墨が足りない：技は墨を使う。墨は少しずつ戻る。誤字を正すのに墨はいらない。', 'Không đủ mực: chiêu tốn mực. Mực sẽ hồi dần; sửa đúng chữ địch thì không tốn mực.'), $('ink-bar'));
     else if (/」用盡了/.test(o.s)) tip('spent', T('這個招字用完了：隨時間會回來，斃敵也回。先寫別的字。', 'That spell is used up: it comes back over time and with each kill. Write another for now.', 'その技は使い切った：時間がたつと、敵を倒しても戻る。いまは別の字を。', 'Chiêu này đã dùng hết: sẽ hồi theo thời gian và mỗi khi hạ địch. Tạm viết chữ khác.'), $('copybook'));
@@ -7810,7 +7879,7 @@ Legal Terms
   game.on('buf', () => renderBrush());
   game.on('stroke', (c) => flashKey(c, 'hit'));
   game.on('locked', (c) => flashKey(c, 'deny'));
-  game.on('cast', (ch) => { toast(T('成字 · ' + ch, 'Cast ' + EN.chEn(ch), '成字 · ' + EN.chEn(ch), 'Thành chữ ' + EN.chEn(ch)), 'gold'); renderBrush(); });
+  game.on('cast', (ch) => { tagToast(T('成字 · ' + ch, 'Cast ' + EN.chEn(ch), '成字 · ' + EN.chEn(ch), 'Thành chữ ' + EN.chEn(ch)), 'gold', game.p ? { ev: [game.p.x, game.p.y, game.p.z] } : null); renderBrush(); });   // 題字：在人寫下這個字的地方（v0.13.10）
   game.on('reward', (offers) => renderReward(offers));
   game.on('tutor', (v) => renderCoach(v));
   game.on('prologue', (v) => renderPrologue(v));
@@ -8643,6 +8712,7 @@ Legal Terms
     renderCopybook();
     renderBrush();
     syncAim();
+    syncTags();
     if (game.state === 'play' && game.dim >= 1 && p.hp < 0.35 * p.hpMax && !game.god() && !game.tutor) tip('hp', game.dim === 1
       ? T('命不多了：別讓敵貼著你，先寫正最前面那一個。寫完這一段會回一些命。', 'HP is low: don’t let enemies reach you. Correct the one in front first. Clearing this stretch restores some HP.', 'HP が少ない：敵に張りつかれないよう、いちばん前の字から正す。この区間を書き終えると HP が少し戻る。', 'Máu đã thấp: đừng để địch áp sát, hãy sửa đúng con đứng đầu trước. Viết xong đoạn này sẽ hồi một ít máu.')
       : T('命不多了。有墨時，傷的六成由墨扛；寫完這一關會回一些命。', 'HP is low. While you have ink, it takes 60% of the damage; clearing this level restores some HP.', 'HP が少ない。墨があるうちは、ダメージの六割を墨が受ける。この関を書き終えると HP が少し戻る。', 'Máu đã thấp. Khi còn mực, mực gánh 60% sát thương; viết xong màn này sẽ hồi một ít máu.'), $('bars').querySelector('.hbar.hp'));
@@ -8743,6 +8813,193 @@ Legal Terms
     d._anchor = anchor || 'you'; placeSlip(d);
     const life = Math.max(4200, 2200 + text.length * (EN.on ? 45 : 110));
     setTimeout(() => d.classList.add('out'), life); setTimeout(() => d.remove(), life + 600);
+  }
+
+  // ---------- 提示分四種、貼在發生的地方（v0.13.10，提案第 8 項；使用者：「跟著你的建議走」）----------
+  // 原本三十來處提示都擠在正上方（最多四條、1.8 息）：離事發處遠，蓋到從上緣來的敵，手機上四條疊起來連人都蓋住。現在遊戲送提示時帶 at：
+  //   'you'                            小紙籤：人身旁（被壓成一張紙、不成字、筆滯、近處無敵、敵慢了、風向變了），跟著人
+  //   { bar: 'ink' }／{ bar: 'cb', ch }  貼著那一條：墨條、字帖那一格（墨不足、招字用完），小尖角對著它
+  //   { meet: e }                      名籤：敵頭上（合成的字、錯筆、塗來了、塗要降維了、字盾），跟著敵走，敵沒了就淡掉；初見也是名籤
+  //   { ev: [x, y(, z)] }              題字：事發處（正字、文替你打、抹掉墨、成字、降維的洞），擱在那一處（環上、三四維每幀照鏡頭投影）
+  // 沒帶 at 的（一維只有五筆、十三筆只在通透開、第幾陣、視角、聲音、難度）照舊在正上方。
+  // 擺法：上下左右四個位置都試，照蓋到人（人朝向的那一側也算）、敵（連頭上的筆順）、飄字、介面、別的提示的面積挑最空的那一側；
+  // 同一種只留一條（人身旁一條、每一條一條、每個敵一條、題字最多三條）；錨點投影不到（鏡頭後、畫面外、轉場中）就退回正上方
+  const TAG_LIFE = { you: 1900, bar: 2400, meet: 2600, ev: 1800 }, TAG_EV_MAX = 3, TAG_WAIT = 350;
+  const TAG_HUD = ['bars', 'strokebar', 'topright', 'bossbar', 'brush', 'copybook', 'gapbar', 'keys', 'tleft', 'tdash', 'coach', 'prologue', 'banner', 'achpop', 'lookbar'];
+  const SIDES = { up: [0, -1], down: [0, 1], right: [1, 0], left: [-1, 0] };
+  const tagList = [];
+  const rectOf = (el) => { if (!el || el.classList.contains('hidden') || !el.getClientRects().length) return null; const q = el.getBoundingClientRect(); return q.width > 0 && q.height > 0 ? { l: q.left, t: q.top, r: q.right, b: q.bottom } : null; };
+  const overlap = (a, b) => Math.max(0, Math.min(a.r, b.r) - Math.max(a.l, b.l)) * Math.max(0, Math.min(a.b, b.b) - Math.max(a.t, b.t));
+  const cbCell = (ch) => [...document.querySelectorAll('#copybook .cb')].find(x => { const c = x.querySelector('.c'); return c && c.textContent === ch; });
+  const tagKind = (at) => (at === 'you' ? 'you' : !at || typeof at !== 'object' ? '' : at.bar ? 'bar' : at.meet ? 'meet' : at.ev ? 'ev' : '');
+  // 錨點這一幀在畫面上的外框；拿不到（這一幀沒畫到、在畫面外、轉場中）回 null
+  function tagAnchor(at, cv) {
+    const W = innerWidth, H = innerHeight, on = (b) => { const x = (b.l + b.r) / 2, y = (b.t + b.b) / 2; return x >= 0 && x <= W && y >= 0 && y <= H ? b : null; };
+    if (at === 'you') { const y = render.you; return y ? on({ l: cv.left + y[0] - y[2], t: cv.top + y[1] - y[2], r: cv.left + y[0] + y[2], b: cv.top + y[1] + y[2] }) : null; }
+    if (at.bar) return rectOf(at.bar === 'ink' ? $('ink-bar') : cbCell(at.ch) || $('copybook'));
+    if (at.meet) { const e = at.meet, B = e.scrB; return B && e.scrF === render.frameN && e.live !== false ? on({ l: cv.left + B[0], t: cv.top + B[1], r: cv.left + B[2], b: cv.top + B[3] }) : null; }
+    if (at.ev) { const q = render.proj(game, typeof at.ev === 'function' ? at.ev() : at.ev); if (!q) return null; const rr = Math.max(8, 0.3 * q[2]); return on({ l: cv.left + q[0] - rr, t: cv.top + q[1] - rr, r: cv.left + q[0] + rr, b: cv.top + q[1] + rr }); }
+    return null;
+  }
+  // 人朝哪裡（畫面上的方向）：一維照線上的朝向，二維照 p.fx／p.fy，三四維照鏡頭投影
+  function faceScr() {
+    const p = game.p; if (!p || !render.you) return null;
+    if (game.dim === 1) return game.line ? [game.line.face || 1, 0] : null;
+    if (game.dim === 2) return p.fx || p.fy ? [p.fx || 0, p.fy || 0] : null;
+    if (game.dim >= 3 && render.cam) { const a = render.cam.proj(p.x, p.y, p.z), b = render.cam.proj(p.x + (p.fx || 0), p.y + (p.fy || 0), p.z); if (a && b) { const d = Math.hypot(b[0] - a[0], b[1] - a[1]); return d > 1 ? [(b[0] - a[0]) / d, (b[1] - a[1]) / d] : null; } }
+    return null;
+  }
+  // 要讓開的東西（每幀量一次，擺之前；o.e 是那個敵，名籤不必讓開自己掛著的那一個）
+  function tagObstacles(cv) {
+    const obs = [], y = render.you, T = render.T;
+    if (y) {
+      const x0 = cv.left + y[0], y0 = cv.top + y[1], rr = y[2] + 6, f = faceScr(), u = y[2] / 0.65 || T;
+      obs.you = { l: x0 - rr, t: y0 - rr, r: x0 + rr, b: y0 + rr, k: 10 }; obs.push(obs.you);
+      if (f) { const x1 = x0 + f[0] * 2.5 * u, y1 = y0 + f[1] * 2.5 * u, m = 0.7 * u; obs.push({ l: Math.min(x0, x1) - m, t: Math.min(y0, y1) - m, r: Math.max(x0, x1) + m, b: Math.max(y0, y1) + m, k: 3 }); }   // 人朝向的那一側：往前兩格半，是人要走的路
+    }
+    for (const e of game.foes || []) if (e.scrB && e.scrF === render.frameN) { const B = e.scrB; obs.push({ l: cv.left + B[0], t: cv.top + B[1], r: cv.left + B[2], b: cv.top + B[3], k: 1.5, e }); }
+    for (const x of game.texts || []) {   // 畫布上飄的字（正、倍、斷、+5……）
+      const q = render.proj(game, [x.x, x.y, x.z]); if (!q) continue;
+      const s = Math.max(13, 0.55 * q[2]), w = s * Math.max(1, String(x.s).length) * 0.6 + 4, cx = cv.left + q[0], cy = cv.top + q[1];
+      obs.push({ l: cx - w, t: cy - 0.8 * q[2] - s * 0.7, r: cx + w, b: cy + s * 0.7, k: 2 });
+    }
+    for (const id of TAG_HUD) { const b = rectOf($(id)); if (b) { b.k = 4; obs.push(b); } }
+    for (const d of $('slips').children) { const b = rectOf(d); if (b) { b.k = 3; obs.push(b); } }
+    return obs;
+  }
+  function tagSpot(t, A, side, obs) {
+    const w = t.w, h = t.h, gap = t.kind === 'ev' ? 4 : 9, cx = (A.l + A.r) / 2, cy = (A.t + A.b) / 2;
+    let x = side === 'up' || side === 'down' ? cx - w / 2 : side === 'right' ? A.r + gap : A.l - gap - w;
+    let y = side === 'left' || side === 'right' ? cy - h / 2 : side === 'up' ? A.t - gap - h : A.b + gap;
+    // 這一側擋著介面（命墨維三條、筆鍵列、右上那一欄……）或人：沿同一個方向推過它（墨不足往下擺時跳過「維」那一條）
+    for (let n = 0; n < 3; n++) {
+      const b = { l: x, t: y, r: x + w, b: y + h }, o = obs.find(q => (q.k === 4 || q.k === 10) && overlap(b, q) > 0);
+      if (!o) break;
+      if (side === 'down') y = o.b + gap; else if (side === 'up') y = o.t - gap - h; else if (side === 'right') x = o.r + gap; else x = o.l - gap - w;
+    }
+    x = U.clamp(x, 6, Math.max(6, innerWidth - w - 6)); y = U.clamp(y, 6, Math.max(6, innerHeight - h - 6));
+    return { l: x, t: y, r: x + w, b: y + h };
+  }
+  function tagScore(t, b, A, obs) {
+    const far = Math.hypot(Math.max(0, A.l - b.r, b.l - A.r), Math.max(0, A.t - b.b, b.t - A.b));
+    let s = overlap(b, A) * (t.kind === 'you' ? 10 : 6) + far * t.h;   // 別蓋住指著的那一處；推得越遠越不好（遠一點的空處才比近處稍擠的好）
+    for (const o of obs) if (!o.e || o.e !== t.at.meet) s += overlap(b, o) * o.k;
+    for (const o of tagList) if (o !== t && o.box && o.shown) s += overlap(b, o.box) * 3;
+    return s;
+  }
+  function tagOrder(t) {
+    if (t.kind === 'bar') return ['right', 'down', 'up', 'left'];
+    const f = t.kind === 'you' && faceScr();
+    if (f) return Object.keys(SIDES).sort((a, c) => (SIDES[a][0] * f[0] + SIDES[a][1] * f[1]) - (SIDES[c][0] * f[0] + SIDES[c][1] * f[1]));   // 先試背對人朝向的那一側
+    return ['up', 'down', 'right', 'left'];
+  }
+  function tagPlace(t, A, obs, now) {
+    const order = tagOrder(t), you = obs.you;
+    if (t.kind !== 'you' && you && overlap(A, you) > 0) A = { l: Math.min(A.l, you.l), t: Math.min(A.t, you.t), r: Math.max(A.r, you.r), b: Math.max(A.b, you.b) };   // 事發處就在人身上（成字、抹掉墨、貼身正了的字）：從人外面擺起
+    let best = null;
+    for (let i = 0; i < order.length; i++) { const b = tagSpot(t, A, order[i], obs), s = tagScore(t, b, A, obs) + i * 40; if (!best || s < best.s) best = { side: order[i], b, s }; }
+    if (t.side && best.side !== t.side) {   // 換邊要明顯好很多才換（名籤跟著敵走時才不會上下跳），換過 0.4 息內不再換
+      const i = order.indexOf(t.side), b = tagSpot(t, A, t.side, obs), s = tagScore(t, b, A, obs) + i * 40;
+      if (now - t.sideT < 400 || s - best.s < 0.2 * t.w * t.h) best = { side: t.side, b, s };
+    }
+    if (best.side !== t.side) { t.side = best.side; t.sideT = now; t.d.dataset.side = best.side; }
+    t.box = best.b;
+    const d = t.d, L = Math.round(best.b.l) + 'px', T0 = Math.round(best.b.t) + 'px';
+    if (d.style.left !== L) d.style.left = L;
+    if (d.style.top !== T0) d.style.top = T0;
+    if (t.kind === 'meet' || t.kind === 'bar') {   // 小尖角對著錨點
+      const ax = Math.round(U.clamp((A.l + A.r) / 2 - best.b.l, 10, t.w - 10)) + 'px', ay = Math.round(U.clamp((A.t + A.b) / 2 - best.b.t, 8, t.h - 8)) + 'px';
+      if (d.style.getPropertyValue('--ax') !== ax) d.style.setProperty('--ax', ax);
+      if (d.style.getPropertyValue('--ay') !== ay) d.style.setProperty('--ay', ay);
+    }
+  }
+  function tagDrop(t) { const i = tagList.indexOf(t); if (i >= 0) tagList.splice(i, 1); t.d.remove(); }
+  function tagClear() { tagList.length = 0; $('tags').innerHTML = ''; }
+  // 一條提示的一幀：拿得到錨點就擺；一開始拿不到就等一下（剛合成、剛出場的敵下一幀才畫到），等不到退回正上方；擺過以後錨點沒了就淡掉
+  function tagStep(t, now, cv, obs) {
+    const A = tagAnchor(t.at, cv);
+    if (!A) {
+      if (!t.shown) { if (t.kind !== 'meet' || now - t.t0 > TAG_WAIT) { tagDrop(t); if (!t.noTop) toast(t.s, t.k); } return; }   // 只有名籤等（剛合成、剛出場的敵下一幀才畫到）
+      if (!t.lost) { t.lost = now; t.d.classList.add('lost'); }
+      if (now - t.lost > 320) tagDrop(t);
+      return;
+    }
+    if (t.lost) { t.lost = 0; t.d.classList.remove('lost'); }
+    tagPlace(t, A, obs, now);
+    if (!t.shown) { t.shown = true; t.born = now; t.d.classList.remove('wait'); t.d.classList.add('on'); }
+    else if (now - t.born > t.life) tagDrop(t);
+  }
+  // 送一條：at 帶錨點就照那一種擺，不然照舊正上方。opt：head（名籤的名字，文字已經照語言給好）、life、noTop（等不到錨點就不說）
+  function tagToast(s, k, at, opt) {
+    const kind = tagKind(at);
+    if (!kind || game.state !== 'play') { toast(s, k); return null; }
+    opt = opt || {};
+    for (const o of tagList.slice()) {   // 同一種只留一條
+      if (o.kind !== kind) continue;
+      if (kind === 'you' || (kind === 'bar' && o.at.bar === at.bar && o.at.ch === at.ch) || (kind === 'meet' && o.at.meet === at.meet) || (kind === 'ev' && o.s === s)) tagDrop(o);
+    }
+    if (kind === 'ev') { const evs = tagList.filter(o => o.kind === 'ev'); while (evs.length >= TAG_EV_MAX) tagDrop(evs.shift()); }
+    const d = document.createElement('div');
+    d.className = 'tag ' + kind + (k ? ' ' + k : '') + (opt.cls ? ' ' + opt.cls : '') + ' wait';
+    if (opt.head) { const b = document.createElement('b'); b.textContent = opt.head; d.appendChild(b); d.appendChild(document.createTextNode(s)); }
+    else d.textContent = EN.msg(s);
+    d.toggleAttribute('data-noconv', EN.on);
+    const life = opt.life || TAG_LIFE[kind];
+    d.style.setProperty('--life', life + 'ms');
+    $('tags').appendChild(d);
+    const t = { d, kind, at, s, k, life, noTop: !!opt.noTop, t0: performance.now(), w: d.offsetWidth, h: d.offsetHeight, shown: false, side: '', sideT: 0, lost: 0, box: null };
+    tagList.push(t);
+    const cv = $('world').getBoundingClientRect();
+    tagStep(t, t.t0, cv, tagObstacles(cv));   // 拿得到錨點就馬上擺好
+    return t;
+  }
+  // 初見（v0.13.10）：第一次遇到的敵種，頭上掛一張名籤說它會做什麼、怎麼對付；每種只說一次（跟著人，記在 xieyi.zhan.tips 的 meet:種類）。
+  // 一維由教程教；三維的塗有「塗來了」那一句，不另說
+  const MEET = {
+    dot2: [['墨點', '抖著飄過來，碰到就傷。筆落實時掃得到它。'], ['Ink dot', 'It wobbles in and hurts on contact. Strokes that land sweep it away.'], ['墨点', 'ふらふら寄ってきて、触れると傷を受ける。実になった画で払える。'], ['Chấm mực', 'Lắc lư bay tới, chạm vào là mất máu. Nét đã thành thật quét được nó.']],
+    line2: [['散筆', '只沿自己那條線衝；泛紅、畫出路線時，閃開那條線。'], ['Stray stroke', 'It charges only along its own line. When it turns red and marks its path, step off that line.'], ['散筆', '自分の線に沿ってだけ突っ込む。赤くなって道筋が見えたら、その線からよける。'], ['Nét lạc', 'Chỉ lao theo đường của chính nó. Khi nó đỏ lên và vẽ ra đường lao, hãy tránh khỏi đường đó.']],
+    glyph2: [['錯字', '寫出它這個字就正了它，不耗墨。靠近時頭上有筆順。'], ['Wrong character', 'Write the character it shows to correct it — no ink needed. Up close, its stroke order appears above it.'], ['誤字', 'その字を書けば正せる。墨はいらない。近づくと頭上に筆順が出る。'], ['Chữ sai', 'Viết đúng chữ đó là sửa được nó, không tốn mực. Lại gần sẽ thấy thứ tự nét trên đầu nó.']],
+    boss2: [['塗', '泛紅蓄勢、要甩墨時露出來，那時打它傷加倍。'], ['塗', 'When it glows red, winding up to fling ink, it is exposed: hits then do double damage.'], ['塗', '赤く溜めて墨を飛ばそうとする時に隙が出る。その時に打つとダメージ二倍。'], ['塗', 'Khi đỏ lên lấy đà hất mực là lúc nó hở ra: đánh lúc đó sát thương gấp đôi.']],
+    dot3: [['墨點', '貼上來就傷。到了你這一張紙上，筆才打得到。'], ['Ink dot', 'It hurts when it reaches you. Your strokes hit it only once it is on your own sheet.'], ['墨点', 'くっつくと傷を受ける。自分の紙の上に来て、はじめて画が当たる。'], ['Chấm mực', 'Áp sát là mất máu. Phải tới tờ giấy của bạn thì nét mới đánh trúng.']],
+    float: [['浮字', '慢慢飄近。還在遠處就寫它身上的字，字會飛過去。'], ['Floating character', 'It drifts closer. While it is still far, write its character and the character flies to it.'], ['浮字', 'ゆっくり近づく。遠いうちにその字を書けば、字が飛んでいく。'], ['Chữ trôi', 'Từ từ trôi lại gần. Khi nó còn ở xa, viết chữ trên người nó, chữ sẽ bay tới.']],
+    shoot: [['射墨字', '停在遠處射墨團。寫出它身上的五筆字，正了它。'], ['Ink shooter', 'It hangs back and fires ink balls. Write its five-stroke character to correct it.'], ['射墨字', '遠くにとどまって墨の玉を撃つ。その五画の字を書いて正す。'], ['Chữ bắn mực', 'Đứng xa bắn cục mực. Viết chữ năm nét trên người nó để sửa nó.']],
+    shield: [['字盾', '圍著塗。寫掉每一面盾上的字，塗才露出來。'], ['Shield', 'It guards 塗. Write away the character on every shield and 塗 is exposed.'], ['字の盾', '塗を守っている。盾の字をすべて書き消すと、塗が姿を現す。'], ['Khiên chữ', 'Bao quanh 塗. Viết phá hết chữ trên từng tấm khiên thì 塗 mới lộ ra.']],
+    ghost: [['影子', '在別的 w 上。筆打不到，寫它的字照樣飛得到。'], ['Ghost', 'It is on another w. Strokes miss it, but writing its character still reaches it.'], ['影', '別の w にいる。画は当たらないが、その字を書けば届く。'], ['Bóng', 'Nó ở tầng w khác. Nét không trúng, nhưng viết chữ của nó vẫn bay tới được.']],
+  };
+  function meetKind(e) {
+    if (e.ally || e.spawnT > 0 || e.doomed) return '';
+    if (game.dim === 2) return ['dot2', 'line2', 'glyph2', 'boss2'][e.d.dim] || '';
+    if (game.dim < 3) return '';
+    if (game.dim === 4 && e.kind !== 'boss' && Math.abs((e.w || 0) - (game.p.w || 0)) > R.HYPER.wSlice) return 'ghost';
+    return e.kind === 'dot' ? 'dot3' : e.kind === 'float' || e.kind === 'shoot' || e.kind === 'shield' ? e.kind : '';
+  }
+  function meetFirst(now) {
+    if (game.dim < 2 || game.tutor || game.pro || game.paused || ui.panel || ui.pauseOpen) return;
+    if (!ui.meetSeen || now - ui.meetRead > 1000) { ui.meetSeen = tipsGet(); ui.meetRead = now; }   // 記過哪幾種：一息讀一次就好，不必每幀讀
+    const seen = ui.meetSeen, W = innerWidth, H = innerHeight, cv = $('world').getBoundingClientRect();
+    for (const e of game.foes || []) {
+      if (!e.scrB || e.scrF !== render.frameN || tagList.some(t => t.at.meet === e)) continue;   // 已經掛著名籤（合成的字）的先不搶
+      if (game.dim >= 3 && !SPACE.seen(game, e)) continue;   // 水氣裡只剩一團墨影的，看清了再說
+      const kd = meetKind(e); if (!kd || seen['meet:' + kd]) continue;
+      const x = cv.left + e.scr[0], y = cv.top + e.scr[1]; if (x < 40 || x > W - 40 || y < 40 || y > H - 40) continue;   // 剛從邊上進來的先別說，等它進到畫面裡
+      const m = MEET[kd][EN.ja ? 2 : EN.vi ? 3 : EN.on ? 1 : 0];
+      seen['meet:' + kd] = 1; try { localStorage.setItem(TIPS_KEY, JSON.stringify(seen)); } catch (err) { /* 存不了：這一次照樣說 */ }
+      const t = tagToast(m[1], '', { meet: e }, { head: m[0], cls: 'first', life: Math.max(3800, 1800 + m[1].length * (EN.on ? 40 : 100)), noTop: true });
+      if (t) t.first = true;
+      return;
+    }
+  }
+  function syncTags() {
+    const now = performance.now();
+    if (game.state !== 'play') { if (tagList.length) tagClear(); return; }
+    if (tagList.length) {
+      const cv = $('world').getBoundingClientRect(), obs = tagObstacles(cv);
+      for (const t of tagList.slice()) tagStep(t, now, cv, obs);
+    }
+    const firstOn = tagList.some(t => t.first);
+    if (ui.meetOn && !firstOn) ui.meetT = now;   // 初見的名籤剛收：隔一會兒才說下一種
+    ui.meetOn = firstOn;
+    if (!firstOn && now - (ui.meetT || 0) >= 900) meetFirst(now);
   }
 
   // ---------- 按鍵 ----------
@@ -8974,7 +9231,7 @@ Legal Terms
   if (params.get('autostart') === '1') begin(false, { prologue: params.get('pro') === '1', tutorial: params.get('tut') === '1' });
   requestAnimationFrame(frame);
 
-  window.ZHAN = { game, render, R, ui: { openPanel, closePanel, setPause, goHome, begin, renderBook, toast, cn, where, strokeSvg, levelName, gridChar, renderPractice, openPractice, replayTeach, newChars, tip, slip, aimSpec, state: ui }, TUTOR_N: TUTOR.STEPS.length };
+  window.ZHAN = { game, render, R, ui: { openPanel, closePanel, setPause, goHome, begin, renderBook, toast, cn, where, strokeSvg, levelName, gridChar, renderPractice, openPractice, replayTeach, newChars, tip, slip, aimSpec, tagToast, tagClear, state: ui }, TUTOR_N: TUTOR.STEPS.length };
 })();
 
 </script>
