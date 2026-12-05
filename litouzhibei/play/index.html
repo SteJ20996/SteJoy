@@ -15,7 +15,7 @@
 <meta property="og:url" content="https://stejoy.com/litouzhibei/play/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#efe5cf">
-<meta name="generator" content="力透紙背 v0.13.10 demo (tools/litou/play.py)">
+<meta name="generator" content="力透紙背 v0.13.11 demo (tools/litou/play.py)">
 <link rel="icon" href="../../favicon.ico" sizes="any">
 <link rel="icon" href="../../assets/img/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../../assets/img/icon-180.png">
@@ -382,6 +382,10 @@ html.touch .seq i b { display: none; }   /* v0.13.8 觸控：筆順提示只畫�
 #book-list h3 { margin: 12px 0 4px; }
 .bk .s .seq i .sv { width: 20px; height: 20px; }
 .strokegrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 8px; margin: 6px 0; }
+.help-foes { margin-top: 6px; } .foegrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 8px; margin: 6px 0; }   /* 見過的敵（v0.13.11） */
+.foegrid .fo { border: 1px solid rgba(28,26,23,.25); border-left: 3px solid rgba(180,57,42,.55); padding: 6px 10px; background: rgba(255,250,238,.6); font-size: 14px; line-height: 1.5; }
+.foegrid .fo.unseen { border-left-color: rgba(28,26,23,.2); background: rgba(255,250,238,.3); }
+.foegrid .fo small, .help-foes h3 small { font-size: 13px; }
 .strokegrid .st { display: flex; gap: 10px; align-items: center; border: 1px solid rgba(28,26,23,.25); padding: 6px 10px; background: rgba(255,250,238,.6); font-size: 14px; line-height: 1.5; }
 .card .seq { justify-content: center; } .card .seq i .sv { width: 24px; height: 24px; }
 @media (prefers-reduced-motion: reduce) { #strokebar .sk.next, #strokebar.guide .sk.next, #ascend button, .kc.lit, .pg .next { animation: none; } }
@@ -907,10 +911,16 @@ html.touch #dimcard-body p:has(kbd) { display: none; } html.touch #dimcard-body 
   html.touch-land #xfer h2 { font-size: 20px; margin: 0 0 4px; }
   html.touch-land #xfer-text { font-size: 14px; margin: 2px 0; }
   html.touch-land #xfer-help { margin: 2px 0 4px; }
-  html.touch-land #xfer-area { height: 60px; margin-top: 4px; }
+  html.touch-land #xfer-area { height: 60px; margin-top: 4px; } html.touch-land #xfer.say #xfer-area { height: 104px; }   /* 回饋（v0.13.11）要寫字，高一點 */
   html.touch-land #xfer-btns { margin: 6px 0 2px; gap: 8px; }
   html.touch-land #xfer-btns button { font-size: 16px; padding: 5px 14px; }
 }
+
+/* v0.13.11 手機直拿時整頁轉成橫的（介面提案第 9 項，src/rot.js；照《墨畫蒼生》v0.9.131 的 html.rot）：
+   畫面的寬高是螢幕的高寬（--rw、--rh 由 rot.js 照 innerHeight、innerWidth 寫成點數；不用 vh：手機瀏覽器的工具列一收一放 vh 跟看得到的不一樣），
+   繞左上角轉 90° 再往右推一個螢幕寬，畫面的上緣就在螢幕右邊。body 一轉，裡面 position: fixed 的東西都照 body 擺，跟沒轉時照視窗擺一樣。
+   這一段以外的樣式不必另寫：媒體查詢的寬高、vw／vh、安全邊距由 rot.js 轉的那一刻對調 */
+html.rot body { position: fixed; top: 0; left: 0; width: var(--rw); height: var(--rh); box-sizing: border-box; transform-origin: 0 0; transform: translateX(var(--rh)) rotate(90deg); }
 
 </style>
 <script>window.ZHAN_DEMO = true;</script>
@@ -1199,6 +1209,7 @@ html.touch #dimcard-body p:has(kbd) { display: none; } html.touch #dimcard-body 
       </div>
     </div>
     </div>
+    <div id="help-foes" class="help-foes"></div>
 <div class="row"><button id="help-close" data-en="Back" data-ja="戻る" data-vi="Quay lại">回去</button><span class="dim small"><kbd>H</kbd>／<kbd>Esc</kbd></span></div>
   </div>
 </div>
@@ -1207,7 +1218,7 @@ html.touch #dimcard-body p:has(kbd) { display: none; } html.touch #dimcard-body 
   <div class="panel title">
     <h1 data-en="&lt;span&gt;Paused&lt;/span&gt;" data-ja="&lt;span&gt;一時&lt;/span&gt;&lt;span&gt;停止&lt;/span&gt;" data-vi="&lt;span&gt;Tạm dừng&lt;/span&gt;"><span>暫</span><span>停</span></h1>
     <p class="dim small" data-en="Everything on the page has stopped. Press &lt;kbd&gt;Esc&lt;/kbd&gt; or Resume to go back." data-ja="紙の上のすべてが止まった。&lt;kbd&gt;Esc&lt;/kbd&gt; か「続ける」で戻る。" data-vi="Mọi thứ trên trang giấy đã dừng lại. Nhấn &lt;kbd&gt;Esc&lt;/kbd&gt; hoặc «Tiếp tục» để quay lại.">紙上的一切都停了。按 <kbd>Esc</kbd> 或點「繼續」回去。</p>
-    <div class="row"><button id="pause-resume" data-en="Resume" data-ja="続ける" data-vi="Tiếp tục">繼續</button><button id="pause-look" class="ghost hidden" title="收起這一面，停著繞著看（拖曳畫面或方向鍵）" data-en-title="Hide this panel and look around while paused (drag the page or use the arrow keys)" data-ja-title="この画面を閉じ、止まったまま見回す（画面をドラッグか矢印キー）" data-vi-title="Ẩn bảng này để nhìn quanh khi đang dừng (kéo màn hình hoặc dùng phím mũi tên)" data-en="Look around" data-ja="見回す" data-vi="Nhìn quanh">看看四周</button><button id="pause-help" class="ghost" data-en="How to play" data-ja="遊び方" data-vi="Cách chơi">筆陣圖</button><button id="pause-teach" class="ghost hidden" title="照這一章再看一次教學：一維重走教程（場上的敵先收起來，教完放回），二維起再看這一關的說明與字" data-en-title="See this chapter’s teaching again: on the Line, walk the tutorial again (the enemies wait and come back after); from 2D on, this level’s card and characters" data-ja-title="この章の手ほどきをもう一度：線ではチュートリアルをやり直す（敵はいったん下げ、終われば戻る）。二次元からはこの関の説明と字" data-vi-title="Xem lại hướng dẫn của chương này: trên Đường, đi lại phần hướng dẫn (địch tạm lui, xong thì trở lại); từ 2 chiều trở đi, thẻ giới thiệu và chữ của màn này" data-en="Teach me again" data-ja="もう一度教わる" data-vi="Học lại">再看一次教學</button><button id="pause-home" class="ghost" data-en="Home" data-ja="ホームへ" data-vi="Trang chính">回到主頁</button></div>
+    <div class="row"><button id="pause-resume" data-en="Resume" data-ja="続ける" data-vi="Tiếp tục">繼續</button><button id="pause-look" class="ghost hidden" title="收起這一面，停著繞著看（拖曳畫面或方向鍵）" data-en-title="Hide this panel and look around while paused (drag the page or use the arrow keys)" data-ja-title="この画面を閉じ、止まったまま見回す（画面をドラッグか矢印キー）" data-vi-title="Ẩn bảng này để nhìn quanh khi đang dừng (kéo màn hình hoặc dùng phím mũi tên)" data-en="Look around" data-ja="見回す" data-vi="Nhìn quanh">看看四周</button><button id="pause-help" class="ghost" data-en="How to play" data-ja="遊び方" data-vi="Cách chơi">筆陣圖</button><button id="pause-teach" class="ghost hidden" title="照這一章再看一次教學：一維重走教程（場上的敵先收起來，教完放回），二維起再看這一關的說明與字" data-en-title="See this chapter’s teaching again: on the Line, walk the tutorial again (the enemies wait and come back after); from 2D on, this level’s card and characters" data-ja-title="この章の手ほどきをもう一度：線ではチュートリアルをやり直す（敵はいったん下げ、終われば戻る）。二次元からはこの関の説明と字" data-vi-title="Xem lại hướng dẫn của chương này: trên Đường, đi lại phần hướng dẫn (địch tạm lui, xong thì trở lại); từ 2 chiều trở đi, thẻ giới thiệu và chữ của màn này" data-en="Teach me again" data-ja="もう一度教わる" data-vi="Học lại">再看一次教學</button><button id="pause-say" class="ghost" type="button" title="卡在哪裡、哪裡好玩、哪裡看不懂，說給開發的人聽" data-en-title="Where you got stuck, what was fun, what was confusing: tell the developer" data-ja-title="詰まったところ、面白かったところ、わかりにくかったところを開発者に伝える" data-vi-title="Chỗ bị kẹt, chỗ vui, chỗ khó hiểu: kể cho người làm game" data-en="Feedback" data-ja="ご意見" data-vi="Góp ý">回饋</button><button id="pause-home" class="ghost" data-en="Home" data-ja="ホームへ" data-vi="Trang chính">回到主頁</button></div>
     <!-- v0.12.2：語言鈕自成一排（多了 Tiếng Việt 以後跟動作鈕擠在一排會折行、第二行只剩一顆） -->
     <div class="row pause-langs"><button id="pause-lang" class="ghost" data-noconv title="切換繁體／簡體">简体中文</button><button id="pause-en" class="ghost" data-noconv title="English / 中文">English</button><button id="pause-ja" class="ghost" data-noconv title="日本語 / 中文">日本語</button><button id="pause-vi" class="ghost" data-noconv title="Tiếng Việt / 中文" lang="vi">Tiếng Việt</button></div>
     <!-- v0.13.8 聲音開關（照《墨畫蒼生》暫停面板那一排）：記在 xieyi.zhan.mute，遊戲裡按 N 也能開關 -->
@@ -1248,7 +1259,7 @@ html.touch #dimcard-body p:has(kbd) { display: none; } html.touch #dimcard-body 
     <h1 data-en="&lt;span&gt;To be&lt;/span&gt; &lt;span&gt;continued&lt;/span&gt;" data-ja="&lt;span&gt;つ&lt;/span&gt;&lt;span&gt;づく&lt;/span&gt;" data-vi="&lt;span&gt;Còn&lt;/span&gt; &lt;span&gt;tiếp&lt;/span&gt;"><span>待</span><span>續</span></h1>
     <p class="lore" id="demoend-text"></p>
     <p class="lore demo-soon" data-en="The full game is coming soon. Save this game as a file now, and load it into the full game to carry on." data-ja="製品版は近日公開。この一局をファイルに保存しておけば、製品版に取り込んで続けられる。" data-vi="Bản đầy đủ sắp ra mắt. Hãy lưu ván này thành tệp, rồi nhập vào bản đầy đủ để viết tiếp.">完整版敬請期待。這一局可以先存成檔案，到時讀進完整版接著寫。</p>
-    <div class="row"><button id="demoend-home" data-en="Home" data-ja="ホームへ" data-vi="Trang chính">回到主頁</button><button id="demoend-out" type="button" class="ghost" data-en="Export save" data-ja="セーブを書き出す" data-vi="Xuất dữ liệu lưu">匯出存檔</button><a id="demoend-site" class="btnlink ghost" href="https://stejoy.com/litouzhibei/" target="_blank" rel="noopener" data-en="About the game ↗" data-ja="ゲームの紹介 ↗" data-vi="Giới thiệu trò chơi ↗">遊戲介紹 ↗</a><span class="dim small" data-en="or press Enter" data-ja="Enter でも" data-vi="hoặc nhấn Enter">回車亦可</span></div>
+    <div class="row"><button id="demoend-home" data-en="Home" data-ja="ホームへ" data-vi="Trang chính">回到主頁</button><button id="demoend-out" type="button" class="ghost" data-en="Export save" data-ja="セーブを書き出す" data-vi="Xuất dữ liệu lưu">匯出存檔</button><button id="demoend-say" type="button" class="ghost" data-en="Feedback" data-ja="ご意見" data-vi="Góp ý">回饋</button><a id="demoend-site" class="btnlink ghost" href="https://stejoy.com/litouzhibei/" target="_blank" rel="noopener" data-en="About the game ↗" data-ja="ゲームの紹介 ↗" data-vi="Giới thiệu trò chơi ↗">遊戲介紹 ↗</a><span class="dim small" data-en="or press Enter" data-ja="Enter でも" data-vi="hoặc nhấn Enter">回車亦可</span></div>
   </div>
 </div>
 
@@ -1319,6 +1330,7 @@ html.touch #dimcard-body p:has(kbd) { display: none; } html.touch #dimcard-body 
       <button id="btn-practice" class="link" title="習字：不打仗，挑一個字照筆順寫" data-en-title="Practice: pick a character and write it stroke by stroke, no enemies" data-ja-title="習字：敵なしで、字を選んで筆順どおりに書く" data-vi-title="Luyện chữ: chọn một chữ và viết từng nét, không có địch" data-en="Practice" data-ja="習字" data-vi="Luyện chữ">習字</button>
       <button id="btn-help" class="link" data-en="How to play" data-ja="遊び方" data-vi="Cách chơi">筆陣圖</button>
       <button id="btn-ach" class="link" title="成就清單" data-en-title="All achievements" data-ja-title="実績の一覧" data-vi-title="Tất cả thành tựu"><span data-en="Achievements" data-ja="実績" data-vi="Thành tựu">成就</span> <span id="ach-n" class="dim"></span></button>
+      <button id="btn-say" class="link" title="卡在哪裡、哪裡好玩、哪裡看不懂，說給開發的人聽" data-en-title="Where you got stuck, what was fun, what was confusing: tell the developer" data-ja-title="詰まったところ、面白かったところ、わかりにくかったところを開発者に伝える" data-vi-title="Chỗ bị kẹt, chỗ vui, chỗ khó hiểu: kể cho người làm game" data-en="Feedback" data-ja="ご意見" data-vi="Góp ý">回饋</button>
       <button id="btn-4d" class="link" title="直接試第四章（四維）的樣板" data-en-title="Try the chapter 4 (4D) prototype" data-ja-title="第四章（四次元）の試作を試す" data-vi-title="Chơi thử bản thử chương 4 (bốn chiều)" data-en="4D prototype" data-ja="四次元の試作" data-vi="Bản thử 4 chiều">四維樣板</button>
     </div>
     <div class="row langrow small" data-noconv><span class="dim" data-en="Language" data-ja="言語" data-vi="Ngôn ngữ">文字</span><button data-lang="hant" class="ghost on">繁體</button><button data-lang="hans" class="ghost">简体</button><button data-enlang="en" class="ghost">English</button><button data-enlang="ja" class="ghost">日本語</button><button data-enlang="vi" class="ghost" lang="vi">Tiếng Việt</button></div>
@@ -1327,6 +1339,90 @@ html.touch #dimcard-body p:has(kbd) { display: none; } html.touch #dimcard-body 
   </div>
 </div>
 
+<script>
+// rot.js —— 手機直拿時整頁轉成橫的（v0.13.11，介面提案第 9 項；照《墨畫蒼生》v0.9.131 的 html.rot）
+// v0.13.3 使用者定「這個遊戲也是默認橫屏，不考慮縱屏」，直拿時原本整面蓋上「把手機橫過來」；手機鎖了直向的話，轉過來畫面也不轉，
+// 玩家只能停在那一面。這一版改成：觸控螢幕直拿時把整頁轉 90°（html.rot），畫面照舊是橫的，不管有沒有鎖直向，把手機橫過來就能玩。
+// 轉的方向跟《墨畫蒼生》一樣：畫面的上緣在螢幕右邊（手機往左轉、右緣朝上拿）。
+//
+// 轉了以後螢幕與畫面的座標不一樣了，所有量位置、擺東西的地方都經這裡換算：
+//   ROT.size()／W()／H() 畫面（轉過去以後）的寬高；ROT.pt(x, y) 螢幕上的點（手指的 clientX、clientY）→ 畫面上的點；
+//   ROT.rect(el) 一個東西在畫面上的框（getBoundingClientRect 量的是螢幕上的，轉過去要換回來）。沒轉時三者照原樣。
+// 樣式不必另寫一份：轉的那一刻把樣式表裡的媒體查詢寬高對調（螢幕的寬是畫面的高）、vw 與 vh 對調、瀏海與底下橫條的安全邊距照轉過的邊換
+// （畫面的上緣是螢幕的右邊……），轉回來照原樣放回。之後新寫的樣式照平常寫就好。
+// 網址帶 norot=1 不轉（測試直拿那一面用，跟《墨畫蒼生》同一個參數）；touch=1／0 跟 touch.js 一樣強制觸控開關。
+(function () {
+  'use strict';
+  const params = new URLSearchParams(location.search);
+  const forced = params.get('touch'), noRot = params.get('norot') === '1';
+  const mq = window.matchMedia ? matchMedia('(hover: none) and (pointer: coarse)') : null;
+  const root = document.documentElement;
+  const touchy = () => forced === '1' || (forced !== '0' && !!(mq && mq.matches));
+  const want = () => !noRot && touchy() && innerHeight > innerWidth;
+
+  // ---- 樣式表的改寫：媒體查詢、vw／vh、安全邊距 ----
+  const EDGE = { top: 'right', right: 'bottom', bottom: 'left', left: 'top' };   // 畫面的哪一邊 → 螢幕的哪一邊
+  const rotVal = (v) => v.replace(/(\d)([dsl]?)v([wh])\b/g, (m, d, p, a) => d + p + 'v' + (a === 'w' ? 'h' : 'w'))
+    .replace(/safe-area-inset-(top|right|bottom|left)/g, (m, e) => 'safe-area-inset-' + EDGE[e]);
+  const rotMedia = (t) => t.replace(/\b(min-|max-)?(width|height)\b/g, (m, p, a) => (p || '') + (a === 'width' ? 'height' : 'width'))
+    .replace(/\b(portrait|landscape)\b/g, (m) => m === 'portrait' ? 'landscape' : 'portrait');
+  let saved = null;   // 轉著時改過的：[規則, 'm', 原本的媒體查詢] 或 [樣式, 屬性, 原本的值, 優先]
+  function walk(rules, out) {
+    for (const r of rules) {
+      if (r.media && r.cssRules) { const t = r.media.mediaText, n = rotMedia(t); if (n !== t) { out.push([r, 'm', t]); r.media.mediaText = n; } }
+      if (r.style) {
+        const st = r.style;
+        for (let i = 0; i < st.length; i++) {
+          const p = st[i], v = st.getPropertyValue(p); if (!/v[wh]\b|safe-area-inset/.test(v)) continue;
+          const n = rotVal(v); if (n === v) continue;
+          const pr = st.getPropertyPriority(p); out.push([st, p, v, pr]); st.setProperty(p, n, pr);
+        }
+      }
+      if (r.cssRules) walk(r.cssRules, out);
+    }
+  }
+  function sheets(on) {
+    if (on && !saved) {
+      saved = [];
+      for (const sh of document.styleSheets) { let rs = null; try { rs = sh.cssRules; } catch (e) { rs = null; } if (rs) walk(rs, saved); }   // 別處載來的（字型）讀不到，也不必改
+    } else if (!on && saved) {
+      for (let i = saved.length - 1; i >= 0; i--) { const s = saved[i]; if (s[1] === 'm') s[0].media.mediaText = s[2]; else s[0].setProperty(s[1], s[2], s[3]); }
+      saved = null;
+    }
+  }
+
+  const ROT = {
+    on: () => root.classList.contains('rot'),
+    W: () => ROT.on() ? innerHeight : innerWidth,
+    H: () => ROT.on() ? innerWidth : innerHeight,
+    size: () => [ROT.W(), ROT.H()],
+    // 螢幕上的點 → 畫面上的點（畫面 (x, y) 在螢幕上是 (螢幕寬 − y, x)）
+    pt(x, y) { return ROT.on() ? { x: y, y: innerWidth - x } : { x, y }; },
+    // 一個東西在畫面上的框
+    rect(el) {
+      const b = el.getBoundingClientRect(); if (!ROT.on()) return b;
+      const W = innerWidth, l = b.top, t = W - b.right;
+      return { left: l, top: t, right: b.bottom, bottom: W - b.left, width: b.height, height: b.width, x: l, y: t };
+    },
+    // 看該不該轉；轉的狀態變了回 true（ui.js、touch.js 照這個重排；遊戲中轉成直的照 v0.13.3 先暫停）
+    check() {
+      const on = want(), was = ROT.on();
+      if (on) { root.style.setProperty('--rw', innerHeight + 'px'); root.style.setProperty('--rh', innerWidth + 'px'); }
+      if (on === was) return false;
+      if (on) { sheets(true); root.classList.add('rot'); } else { root.classList.remove('rot'); sheets(false); root.style.removeProperty('--rw'); root.style.removeProperty('--rh'); }
+      ROT.flips++;
+      return true;
+    },
+    flips: 0, rotVal, rotMedia,
+  };
+  window.ROT = ROT;
+  ROT.check();
+  const f = () => { if (ROT.check()) window.dispatchEvent(new Event('resize')); };
+  window.addEventListener('resize', f); window.addEventListener('orientationchange', f);
+  if (mq) { if (mq.addEventListener) mq.addEventListener('change', f); else if (mq.addListener) mq.addListener(f); }
+})();
+
+</script>
 <script>
 // 試玩版與網址帶語言（v0.13.6；使用者：「單獨做一個試玩版，放到網頁上去……到二維第一關結束」）。
 // 這個檔最先載入：en.js、i18n.js 一載入就讀 xieyi.lang，語言要在它們之前寫好。
@@ -1401,7 +1497,7 @@ html.touch #dimcard-body p:has(kbd) { display: none; } html.touch #dimcard-body 
   'use strict';
   const R = {};
 
-  R.VERSION = '0.13.10';
+  R.VERSION = '0.13.11';
   R.TITLE = '力透紙背'; R.TITLE_EN = 'Through the Page';
   R.W = 24; R.H = 14;   // 一張紙：寬 24 格、高 14 格（三維時是紙的寬高，深另算）
 
@@ -1777,8 +1873,9 @@ html.touch #dimcard-body p:has(kbd) { display: none; } html.touch #dimcard-body 
   R.DIFF = {
     // 故事：v0.6 是 18，v0.10.2 使用者要「再降一些，大概是 8/100」——命 0.7→0.5、傷 0.55→0.4、數 0.9→0.85、快 0.88→0.85，指數 8；
     // v0.10.3 使用者定「敵人速度 x0.6」：快 0.85→0.6（走得慢，出招與一維出陣的間隔也跟著拉長），壓力 0.102，指數 6
-    story: { name: '故事', foeHp: 0.5, foeDmg: 0.4, count: 0.85, spd: 0.45, inkRegen: 1, heal: 1, useRegen: 5, extWait: 2, solid: 0.3, mercy: true, desc: '只為把一卷看完。敵的命五成、傷四成、數目八成五、快慢四成五。寫錯一筆只散那一筆，前面寫對的留著。', en: 'Story', descEn: 'Just to see the scroll through. Enemies have 50% HP, deal 40% damage, come 15% less often and move at 45% speed. A wrong stroke falls away on its own; the strokes before it stay.' },
-    easy: { name: '入門', foeHp: 0.78, foeDmg: 0.75, count: 0.93, spd: 0.95, inkRegen: 1, heal: 1, useRegen: 7, extWait: 1, solid: 0.6, mercy: true, desc: '給一筆要想半秒的人。敵的命七成八、傷七成五、數目九成三、快慢九成五。寫錯一筆只散那一筆，前面寫對的留著。', en: 'Beginner', descEn: 'For someone who needs half a second per stroke. Enemies have 78% HP, deal 75% damage, come 93% as many and move at 95% speed. A wrong stroke falls away on its own; the strokes before it stay.' },
+    // v0.13.11 使用者要再降一級：故事 4 → 3（命 0.5→0.4、傷 0.4→0.35；快 0.45 是使用者定的不動）、入門 30 → 25（命 0.78→0.7、傷 0.75→0.7）
+    story: { name: '故事', foeHp: 0.4, foeDmg: 0.35, count: 0.85, spd: 0.45, inkRegen: 1, heal: 1, useRegen: 5, extWait: 2, solid: 0.3, mercy: true, desc: '只為把一卷看完。敵的命四成、傷三成五、數目八成五、快慢四成五。寫錯一筆只散那一筆，前面寫對的留著。', en: 'Story', descEn: 'Just to see the scroll through. Enemies have 40% HP, deal 35% damage, come 15% less often and move at 45% speed. A wrong stroke falls away on its own; the strokes before it stay.' },
+    easy: { name: '入門', foeHp: 0.7, foeDmg: 0.7, count: 0.93, spd: 0.95, inkRegen: 1, heal: 1, useRegen: 7, extWait: 1, solid: 0.6, mercy: true, desc: '給一筆要想半秒的人。敵的命七成、傷七成、數目九成三、快慢九成五。寫錯一筆只散那一筆，前面寫對的留著。', en: 'Beginner', descEn: 'For someone who needs half a second per stroke. Enemies have 70% HP, deal 70% damage, come 93% as many and move at 95% speed. A wrong stroke falls away on its own; the strokes before it stay.' },
     normal: { name: '通透', foeHp: 1.07, foeDmg: 1.05, count: 1, spd: 1.03, inkRegen: 1, heal: 1, useRegen: 9, desc: '照筆陣圖寫。', en: 'Advanced', descEn: 'For a steady hand.' },
     hard: { name: '爐火純青', foeHp: 1.15, foeDmg: 1.25, count: 1.1, spd: 1.08, inkRegen: 1, heal: 1, useRegen: 12, desc: '敵的命多一成五、傷多兩成五、數目多一成、快近一成。', en: 'Mastery', descEn: 'Enemies have 15% more HP, deal 25% more damage, come 10% more often and move almost 10% faster.' },
   };
@@ -1922,8 +2019,8 @@ html.touch #dimcard-body p:has(kbd) { display: none; } html.touch #dimcard-body 
   };
   for (const n in BOONS_JA) { const [ja, descJa] = BOONS_JA[n]; Object.assign(R.BOONS[n], { ja, descJa }); }
   const DIFF_JA = {
-    story: ['物語', '巻を最後まで見るためだけに。敵の HP 五割、ダメージ四割、数八割五分、速さ四割五分。間違えた一画だけが散り、その前の画は残る。'],
-    easy: ['入門', '一画に半秒かかる人へ。敵の HP 七割八分、ダメージ七割五分、数九割三分、速さ九割五分。間違えた一画だけが散り、その前の画は残る。'],
+    story: ['物語', '巻を最後まで見るためだけに。敵の HP 四割、ダメージ三割五分、数八割五分、速さ四割五分。間違えた一画だけが散り、その前の画は残る。'],
+    easy: ['入門', '一画に半秒かかる人へ。敵の HP 七割、ダメージ七割、数九割三分、速さ九割五分。間違えた一画だけが散り、その前の画は残る。'],
     normal: ['上級', '筆陣図のとおりに書く人へ。'],
     hard: ['達人', '敵の HP 一割五分増、ダメージ二割五分増、数一割増、速さ一割近く増。'],
   };
@@ -2058,8 +2155,8 @@ html.touch #dimcard-body p:has(kbd) { display: none; } html.touch #dimcard-body 
   };
   for (const n in BOONS_VI) { const [vi, descVi] = BOONS_VI[n]; Object.assign(R.BOONS[n], { vi, descVi }); }
   const DIFF_VI = {
-    story: ['Truyện', 'Chỉ để đọc hết một quyển. Địch còn 50% máu, 40% sát thương, ít hơn 15% và chỉ nhanh bằng 45%. Viết sai một nét thì chỉ nét đó rơi đi, các nét trước vẫn giữ.'],
-    easy: ['Nhập môn', 'Cho người cần nửa giây cho mỗi nét. Địch còn 78% máu, 75% sát thương, số lượng 93% và tốc độ bằng 95%. Viết sai một nét thì chỉ nét đó rơi đi, các nét trước vẫn giữ.'],
+    story: ['Truyện', 'Chỉ để đọc hết một quyển. Địch còn 40% máu, 35% sát thương, ít hơn 15% và chỉ nhanh bằng 45%. Viết sai một nét thì chỉ nét đó rơi đi, các nét trước vẫn giữ.'],
+    easy: ['Nhập môn', 'Cho người cần nửa giây cho mỗi nét. Địch còn 70% máu, 70% sát thương, số lượng 93% và tốc độ bằng 95%. Viết sai một nét thì chỉ nét đó rơi đi, các nét trước vẫn giữ.'],
     normal: ['Thông thấu', 'Cho bàn tay đã vững.'],
     hard: ['Lô hỏa thuần thanh', 'Địch thêm 15% máu, thêm 25% sát thương, đông hơn 10% và nhanh hơn gần 10%.'],
   };
@@ -5464,7 +5561,7 @@ window.KAI = {"一":{"d":["M500,520C594,510 727,499 861,520C889,523 912,503 895,
     }
     resize() {
       this.dpr = Math.min(window.devicePixelRatio || 1, 2);
-      this.w = window.innerWidth; this.h = window.innerHeight;
+      this.w = ROT.W(); this.h = ROT.H();   // v0.13.11 直拿轉橫：畫面的寬高（src/rot.js）
       this.cv.width = Math.floor(this.w * this.dpr); this.cv.height = Math.floor(this.h * this.dpr);
       this.cv.style.width = this.w + 'px'; this.cv.style.height = this.h + 'px';
       this.pattern = null; this.layout();
@@ -6563,7 +6660,7 @@ window.KAI = {"一":{"d":["M500,520C594,510 727,499 861,520C889,523 912,503 895,
 
   const A = { lanes: null, cv: null, ctx: null, ink: null, ictx: null, box: null, on: false, errs: 0, T: 0, acc: 0, n: 0, W: 0, H: 0, cx: 0, cy: 0, k: 1, rot: ROT0, pn: null, divs: [] };
   const still = () => !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-  A.allowed = () => A.errs < 3 && window.innerWidth > 720 && !still() && !(window.TOUCH && TOUCH.on && Math.min(window.innerWidth, window.innerHeight) < 500);   // v0.13：手機橫過來也寬過 720，但三局示範太吃電，不跑（平板照跑）
+  A.allowed = () => A.errs < 3 && ROT.W() > 720 && !still() && !(window.TOUCH && TOUCH.on && Math.min(ROT.W(), ROT.H()) < 500);   // v0.13：手機橫過來也寬過 720，但三局示範太吃電，不跑（平板照跑）
   A.LANES = LANES; A.FADE = FADE; A.SPIN = SPIN;
 
   function setup() {
@@ -6583,8 +6680,8 @@ window.KAI = {"一":{"d":["M500,520C594,510 727,499 861,520C889,523 912,503 895,
   }
   // 量版面：畫面中心、面板佔的那一塊、畫布大小
   function layout() {
-    const W = window.innerWidth, H = window.innerHeight, pn = document.querySelector('#start .panel');
-    const b = pn ? pn.getBoundingClientRect() : { left: W / 2, right: W / 2, top: H / 2, bottom: H / 2 };
+    const W = ROT.W(), H = ROT.H(), pn = document.querySelector('#start .panel');
+    const b = pn ? ROT.rect(pn) : { left: W / 2, right: W / 2, top: H / 2, bottom: H / 2 };
     A.W = W; A.H = H; A.cx = W / 2; A.cy = H / 2; A.k = Math.min(1, Math.sqrt(PIX / (W * H)));
     A.pn = { l: b.left, t: b.top, r: b.right, b: b.bottom };
     for (const cv of [A.cv, A.ink]) { cv.width = Math.round(W * A.k); cv.height = Math.round(H * A.k); cv.style.width = W + 'px'; cv.style.height = H + 'px'; }
@@ -6819,7 +6916,7 @@ window.KAI = {"一":{"d":["M500,520C594,510 727,499 861,520C889,523 912,503 895,
     }
     try {
       A.T += dt; A.acc += dt;
-      if (A.W !== window.innerWidth || A.H !== window.innerHeight || (++A.n % 30 === 0 && panelMoved())) { layout(); A.acc = Math.max(A.acc, STEP); }
+      if (A.W !== ROT.W() || A.H !== ROT.H() || (++A.n % 30 === 0 && panelMoved())) { layout(); A.acc = Math.max(A.acc, STEP); }
       if (A.acc >= STEP) {   // 戰鬥畫面：攢夠一格時間才走一步、畫一張（墨線照樣每幀畫）
         const d = Math.min(A.acc, 0.1); A.acc = 0;
         geom(d);
@@ -6832,7 +6929,7 @@ window.KAI = {"一":{"d":["M500,520C594,510 727,499 861,520C889,523 912,503 895,
   };
   function panelMoved() {
     const pn = document.querySelector('#start .panel'), P = A.pn; if (!pn || !P) return false;
-    const r = pn.getBoundingClientRect();
+    const r = ROT.rect(pn);
     return Math.abs(r.left - P.l) > 2 || Math.abs(r.right - P.r) > 2 || Math.abs(r.top - P.t) > 2 || Math.abs(r.bottom - P.b) > 2;
   }
 
@@ -7135,8 +7232,8 @@ window.MARK_DATA = {
       const joy = $('tjoy');
       joy.addEventListener('pointerdown', (e) => {
         e.preventDefault(); if (window.SFX) SFX.init();
-        const ring = joy.querySelector('.ring').getBoundingClientRect();
-        TOUCH.joy = { id: e.pointerId, ox: e.clientX, oy: e.clientY, r: ring.width / 2, sec: null };
+        const ring = joy.querySelector('.ring'), q = ROT.pt(e.clientX, e.clientY);   // v0.13.11 直拿轉橫：手指的點換成畫面上的點，推的方向才對
+        TOUCH.joy = { id: e.pointerId, ox: q.x, oy: q.y, r: ring.offsetWidth / 2, sec: null };
         try { joy.setPointerCapture(e.pointerId); } catch (err) { /* 舊瀏覽器 */ }
         joy.querySelector('.knob').style.transform = ''; TOUCH.want([]);
       });
@@ -7146,7 +7243,7 @@ window.MARK_DATA = {
       // 拖紙面：手指按下的地方就是搖桿的中心；中心跟著拇指挪時圈也跟著挪
       window.addEventListener('pointermove', (e) => {
         const f = TOUCH.float; if (!f || e.pointerId !== f.id) return;
-        const d = TOUCH.step(f, e.clientX, e.clientY);
+        const q = ROT.pt(e.clientX, e.clientY), d = TOUCH.step(f, q.x, q.y);
         fl.style.left = f.ox.toFixed(1) + 'px'; fl.style.top = f.oy.toFixed(1) + 'px';
         TOUCH.knob(fl.querySelector('.knob'), d.dx, d.dy); TOUCH.want(TOUCH.keysOf(f.sec));
       });
@@ -7159,7 +7256,7 @@ window.MARK_DATA = {
     },
     joyMove(e) {
       const j = TOUCH.joy; if (!j || e.pointerId !== j.id) return;
-      const d = TOUCH.step(j, e.clientX, e.clientY);
+      const q = ROT.pt(e.clientX, e.clientY), d = TOUCH.step(j, q.x, q.y);
       TOUCH.knob(document.querySelector('#tjoy .knob'), d.dx, d.dy); TOUCH.want(TOUCH.keysOf(j.sec));
     },
     // 紙上按下去：一維、二維拿來走就接手，回 true；三維、四維照舊是偷看（ui.js 的 drag）
@@ -7169,8 +7266,9 @@ window.MARK_DATA = {
       if (g.state !== 'play' || api.blocked() || !g.p || g.dim === 0) return false;
       if (!TOUCH.land || api.canOrbit()) return false;
       const fl = $('tfloat');
-      fl.style.left = e.clientX + 'px'; fl.style.top = e.clientY + 'px'; fl.querySelector('.knob').style.transform = ''; fl.classList.remove('hidden');
-      TOUCH.float = { id: e.pointerId, ox: e.clientX, oy: e.clientY, r: (fl.getBoundingClientRect().width || 112) / 2, sec: null };
+      const q = ROT.pt(e.clientX, e.clientY);
+      fl.style.left = q.x + 'px'; fl.style.top = q.y + 'px'; fl.querySelector('.knob').style.transform = ''; fl.classList.remove('hidden');
+      TOUCH.float = { id: e.pointerId, ox: q.x, oy: q.y, r: (fl.offsetWidth || 112) / 2, sec: null };
       return true;
     },
     // 鈕上的字跟著語言（前、後、閃）
@@ -7186,7 +7284,9 @@ window.MARK_DATA = {
     frame() {
       if (!TOUCH.on || !TOUCH.api) return;
       if ((TOUCH.joy || TOUCH.float) && TOUCH.cur && TOUCH.cur.length) TOUCH.want(TOUCH.cur);   // 暫停、開面板會清掉按著的方向；手指還按著，接著打時補回來
-      const api = TOUCH.api, g = api.game, r = api.render, w = innerWidth, h = innerHeight;
+      const api = TOUCH.api, g = api.game, r = api.render, w = ROT.W(), h = ROT.H();   // v0.13.11：畫面的寬高（直拿轉橫時是螢幕的高寬）
+      // 遊戲中從橫的轉成直的（畫面跟著轉成橫的）：手換了拿法，先停下來（同 v0.13.3 直拿時暫停），按繼續接著打
+      if (TOUCH.flips !== ROT.flips) { const was = TOUCH.flips; TOUCH.flips = ROT.flips; if (was !== undefined && ROT.on()) { TOUCH.release(); if (api.pause) api.pause(); } }
       const land = w > h, bar = $('strokebar'), x13 = bar.classList.contains('x13'), bot = $('bottom');
       // 直拿（v0.13.3）：蓋上「把手機橫過來」；手指全放開，打到一半就暫停，紙不重排（轉回來再量）
       if (!land) {
@@ -7203,7 +7303,7 @@ window.MARK_DATA = {
       root.dataset.tdim = g.dim;
       if (g.state === 'start') { r.inset = null; r.mini = null; r.layout(); return; }
       // 量：版面先照新的 class 排好，再讀各塊的位置
-      const rect = (el) => el && !el.classList.contains('hidden') && el.offsetParent !== null ? el.getBoundingClientRect() : null;
+      const rect = (el) => el && !el.classList.contains('hidden') && el.offsetParent !== null ? ROT.rect(el) : null;
       // 橫拿：右上那一排（鈕＋狀態框）不能伸到命墨條上，太長就讓狀態框折行
       const br = rect($('bars')), tr = $('topright'), st = $('status'), btns = tr.querySelector('.hudbtns');
       tr.style.maxWidth = br ? Math.max(200, w - br.right - 16) + 'px' : '';
@@ -7265,7 +7365,7 @@ window.MARK_DATA = {
     if (!dlP) dlP = Promise.resolve().then(() => c.use('downloads')).then((ns) => { dl = ns || null; return dl; }, () => { dl = null; return null; });
   }
   // 'saved' 存好了／'link' 下載連結（看不到結果）／'declined' 沒存／'busy' 前一個還開著／'host' 這個 App 存不了／'none' 這裡存不了
-  async function saveFile(name, text) {
+  async function saveFile(name, text, type) {
     const c = window.claude;
     if (c && typeof c.use === 'function') {
       prepDl();
@@ -7275,7 +7375,7 @@ window.MARK_DATA = {
       catch (e) { const k = e && e.code; return k === 'declined' ? 'declined' : k === 'rate_limited' ? 'busy' : k === 'host_unavailable' ? 'host' : 'none'; }
     }
     try {
-      const url = URL.createObjectURL(new Blob([text], { type: 'application/json' })), a = document.createElement('a');
+      const url = URL.createObjectURL(new Blob([text], { type: type || 'application/json' })), a = document.createElement('a');
       a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 60000);
       return 'link';
     } catch (e) { return 'none'; }
@@ -7295,8 +7395,8 @@ window.MARK_DATA = {
     const box = $('xfer');
     box.toggleAttribute('data-noconv', EN.on);   // 外語的字不給簡體轉換碰（存檔的原文另外標 data-noconv，一律不轉）
     $('xfer-title').textContent = title; $('xfer-text').textContent = text; $('xfer-help').textContent = help || '';
-    note(''); $('xfer-btns').innerHTML = '';
-    const a = $('xfer-area'); a.value = ''; a.classList.add('hidden'); a.readOnly = false; a.placeholder = ''; a.oninput = null;
+    note(''); $('xfer-btns').innerHTML = ''; box.classList.remove('say');
+    const a = $('xfer-area'); a.value = ''; a.classList.add('hidden'); a.readOnly = false; a.placeholder = ''; a.oninput = null; a.rows = 5;
     box.classList.remove('hidden');
   }
   function close() { $('xfer').classList.add('hidden'); $('xfer-file').value = ''; if (api && api.closed) api.closed(); }
@@ -7311,13 +7411,15 @@ window.MARK_DATA = {
   const touch = () => !!(window.TOUCH && TOUCH.on);
   function focusFirst() { if (touch()) return; const b = $('xfer-btns').querySelector('button'); if (b) b.focus(); }
   // 複製：先試剪貼簿（要在按的那一下裡叫），不行就全選讓人自己複製
-  function copy() {
+  // msg：複製好了要說的話（沒給就是存檔那一句）；回一個 promise，複製的結果說完才 resolve（回饋要接著說別的，免得被蓋掉）
+  function copy(msg) {
     const a = $('xfer-area'); a.focus(); a.select(); try { a.setSelectionRange(0, a.value.length); } catch (e) { /* 舊瀏覽器 */ }
-    const done = () => note(T('已經複製了。貼到記事本存起來，或貼進另一邊的「匯入」。', 'Copied. Paste it into a text file to keep, or into “Import” on the other side.', 'コピーした。メモ帳に貼って保存するか、移り先の「取り込む」に貼り付けよう。', 'Đã sao chép. Dán vào một tệp văn bản để giữ, hoặc dán vào «Nhập» ở bên kia.'), true);
+    const done = () => msg ? note(msg, true) : note(T('已經複製了。貼到記事本存起來，或貼進另一邊的「匯入」。', 'Copied. Paste it into a text file to keep, or into “Import” on the other side.', 'コピーした。メモ帳に貼って保存するか、移り先の「取り込む」に貼り付けよう。', 'Đã sao chép. Dán vào một tệp văn bản để giữ, hoặc dán vào «Nhập» ở bên kia.'), true);
     const stuck = () => note(touch() ? T('自動複製不了：文字已經全選，長按選「拷貝」。', 'Couldn’t copy automatically: the text is selected — press and hold, then choose Copy.', '自動でコピーできなかった：文章は全選択してある。長押しして「コピー」を選ぼう。', 'Không tự sao chép được: chữ đã được chọn hết — nhấn giữ rồi chọn «Sao chép».')
       : T('自動複製不了：文字已經全選，按 Ctrl+C（Mac 是 ⌘C）複製。', 'Couldn’t copy automatically: the text is selected — press Ctrl+C (⌘C on a Mac).', '自動でコピーできなかった：文章は全選択してあるので、Ctrl+C（Mac は ⌘C）でコピーしよう。', 'Không tự sao chép được: chữ đã được chọn hết — nhấn Ctrl+C (trên Mac là ⌘C).'));
     const legacy = () => { let ok = false; try { ok = document.execCommand('copy'); } catch (e) { ok = false; } if (ok) done(); else stuck(); };
-    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(a.value).then(done, legacy); else legacy();
+    if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(a.value).then(done, legacy);
+    legacy(); return Promise.resolve();
   }
 
   // 一份存檔的一句話：到哪裡、難度、識字、命（ui.js 的 saveText），無敵格的、試玩存的另外標
@@ -7416,12 +7518,77 @@ window.MARK_DATA = {
     return true;
   }
 
-  // api：{ saveText(s), imported(n), canResume(n), resume(n), closed() }（ui.js 給）
+  // ---- 回饋（v0.13.11，提案第 11 項；照《墨畫蒼生》v0.9.19 的「吐槽」）：玩家卡住的地方直接說 ----
+  // 「寫信」開郵件程式寄到網站的回饋信箱（《墨畫蒼生》同一個，公開給玩家）；在 claude.ai 上另有「留言」——經 comments 能力只開留言框
+  // （發佈時 capabilities 帶 comments: {composer_only: true}，不代寫、不讀別人的）；都用不了就「複製」或「存成檔案」。
+  // 文末自動附上版號、完整版或試玩、到哪裡、難度、語言、鍵盤或觸控（api.sayCtx()），開發的人看得出是在哪裡卡住的
+  const SAY_MAIL = 'hello@stejoy.com';
+  const SAY_TPL = [
+    '一、卡在哪裡（第幾章、哪一關、哪一個字）：\n\n二、哪裡最好玩：\n\n三、哪裡最無聊，或最看不懂：\n\n其他：\n',
+    '1. Where did you get stuck (chapter, level, character):\n\n2. What was the most fun:\n\n3. What was the most boring, or the hardest to understand:\n\nAnything else:\n',
+    '一、詰まったところ（何章・どの面・どの字）：\n\n二、いちばん面白かったところ：\n\n三、いちばん退屈だった、またはわかりにくかったところ：\n\nそのほか：\n',
+    '1. Bạn bị kẹt ở đâu (chương, màn, chữ nào):\n\n2. Chỗ nào vui nhất:\n\n3. Chỗ nào chán nhất, hoặc khó hiểu nhất:\n\nĐiều khác:\n',
+  ];
+  let cmP = null, cm;   // comments 能力：undefined 還沒回、null 這裡用不了
+  function prepCm() {
+    const c = window.claude;
+    if (!c || typeof c.use !== 'function') { cm = null; return Promise.resolve(null); }
+    if (!cmP) cmP = Promise.resolve().then(() => c.use('comments')).then((ns) => { cm = ns && typeof ns.openComposer === 'function' ? ns : null; return cm; }, () => { cm = null; return null; });
+    return cmP;
+  }
+  function mailUrl(body) {   // 主旨帶版號；內文太長郵件程式會截掉，留一千八百字
+    const subj = T('力透紙背 回饋（v' + R.VERSION + '）', 'Through the Page feedback (v' + R.VERSION + ')', '力透紙背 ご意見（v' + R.VERSION + '）', 'Góp ý Lực Thấu Chỉ Bối (v' + R.VERSION + ')');
+    return 'mailto:' + SAY_MAIL + '?subject=' + encodeURIComponent(subj) + '&body=' + encodeURIComponent(String(body || '').slice(0, 1800));
+  }
+  function openSay(anchor) {
+    show(T('回饋', 'Feedback', 'ご意見', 'Góp ý'),
+      T('卡在哪裡、哪裡好玩、哪裡看不懂，都可以說。照下面三個問題寫幾句就好，不想答的空著。', 'Where you got stuck, what was fun, what was confusing: say anything. A few lines on the questions below is plenty; leave out any you like.', '詰まったところ、面白かったところ、わかりにくかったところ、なんでもどうぞ。下の問いに数行ずつ書けば十分。答えたくないものは空けておいてかまわない。', 'Chỗ bị kẹt, chỗ vui, chỗ khó hiểu — điều gì cũng được. Viết vài dòng theo các câu hỏi dưới đây là đủ; câu nào không muốn trả lời thì để trống.'),
+      T('寫好了按「寫信」，會打開你的郵件程式、寄到 ' + SAY_MAIL + '；在 claude.ai 上也可以按「留言」貼上送出。都用不了的話，按「複製」或「存成檔案」，寄到 ' + SAY_MAIL + '。文末會附上版號、你在哪一關、難度與語言。',
+        'When you are done, press “Email” to open your mail app addressed to ' + SAY_MAIL + '; on claude.ai you can also press “Comment” and paste it in. If neither works, press “Copy” or “Save as file” and send it to ' + SAY_MAIL + '. The version, your level, difficulty and language are added at the end.',
+        '書けたら「メール」を押すと、メールアプリが ' + SAY_MAIL + ' 宛てで開く。claude.ai なら「コメント」で貼り付けて送ることもできる。どちらも使えなければ「コピー」か「ファイルに保存」して ' + SAY_MAIL + ' へ送ってほしい。末尾に版番号・いまの面・難易度・言語が付く。',
+        'Viết xong, nhấn «Gửi thư» để mở ứng dụng thư gửi tới ' + SAY_MAIL + '; trên claude.ai còn có thể nhấn «Bình luận» rồi dán vào. Nếu cả hai đều không được, nhấn «Sao chép» hoặc «Lưu thành tệp» rồi gửi tới ' + SAY_MAIL + '. Cuối thư sẽ kèm phiên bản, màn bạn đang chơi, độ khó và ngôn ngữ.'));
+    const tpl0 = SAY_TPL[EN.ja ? 2 : EN.vi ? 3 : EN.on ? 1 : 0], tpl = !EN.on && window.I18N && I18N.t ? I18N.t(tpl0) : tpl0, a = area(tpl, false);   // 選了簡體就給簡體的題目
+    a.rows = 9; $('xfer').classList.add('say');   // 手機橫拿時文字框高一點（樣式在 style.css）
+    const ctx = api && api.sayCtx ? api.sayCtx() : 'v' + R.VERSION;
+    const text = () => { const v = a.value.trim(); return v.endsWith(ctx) ? v : v + '\n\n' + ctx; };   // 按第二次不再附一次
+    const copied = T('已經複製了：寄到 ' + SAY_MAIL + '，或貼給開發的人。', 'Copied: send it to ' + SAY_MAIL + ', or paste it to the developer.', 'コピーした：' + SAY_MAIL + ' へ送るか、開発者に貼り付けて渡そう。', 'Đã sao chép: gửi tới ' + SAY_MAIL + ', hoặc dán cho người làm game.');
+    const take = (msg) => { a.value = text(); return copy(msg || copied); };
+    const say = btn(T('留言', 'Comment', 'コメント', 'Bình luận'), async (b) => {
+      if (!cm) return; await take();
+      try {
+        const r = await cm.openComposer({ element: anchor || $('btn-say') });
+        note(r && r.opened === false ? T('留言框沒打開（也許已經有一個開著）；文字已經複製了。', 'The comment box did not open (maybe one is already open); the text has been copied.', 'コメント欄が開かなかった（もう一つ開いているのかも）。文章はコピーしてある。', 'Khung bình luận không mở (có thể đã có một khung đang mở); chữ đã được sao chép.')
+          : T('留言框開了：在裡面貼上（Ctrl+V）再送出。', 'The comment box is open: paste (Ctrl+V) and send.', 'コメント欄が開いた：中に貼り付け（Ctrl+V）て送信しよう。', 'Khung bình luận đã mở: dán vào (Ctrl+V) rồi gửi.'), true);
+      } catch (e) { cm = null; b.remove(); note(T('這裡留不了言；文字已經複製了，按「寫信」或「存成檔案」。', 'You can’t comment here; the text has been copied — press “Email” or “Save as file”.', 'ここではコメントできない。文章はコピーしてあるので「メール」か「ファイルに保存」を押そう。', 'Không bình luận được ở đây; chữ đã được sao chép — hãy nhấn «Gửi thư» hoặc «Lưu thành tệp».')); }
+    });
+    say.classList.add('hidden');
+    btn(T('寫信', 'Email', 'メール', 'Gửi thư'), () => {
+      take(T('文字已經複製了。郵件程式沒有跳出來的話，自己寄到 ' + SAY_MAIL + '，貼上就行。', 'The text has been copied. If your mail app didn’t open, send it to ' + SAY_MAIL + ' yourself and paste it in.', '文章はコピーしてある。メールアプリが開かなければ、自分で ' + SAY_MAIL + ' 宛てに貼り付けて送ってほしい。', 'Chữ đã được sao chép. Nếu ứng dụng thư không mở, hãy tự gửi tới ' + SAY_MAIL + ' và dán vào.'));
+      try { const l = document.createElement('a'); l.href = mailUrl(a.value); l.rel = 'noopener'; l.target = '_blank'; document.body.appendChild(l); l.click(); l.remove(); } catch (e) { /* 開不了就靠上面那句 */ }
+    });
+    btn(T('複製', 'Copy', 'コピー', 'Sao chép'), () => take(), true);
+    btn(T('存成檔案', 'Save as file', 'ファイルに保存', 'Lưu thành tệp'), async (b) => {
+      const d = new Date(), p = (v) => String(v).padStart(2, '0'), at = d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate());
+      let name = (EN.on && !EN.ja ? 'ThroughThePage-feedback-' : '力透紙背-' + T('回饋', 'feedback', 'ご意見', 'gop-y') + '-') + at + '.txt';
+      if (window.I18N && I18N.t) name = I18N.t(name);
+      b.disabled = true; const r = await saveFile(name, text(), 'text/plain'); b.disabled = false;
+      if (r === 'saved' || r === 'link') note(T('存好了：' + name + '，寄到 ' + SAY_MAIL + ' 就行。', 'Saved: ' + name + '. Just send it to ' + SAY_MAIL + '.', '保存した：' + name + '。' + SAY_MAIL + ' へ送ればいい。', 'Đã lưu: ' + name + '. Chỉ cần gửi tới ' + SAY_MAIL + '.'), true);
+      else if (r === 'declined') note(T('沒有存。', 'Not saved.', '保存しなかった。', 'Chưa lưu.'));
+      else if (r !== 'saved' && r !== 'link') note(T('這裡存不了檔案，按「複製」再寄過去。', 'Files can’t be saved here; press “Copy” and send it.', 'ここではファイルを保存できない。「コピー」を押して送ろう。', 'Không lưu tệp được ở đây; nhấn «Sao chép» rồi gửi đi.'));
+    }, true);
+    btn(T('關閉', 'Close', '閉じる', 'Đóng'), close, true);
+    prepDl();
+    prepCm().then((ns) => { if (ns && $('xfer-btns').contains(say)) say.classList.remove('hidden'); });
+    if (!touch()) { a.focus(); const k = tpl.indexOf('\n'); try { a.setSelectionRange(k, k); } catch (e) { /* 舊瀏覽器 */ } }
+    return true;
+  }
+
+  // api：{ saveText(s), imported(n), canResume(n), resume(n), closed(), sayCtx() }（ui.js 給）
   function init(a) {
     api = a;
     $('xfer').addEventListener('keydown', (e) => { if (e.code === 'Escape') { e.preventDefault(); e.stopPropagation(); close(); } });
   }
-  window.XFER = { init, isOpen, close, openExport, openImport, saveFile, refuse, why, fileName };
+  window.XFER = { init, isOpen, close, openExport, openImport, openSay, mailUrl, SAY_MAIL, saveFile, refuse, why, fileName };
 })();
 
 </script>
@@ -7494,6 +7661,8 @@ Legal Terms
   const U = window.U, R = window.R, P = R.P;
   const $ = (id) => document.getElementById(id);
   const T = (zh, en, ja, vi) => EN.tr(zh, en, ja, vi);   // 四語（v0.7 日文、v0.12 越南文）：沒給就用英文
+  // v0.13.11 手機直拿轉成橫的（src/rot.js）：畫面的寬高、一個東西在畫面上的框、手指的點都經 ROT 換算（沒轉時照原樣）
+  const VW = () => ROT.W(), VH = () => ROT.H(), bcr = (el) => ROT.rect(el);
   // 外語版：字旁邊的拼音與字義（日文是音訓與意味）
   const meanHtml = (ch, cls) => { const m = EN.on && EN.meanOf(ch); return m ? '<span class="' + (cls || 'mean') + '" data-noconv>' + m[0] + (EN.ja ? '／' : ' · ') + m[1] + '</span>' : ''; };
   // 越南文版：用到這個字的常用漢越詞（R.MEAN_VI 的第三格），例如「大」的 đại học
@@ -7643,8 +7812,8 @@ Legal Terms
   // v0.13.8 手機橫拿的矮螢幕（style.css 那一段同一個條件）：語言列挪到左欄最底下（右欄少一行）；
   // 還裝不下就一層一層收（#start 加 fit1…fit3，照墨畫蒼生「裝不下就收」）：1 收起難度的開局提醒、2 收起兩句副題、
   // 3 收起故事、序章那一排小字也挪到左欄。換語言、轉向、換格、換難度、字型到了都重量（renderStart 與主迴圈的 ui.startSig）
-  const LANG_MQ = matchMedia('(max-height: 560px)'), FIT_STEPS = ['fit1', 'fit2', 'fit3'];
-  const phoneStart = () => document.documentElement.classList.contains('touch-land') && LANG_MQ.matches;
+  const FIT_STEPS = ['fit1', 'fit2', 'fit3'];
+  const phoneStart = () => document.documentElement.classList.contains('touch-land') && VH() <= 560;   // 手機橫拿的矮螢幕（v0.13.11 起照畫面的高，直拿轉橫也算）
   function placeRows() {
     const st = $('start'), lang = st.querySelector('.langrow'), sub = st.querySelector('.subrow'), main = st.querySelector('.mainrow'), sl = st.querySelector('.scol.sl');
     if (!lang || !sub || !main || !sl) return;
@@ -7853,7 +8022,7 @@ Legal Terms
     t.textContent = title; $('banner-lore').textContent = lore; t.style.fontSize = '';
     b.classList.toggle('up', !!up);
     b.classList.add('hidden'); void b.offsetWidth; b.classList.remove('hidden');
-    const maxW = Math.min(window.innerWidth - 32, 1100);
+    const maxW = Math.min(VW() - 32, 1100);
     for (let fs = parseFloat(getComputedStyle(t).fontSize); t.scrollWidth > maxW && fs > 22; fs -= 2) t.style.fontSize = fs + 'px';
     clearTimeout(ui.bannerT); ui.bannerT = setTimeout(() => b.classList.add('hidden'), ms);
   }
@@ -8585,6 +8754,7 @@ Legal Terms
       '<b>タッチ</b>：スマホは横向きで持つ。左下のスティックで移動（一次元・二次元は紙面を押したままなぞってもいい）。筆盤の 1–0 を一回押すと一画、十三画のときは I・O・P も。「回避」でかわす。三次元は「前」「後」を押している間に前後へ、四次元は「w−」「w＋」で w に沿って動く。三次元・四次元で紙面をなぞると見回せる。一時停止は右上。',
       '<b>Cảm ứng</b>: cầm ngang điện thoại. Cần điều khiển ở góc dưới bên trái để đi (một và hai chiều cũng có thể giữ và kéo trên trang giấy); chạm 1–0 trên bàn phím nét, mỗi lần một nét, có thêm I, O, P khi mở mười ba nét; «Né» để lướt né. Ba chiều giữ «Tiến», «Lùi»; bốn chiều «w−», «w+» để đi theo w. Ở ba và bốn chiều, kéo trang giấy để nhìn quanh. Tạm dừng ở góc trên bên phải.');
     ht.toggleAttribute('data-noconv', EN.on);
+    renderFoes();
     const [zh, en, jp, vn] = document.querySelectorAll('#help .help-strokes'), xs = Game.x13Done() ? '1' : '';
     if (zh.children.length && zh.dataset.x13 === xs) return;
     zh.dataset.x13 = xs;
@@ -8593,6 +8763,20 @@ Legal Terms
     jp.innerHTML = '<div class="strokegrid">' + ALL.map(c => { const s = R.STROKES[c]; return '<div class="st"><span class="kc big"><b>' + s.key + '</b>' + strokeSvg(c) + '</span><div><b>' + s.ja + '</b> <small class="dim">' + s.name + ' · ' + s.en + '</small><br><span class="small">' + s.howJa + '</span><br><span class="small">' + s.traitJa + '</span><br><span class="dim small">' + s.loreJa + '</span></div></div>'; }).join('') + '</div>';
     zh.innerHTML = '<div class="strokegrid">' + ALL.map(c => { const s = R.STROKES[c]; return '<div class="st"><span class="kc big"><b>' + s.key + '</b>' + strokeSvg(c) + '</span><div><b>' + s.name + '</b> <small class="en" data-noconv>' + s.en + '</small><br><span class="small">' + s.trait + '</span><br><span class="dim small">' + s.lore + '</span></div></div>'; }).join('') + '</div>';
     en.innerHTML = '<div class="strokegrid">' + ALL.map(c => { const s = R.STROKES[c]; return '<div class="st"><span class="kc big"><b>' + s.key + '</b>' + strokeSvg(c) + '</span><div><b>' + s.en + '</b> <small class="dim">' + s.name + ' · ' + s.pinyin + '</small><br><span class="small">' + s.how + '</span><br><span class="small">' + s.traitEn + '</span><br><span class="dim small">' + s.loreEn + '</span></div></div>'; }).join('') + '</div>';
+  }
+  // 見過的敵（v0.13.11，使用者要的）：初見的名籤一種只說一次，錯過了在這裡重讀。見過的照名籤原文列，沒見過的只寫在哪一章會遇到
+  const MEET_ORDER = [['dot2', 2], ['line2', 2], ['glyph2', 2], ['boss2', 2], ['dot3', 3], ['float', 3], ['shoot', 3], ['shield', 3], ['ghost', 4]];
+  function renderFoes() {
+    const box = $('help-foes'); if (!box) return;
+    const seen = tipsGet(), li = EN.ja ? 2 : EN.vi ? 3 : EN.on ? 1 : 0, dimName = (d) => d === 2 ? T('二維', '2D', '二次元', 'hai chiều') : d === 3 ? T('三維', '3D', '三次元', 'ba chiều') : T('四維', '4D', '四次元', 'bốn chiều');
+    const n = MEET_ORDER.filter(([k]) => seen['meet:' + k]).length;
+    box.innerHTML = '<h3>' + T('見過的敵', 'Enemies you have met', '出会った敵', 'Địch đã gặp') + ' <small class="dim">' + n + ' / ' + MEET_ORDER.length + '</small></h3>' +
+      '<p class="dim small">' + T('第一次遇到時頭上那張名籤，都收在這裡。', 'The name tag that appears the first time you meet each one is kept here.', '初めて出会ったときに頭上に出た名札は、ここにまとめてある。', 'Tấm thẻ tên hiện trên đầu lần đầu gặp mỗi loại đều được giữ ở đây.') + '</p>' +
+      '<div class="foegrid">' + MEET_ORDER.map(([k, d]) => {
+        const m = MEET[k][li], on = !!seen['meet:' + k];
+        return '<div class="fo' + (on ? '' : ' unseen') + '" data-k="' + k + '"><b>' + (on ? m[0] : '？') + '</b> <small class="dim">' + dimName(d) + '</small><br><span class="small' + (on ? '' : ' dim') + '">' + (on ? m[1] : T('還沒遇過。', 'Not met yet.', 'まだ出会っていない。', 'Chưa gặp.')) + '</span></div>';
+      }).join('') + '</div>';
+    box.toggleAttribute('data-noconv', EN.on);
   }
   function renderKeys(d) {
     renderKeys0(d);
@@ -8646,10 +8830,10 @@ Legal Terms
     sb.style.removeProperty('--sbx'); sb.style.removeProperty('--sby'); ui.sbBottom = 0;
     let topMin = 0;
     if (!TOUCH.on && game.p && game.state !== 'start' && sb.getClientRects().length) {
-      const s = sb.getBoundingClientRect(), a = st.getBoundingClientRect(); ui.sbBottom = s.bottom;
+      const s = bcr(sb), a = bcr(st); ui.sbBottom = s.bottom;
       if (s.top <= a.top + 4) { if (a.height && a.left < s.right + 7.5) st.style.maxWidth = Math.max(160, Math.floor(a.right - s.right - 8)) + 'px'; }
       else {
-        const col = [a, hb && hb.getClientRects().length ? hb.getBoundingClientRect() : null].filter(r => r && r.height);
+        const col = [a, hb && hb.getClientRects().length ? bcr(hb) : null].filter(r => r && r.height);
         const xr = Math.min(Infinity, ...col.filter(r => r.top < s.bottom && r.bottom > s.top).map(r => r.left));
         if (xr < s.right + 8) {
           const dx = Math.floor(Math.max(16 - s.left, xr - 8 - s.right)); sb.style.setProperty('--sbx', dx + 'px');
@@ -8695,7 +8879,7 @@ Legal Terms
       $('status').innerHTML = '<b>' + here + '</b><br>' + (game.dim === 0 ? '<span class="dim">' + (game.pro && game.pro.i < nPro ? T('第 ' + (game.pro.i + 1) + '／' + nPro + ' 步', 'step ' + (game.pro.i + 1) + ' of ' + nPro, '第 ' + (game.pro.i + 1) + '／' + nPro + ' 歩', 'bước ' + (game.pro.i + 1) + '/' + nPro) : T('序章寫完', 'prologue done', '序章を終えた', 'xong phần mở đầu')) + '</span>' : '<span class="waves">' + T('陣 ', 'wave ', '陣 ', 'đợt ') + dots + '</span>' + T(' · 敵 ', ' · enemies ', ' · 敵 ', ' · địch ') + foes + ' · ' + diffName(game.run.diff) + (game.run.diffNext ? T('（下一關 ', ' (next: ', '（次の面 ', ' (màn sau: ') + diffName(game.run.diffNext) + T('）', ')', '）', ')') : '') + (six >= 0 ? '<br><span class="dim small" title="' + T('上下左右前後六個方向，各在交手時走滿 ' + R.SIX.each + ' 格', 'Walk ' + R.SIX.each + ' cells in each of the six directions while fighting', '上下左右前後の六方向を、戦いながらそれぞれ ' + R.SIX.each + ' マス歩く', 'Đi đủ ' + R.SIX.each + ' ô theo mỗi hướng trong sáu hướng khi đang giao chiến') + '">' + T('眼觀六路 ', 'Eyes on Six Roads ', '六路を見る ', 'Nhãn quan lục lộ ') + six + '／6</span>' : ''));
       $('status').toggleAttribute('data-noconv', EN.on);
     }
-    const fsig = ui.statSig + '|' + ui.barSig + '|' + ($('btn-view')._t || '') + '|' + [...document.querySelectorAll('#topright .hudbtns > button')].map(x => x.classList.contains('hidden') ? 0 : 1).join('') + '|' + EN.lang + '|' + innerWidth + 'x' + innerHeight + '|' + TOUCH.on;
+    const fsig = ui.statSig + '|' + ui.barSig + '|' + ($('btn-view')._t || '') + '|' + [...document.querySelectorAll('#topright .hudbtns > button')].map(x => x.classList.contains('hidden') ? 0 : 1).join('') + '|' + EN.lang + '|' + VW() + 'x' + VH() + '|' + TOUCH.on;
     if (ui.fitSig !== fsig) { ui.fitSig = fsig; fitTop(); }
     const b = game.boss;
     show('bossbar', !!b);
@@ -8704,8 +8888,8 @@ Legal Terms
     const bt = Math.round(top0 + 8) + 'px', tt = Math.round(top0 + (b ? 44 : 10)) + 'px';
     if ($('bossbar').style.top !== bt) $('bossbar').style.top = bt;
     if ($('toasts').style.top !== tt) $('toasts').style.top = tt;
-    if (game.pro && $('prologue').classList.contains('hidden') === false && window.innerWidth >= 1100) { const pt = Math.round(render.sy(5.4)) + 'px'; if ($('prologue').style.top !== pt) $('prologue').style.top = pt; }
-    if (game.tutor && window.innerWidth >= 1100) { const ct = Math.round(render.sy(R.LINE.y) + 1.1 * render.T) + 'px'; if ($('coach').style.top !== ct) $('coach').style.top = ct; }
+    if (game.pro && $('prologue').classList.contains('hidden') === false && VW() >= 1100) { const pt = Math.round(render.sy(5.4)) + 'px'; if ($('prologue').style.top !== pt) $('prologue').style.top = pt; }
+    if (game.tutor && VW() >= 1100) { const ct = Math.round(render.sy(R.LINE.y) + 1.1 * render.T) + 'px'; if ($('coach').style.top !== ct) $('coach').style.top = ct; }
     const gb = $('gapbar'); if (gb) setP(gb, game.dim <= 1 ? 0 : game.bufT / (P.gap + 0.15 * game.boon('心正')));
     syncStrokebar();
     syncViewBtn();
@@ -8727,7 +8911,7 @@ Legal Terms
     if (game.pro && !$('prologue').classList.contains('hidden')) return ui.proNext && keyEl(ui.proNext) ? { box: $('prologue'), el: keyEl(ui.proNext) } : null;
     const tu = game.tutor, box = $('coach');
     if (!tu || !tu.step || !tu.step.aim || box.classList.contains('hidden')) return null;
-    const a = tu.step.aim, cv = $('world').getBoundingClientRect(), at = (q) => q ? { box, pt: [cv.left + q[0], cv.top + q[1], q[2]] } : null;
+    const a = tu.step.aim, cv = bcr($('world')), at = (q) => q ? { box, pt: [cv.left + q[0], cv.top + q[1], q[2]] } : null;
     if (a === 'player') return at(render.you);
     if (a === 'bar') return { box, el: $('strokebar') };
     if (a === 'wei') return { box, el: $('wei-bar') };
@@ -8743,11 +8927,11 @@ Legal Terms
     if (!box || box.classList.contains('hidden')) return;
     if (box.dataset.av) { box.style.top = box.dataset.av0 || ''; delete box.dataset.av; delete box.dataset.av0; }
     if (!render.you) return;
-    const cv = $('world').getBoundingClientRect(), x = cv.left + render.you[0], y = cv.top + render.you[1], r = render.you[2] + 14, b = box.getBoundingClientRect();
+    const cv = bcr($('world')), x = cv.left + render.you[0], y = cv.top + render.you[1], r = render.you[2] + 14, b = bcr(box);
     if (x + r < b.left || x - r > b.right || y + r < b.top || y - r > b.bottom) return;
     const below = y + r + 10, above = y - r - 10 - b.height;
     box.dataset.av0 = box.style.top; box.dataset.av = '1';
-    box.style.top = Math.round(below + b.height <= innerHeight - 8 ? below : Math.max(8, above)) + 'px';
+    box.style.top = Math.round(below + b.height <= VH() - 8 ? below : Math.max(8, above)) + 'px';
   }
   function syncAim() {
     for (const id of ['coach', 'prologue']) avoidYou($(id));
@@ -8757,9 +8941,9 @@ Legal Terms
     // 目標的框：介面元素照它的外框（I O P 三鍵合起來），畫布上的點照半徑
     let t;
     if (sp.pt) { const [x, y, r] = sp.pt, rr = Math.max(16, r + 8); t = { l: x - rr, t: y - rr, r: x + rr, b: y + rr, round: rr }; }
-    else { const rs = (sp.els || [sp.el]).map(e => e.getBoundingClientRect()).filter(q => q.width > 0); if (!rs.length) { svg.classList.add('hidden'); return; }
+    else { const rs = (sp.els || [sp.el]).map(e => bcr(e)).filter(q => q.width > 0); if (!rs.length) { svg.classList.add('hidden'); return; }
       t = { l: Math.min(...rs.map(q => q.left)) - 5, t: Math.min(...rs.map(q => q.top)) - 5, r: Math.max(...rs.map(q => q.right)) + 5, b: Math.max(...rs.map(q => q.bottom)) + 5, round: 7 }; }
-    const bx = sp.box.getBoundingClientRect(), cx = (t.l + t.r) / 2, cy = (t.t + t.b) / 2;
+    const bx = bcr(sp.box), cx = (t.l + t.r) / 2, cy = (t.t + t.b) / 2;
     // 線從框上離目標最近的那一點起，到圈上離那一點最近的地方
     const sx = U.clamp(cx, bx.left + 10, bx.right - 10), sy = U.clamp(cy, bx.top, bx.bottom);
     const ex = U.clamp(sx, t.l, t.r), ey = U.clamp(sy, t.t, t.b);
@@ -8789,10 +8973,10 @@ Legal Terms
   // 擺在 anchor 旁邊放得下的那一側；指著介面元素的每一幀跟著它重擺（剛開局時右上那排鈕還會往下挪），指著「人」的擺好就不動
   function placeSlip(d) {
     const anchor = d._anchor, el = anchor && anchor !== 'you' ? anchor : null;
-    const w = d.offsetWidth, h = d.offsetHeight, W = innerWidth, H = innerHeight;
+    const w = d.offsetWidth, h = d.offsetHeight, W = VW(), H = VH();
     let r;
-    if (!el) { const cv = $('world').getBoundingClientRect(), y = render.you || [cv.width / 2, cv.height / 2, 20]; r = { left: cv.left + y[0] - y[2], right: cv.left + y[0] + y[2], top: cv.top + y[1] - y[2], bottom: cv.top + y[1] + y[2] }; }
-    else r = el.getBoundingClientRect();
+    if (!el) { const cv = bcr($('world')), y = render.you || [cv.width / 2, cv.height / 2, 20]; r = { left: cv.left + y[0] - y[2], right: cv.left + y[0] + y[2], top: cv.top + y[1] - y[2], bottom: cv.top + y[1] + y[2] }; }
+    else r = bcr(el);
     const cx = (r.left + r.right) / 2, cy = (r.top + r.bottom) / 2;
     let x, y;
     if (el && r.right < W * 0.35) { x = r.right + 12; y = cy - h / 2; }                 // 左邊的命條、墨條：擺在右邊
@@ -8800,7 +8984,7 @@ Legal Terms
     else { x = cx - w / 2; y = r.top - h - 14; if (y < 8) y = r.bottom + 14; }
     x = U.clamp(x, 8, W - w - 8);
     const sb = $('strokebar');   // v0.13.8：別蓋在筆鍵列上（往下挪了的筆鍵列、觸控的筆盤）：先試它底下，放不下試它上面
-    if (game.state !== 'start' && sb.getClientRects().length) { const q = sb.getBoundingClientRect(); if (x < q.right && x + w > q.left && y < q.bottom && y + h > q.top) { if (q.bottom + 10 + h <= H - 8) y = q.bottom + 10; else if (q.top - 10 - h >= 8) y = q.top - 10 - h; } }
+    if (game.state !== 'start' && sb.getClientRects().length) { const q = bcr(sb); if (x < q.right && x + w > q.left && y < q.bottom && y + h > q.top) { if (q.bottom + 10 + h <= H - 8) y = q.bottom + 10; else if (q.top - 10 - h >= 8) y = q.top - 10 - h; } }
     const L = Math.round(x) + 'px', T0 = Math.round(U.clamp(y, 8, H - h - 8)) + 'px';
     if (d.style.left !== L) d.style.left = L; if (d.style.top !== T0) d.style.top = T0;
   }
@@ -8828,13 +9012,13 @@ Legal Terms
   const TAG_HUD = ['bars', 'strokebar', 'topright', 'bossbar', 'brush', 'copybook', 'gapbar', 'keys', 'tleft', 'tdash', 'coach', 'prologue', 'banner', 'achpop', 'lookbar'];
   const SIDES = { up: [0, -1], down: [0, 1], right: [1, 0], left: [-1, 0] };
   const tagList = [];
-  const rectOf = (el) => { if (!el || el.classList.contains('hidden') || !el.getClientRects().length) return null; const q = el.getBoundingClientRect(); return q.width > 0 && q.height > 0 ? { l: q.left, t: q.top, r: q.right, b: q.bottom } : null; };
+  const rectOf = (el) => { if (!el || el.classList.contains('hidden') || !el.getClientRects().length) return null; const q = bcr(el); return q.width > 0 && q.height > 0 ? { l: q.left, t: q.top, r: q.right, b: q.bottom } : null; };
   const overlap = (a, b) => Math.max(0, Math.min(a.r, b.r) - Math.max(a.l, b.l)) * Math.max(0, Math.min(a.b, b.b) - Math.max(a.t, b.t));
   const cbCell = (ch) => [...document.querySelectorAll('#copybook .cb')].find(x => { const c = x.querySelector('.c'); return c && c.textContent === ch; });
   const tagKind = (at) => (at === 'you' ? 'you' : !at || typeof at !== 'object' ? '' : at.bar ? 'bar' : at.meet ? 'meet' : at.ev ? 'ev' : '');
   // 錨點這一幀在畫面上的外框；拿不到（這一幀沒畫到、在畫面外、轉場中）回 null
   function tagAnchor(at, cv) {
-    const W = innerWidth, H = innerHeight, on = (b) => { const x = (b.l + b.r) / 2, y = (b.t + b.b) / 2; return x >= 0 && x <= W && y >= 0 && y <= H ? b : null; };
+    const W = VW(), H = VH(), on = (b) => { const x = (b.l + b.r) / 2, y = (b.t + b.b) / 2; return x >= 0 && x <= W && y >= 0 && y <= H ? b : null; };
     if (at === 'you') { const y = render.you; return y ? on({ l: cv.left + y[0] - y[2], t: cv.top + y[1] - y[2], r: cv.left + y[0] + y[2], b: cv.top + y[1] + y[2] }) : null; }
     if (at.bar) return rectOf(at.bar === 'ink' ? $('ink-bar') : cbCell(at.ch) || $('copybook'));
     if (at.meet) { const e = at.meet, B = e.scrB; return B && e.scrF === render.frameN && e.live !== false ? on({ l: cv.left + B[0], t: cv.top + B[1], r: cv.left + B[2], b: cv.top + B[3] }) : null; }
@@ -8877,7 +9061,7 @@ Legal Terms
       if (!o) break;
       if (side === 'down') y = o.b + gap; else if (side === 'up') y = o.t - gap - h; else if (side === 'right') x = o.r + gap; else x = o.l - gap - w;
     }
-    x = U.clamp(x, 6, Math.max(6, innerWidth - w - 6)); y = U.clamp(y, 6, Math.max(6, innerHeight - h - 6));
+    x = U.clamp(x, 6, Math.max(6, VW() - w - 6)); y = U.clamp(y, 6, Math.max(6, VH() - h - 6));
     return { l: x, t: y, r: x + w, b: y + h };
   }
   function tagScore(t, b, A, obs) {
@@ -8949,7 +9133,7 @@ Legal Terms
     $('tags').appendChild(d);
     const t = { d, kind, at, s, k, life, noTop: !!opt.noTop, t0: performance.now(), w: d.offsetWidth, h: d.offsetHeight, shown: false, side: '', sideT: 0, lost: 0, box: null };
     tagList.push(t);
-    const cv = $('world').getBoundingClientRect();
+    const cv = bcr($('world'));
     tagStep(t, t.t0, cv, tagObstacles(cv));   // 拿得到錨點就馬上擺好
     return t;
   }
@@ -8976,7 +9160,7 @@ Legal Terms
   function meetFirst(now) {
     if (game.dim < 2 || game.tutor || game.pro || game.paused || ui.panel || ui.pauseOpen) return;
     if (!ui.meetSeen || now - ui.meetRead > 1000) { ui.meetSeen = tipsGet(); ui.meetRead = now; }   // 記過哪幾種：一息讀一次就好，不必每幀讀
-    const seen = ui.meetSeen, W = innerWidth, H = innerHeight, cv = $('world').getBoundingClientRect();
+    const seen = ui.meetSeen, W = VW(), H = VH(), cv = bcr($('world'));
     for (const e of game.foes || []) {
       if (!e.scrB || e.scrF !== render.frameN || tagList.some(t => t.at.meet === e)) continue;   // 已經掛著名籤（合成的字）的先不搶
       if (game.dim >= 3 && !SPACE.seen(game, e)) continue;   // 水氣裡只剩一團墨影的，看清了再說
@@ -8993,7 +9177,7 @@ Legal Terms
     const now = performance.now();
     if (game.state !== 'play') { if (tagList.length) tagClear(); return; }
     if (tagList.length) {
-      const cv = $('world').getBoundingClientRect(), obs = tagObstacles(cv);
+      const cv = bcr($('world')), obs = tagObstacles(cv);
       for (const t of tagList.slice()) tagStep(t, now, cv, obs);
     }
     const firstOn = tagList.some(t => t.first);
@@ -9060,13 +9244,13 @@ Legal Terms
     if (TOUCH.canvasDown(e)) return;   // 觸控（v0.13）：直式、一維二維按住紙面拖就是走（三維四維的橫式照舊是偷看）
     if (!canOrbit() || ui.panel || (ui.pauseOpen && !ui.look)) return;
     const o = render.orbit || { yaw: 0, pitch: 0 };
-    drag = { id: e.pointerId, x: e.clientX, y: e.clientY, yaw: o.yaw, pitch: o.pitch };
+    const q = ROT.pt(e.clientX, e.clientY); drag = { id: e.pointerId, x: q.x, y: q.y, yaw: o.yaw, pitch: o.pitch };
     try { cv.setPointerCapture(e.pointerId); } catch (err) { /* 舊瀏覽器 */ }
   });
   cv.addEventListener('pointermove', (e) => {
     if (!drag || e.pointerId !== drag.id) return;
     if (!canOrbit()) { drag = null; render.orbit = null; return; }
-    SPACE.orbitTo(render, game, drag.yaw + (e.clientX - drag.x) / innerWidth * R.ORBIT.dragYaw, drag.pitch + (e.clientY - drag.y) / innerHeight * R.ORBIT.dragPitch);
+    const q = ROT.pt(e.clientX, e.clientY); SPACE.orbitTo(render, game, drag.yaw + (q.x - drag.x) / VW() * R.ORBIT.dragYaw, drag.pitch + (q.y - drag.y) / VH() * R.ORBIT.dragPitch);
   });
   const endDrag = (e) => { if (!drag || (e && e.pointerId !== drag.id)) return; drag = null; if (!ui.look) render.orbit = null; };
   cv.addEventListener('pointerup', endDrag); cv.addEventListener('pointercancel', endDrag);
@@ -9115,7 +9299,19 @@ Legal Terms
   $('pause-home').addEventListener('click', goHome);
   // v0.13.9 存檔匯出、匯入（src/xfer.js）。暫停時匯出的是現在回到主頁會留下的那一份（game.homeRun()），只算不寫
   $('pause-out').addEventListener('click', () => XFER.openExport(game.slot, game.homeRun()));
+  // v0.13.11 回饋（提案第 11 項）：起始頁、暫停面板、試玩寫完那一張各一顆
+  $('btn-say').addEventListener('click', () => { renderStart(); XFER.openSay($('btn-say')); });
+  $('pause-say').addEventListener('click', () => XFER.openSay($('pause-say')));
+  $('demoend-say').addEventListener('click', () => XFER.openSay($('demoend-say')));
+  // 回饋的文末：版號、完整版或試玩、到哪裡、難度、語言、鍵盤或觸控、畫面多大
+  function sayCtx() {
+    const lang = EN.vi ? 'Tiếng Việt' : EN.ja ? '日本語' : EN.on ? 'English' : window.I18N && I18N.hans ? '简体' : '繁體';
+    const s = game.state !== 'start' && game.run ? game.homeRun() : null;
+    const input = window.TOUCH && TOUCH.on ? T('觸控', 'touch', 'タッチ', 'cảm ứng') + (document.documentElement.classList.contains('rot') ? T('（直拿轉橫）', ' (portrait, turned)', '（縦持ちを横に）', ' (dọc, xoay ngang)') : '') : T('鍵盤', 'keyboard', 'キーボード', 'bàn phím');
+    return '（' + ['力透紙背 v' + R.VERSION + (Game.demo() ? T(' 試玩', ' demo', ' 体験版', ' bản thử') : ''), s ? saveText(s) : T('起始頁', 'start page', 'タイトル画面', 'trang chính'), lang, input, VW() + '×' + VH()].join(' · ') + '）';
+  }
   XFER.init({
+    sayCtx,
     saveText,
     imported(n) { game.setSlot(n); renderStart(); },
     canResume: contOk,
@@ -9157,7 +9353,7 @@ Legal Terms
       // v0.11.3：起始頁露著時，背後換成示範局（src/attract.js）；那時主畫面被蓋住，不畫
       const demo = ATTRACT.frame(dt, game.state === 'start' && !$('start').classList.contains('hidden'));
       TOUCH.frame();   // 觸控：橫直、章、十三筆變了就重排，量紙能放多大
-      if (game.state === 'start') { const sig = innerWidth + 'x' + innerHeight + '|' + document.documentElement.className + '|' + EN.lang; if (ui.startSig !== sig) { ui.startSig = sig; fitStart(); } }
+      if (game.state === 'start') { const sig = VW() + 'x' + VH() + '|' + document.documentElement.className + '|' + EN.lang; if (ui.startSig !== sig) { ui.startSig = sig; fitStart(); } }
       // v0.13.4 這一關開頭的筆順教程：說明卡、教程框以外沒有別的面板時才跳（勾了「不自動跳出」就只記下、不跳）
       if (ui.lessonDue && !ui.panel && !ui.pauseOpen && !game.tutor && game.state === 'play' && game.dim >= 1 && game.run) { ui.lessonDue = false; levelLesson(); }   // v0.13.7：教程（一維、十三筆）跑著時先不跳；只有新字才跳
       if (!demo) render.draw(game);
