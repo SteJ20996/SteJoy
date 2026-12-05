@@ -15,7 +15,7 @@
 <meta property="og:url" content="https://stejoy.com/litouzhibei/play/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#efe5cf">
-<meta name="generator" content="力透紙背 v0.13.8 demo (tools/litou/play.py)">
+<meta name="generator" content="力透紙背 v0.13.9 demo (tools/litou/play.py)">
 <link rel="icon" href="../../favicon.ico" sizes="any">
 <link rel="icon" href="../../assets/img/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../../assets/img/icon-180.png">
@@ -145,6 +145,20 @@ kbd { display: inline-block; min-width: 1.3em; padding: 0 .3em; border: 1px soli
 .panel a.btnlink { font: 20px var(--font); padding: 8px 26px; border: 2px solid var(--ink); color: var(--ink); text-decoration: none; border-radius: 3px; transition: transform .1s, background .15s, color .15s; }
 .panel a.btnlink:hover { transform: translateY(-2px); color: var(--paper); background: var(--red); border-color: var(--red); }
 #demoend .demo-soon { color: var(--red); }
+/* v0.13.9 倒下、卷終、試玩待續三張卡在矮的畫面（手機橫拿、矮的視窗）原本就放不下，試玩卡多了「匯出存檔」那一顆就被擠出畫面：標題縮小、字與鈕收緊 */
+@media (max-height: 560px) {
+  #dead .panel, #win .panel, #demoend .panel { padding: 10px 18px; max-height: calc(100vh - 12px); max-height: calc(100dvh - 12px); }
+  html.touch #dead .row > span.small, html.touch #win .row > span.small, html.touch #demoend .row > span.small { display: none; }   /* 「回車亦可」：觸控沒有回車鍵 */
+  #dead .panel h1, #win .panel h1, #demoend .panel h1 { font-size: 46px; }
+  #dead .panel p, #win .panel p, #demoend .panel p { font-size: 14px; line-height: 1.5; margin: 3px 0; }
+  #dead .panel p.small, #win .panel p.small, #demoend .panel p.small { font-size: 13px; }
+  #dead .panel .row, #win .panel .row, #demoend .panel .row { margin: 6px 0 2px; gap: 8px; }
+  #dead .panel button, #win .panel button, #demoend .panel button, #demoend .panel a.btnlink { font-size: 17px; padding: 5px 16px; }
+}
+@media (max-height: 360px) {   /* iPhone SE 這種：再縮一層 */
+  #dead .panel h1, #win .panel h1, #demoend .panel h1 { font-size: 38px; }
+  #dead .panel p, #win .panel p, #demoend .panel p { font-size: 13px; line-height: 1.45; }
+}
 #start .demo-note { font-size: 14px; color: var(--red); border: 1.5px solid var(--red); border-radius: 3px; padding: 2px 8px; line-height: 1.4; }   /* 原本只換字色、底還是透明：滑過去字就不見了 */
 .diffrow button, .langrow button, .soundrow button { font-size: 17px; padding: 5px 16px; min-width: 64px; }
 .diffrow button.on, .langrow button.on, .soundrow button.on { outline: 2px solid var(--red); }
@@ -166,9 +180,9 @@ kbd { display: inline-block; min-width: 1.3em; padding: 0 .3em; border: 1px soli
 .slot.god .save-no { color: var(--gold); }
 .slot .save-no { font-size: 18px; }
 .slot .save-body { font-size: 13px; line-height: 1.4; }
-.slot-btns { display: flex; gap: 4px; margin-top: 2px; }
+.slot-btns { display: flex; flex-wrap: wrap; gap: 3px; margin-top: 2px; }   /* v0.13.9 多了「匯出」：三顆擠一行（英文最寬），真擠不下才折行 */
 .slot-sum { display: none; }   /* 手機橫拿才用（v0.13.8，見檔尾觸控那一段） */
-.panel .slot-btns button { font-size: 13px; padding: 2px 9px; min-width: 0; }
+.panel .slot-btns button { font-size: 13px; padding: 2px 6px; min-width: 0; }
 @media (max-width: 720px) { .slots { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 720px) {
   .panel { padding: 14px 12px; } .panel .cols { grid-template-columns: 1fr; } .panel h1 { font-size: 52px; letter-spacing: .04em; gap: .1em; }
@@ -652,6 +666,22 @@ html.lang-en #start .xieyi-seal, html.lang-ja #start .xieyi-seal, html.lang-vi #
 #start > .panel { z-index: 1; }
 @media (max-width: 720px), (prefers-reduced-motion: reduce) { #attract, #attract-ink { display: none; } }
 
+/* 存檔匯出、匯入（v0.13.9，src/xfer.js）：蓋在起始頁、暫停面板、試玩寫完那一張上面；字不小於 13 點 */
+#xfer { z-index: 13; }
+#xfer .panel { max-width: 600px; }
+#xfer h2 { font-size: 26px; margin: 0 0 8px; }
+#xfer-text { margin: 4px 0; font-size: 16px; line-height: 1.5; }
+#xfer-help { margin: 4px 0 8px; line-height: 1.5; }
+#xfer-area { display: block; width: 100%; box-sizing: border-box; height: 112px; min-height: 64px; resize: vertical; margin: 8px 0 0; padding: 6px 8px; font: 13px/1.4 ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; color: var(--ink); background: rgba(255,250,238,.9); border: 1.5px solid var(--ink-2); border-radius: 3px; overflow-wrap: anywhere; }
+#xfer-area.hidden { display: none; }
+#xfer-btns { margin: 12px 0 4px; }
+#xfer-btns button { font-size: 18px; padding: 6px 18px; }
+#xfer-btns button:disabled { opacity: .55; cursor: default; transform: none; }
+#xfer-note { min-height: 1.4em; margin: 6px 0 0; font-size: 14px; line-height: 1.5; color: var(--red-2); overflow-wrap: anywhere; }
+#xfer-note.ok { color: var(--ink); }
+#pause .saverow { margin-top: 4px; gap: 6px 12px; }
+#pause .saverow button { font-size: 15px; padding: 3px 12px; }
+
 /* ============ 觸控（v0.13，src/touch.js）：橫拿左手走、右手寫；v0.13.3 起只做橫拿，直拿時蓋上「把手機橫過來」 ============
    只在 html.touch（觸控螢幕，或網址 ?touch=1）時生效；筆盤就是原本的 #strokebar 換排法。--tl／--tr／--tt 是 touch.js 量好、紙放進去的那一塊的邊 */
 #tleft, #tdash, #tfloat { display: none; }
@@ -771,11 +801,12 @@ html.touch #dimcard-body p:has(kbd) { display: none; } html.touch #dimcard-body 
   html.touch-land #start .slot .save-body, html.touch-land #start .slot .slot-btns, html.touch-land #start .slot .save-no small { display: none; }
   html.touch-land #start .slot .save-no { font-size: 17px; line-height: 1.3; }
   html.touch-land #start .slot.empty { border-style: dashed; } html.touch-land #start .slot.empty .save-no { color: var(--dim); }
-  html.touch-land #start .slot-sum { grid-column: 1 / -1; display: flex; align-items: center; gap: 8px; min-height: 30px; padding: 0 2px; }
-  html.touch-land #start .slot-sum .save-body { flex: 1; min-width: 0; font-size: 13px; line-height: 1.3; }
+  /* v0.13.9 多了「匯出」：右欄窄（iPhone SE）時三顆鈕會把摘要擠成一字一行，摘要分不到 12em 就讓鈕換到下一行、靠右 */
+  html.touch-land #start .slot-sum { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; min-height: 30px; padding: 0 2px; }
+  html.touch-land #start .slot-sum .save-body { flex: 1 1 12em; min-width: 0; font-size: 13px; line-height: 1.3; }
   html.touch-land #start .slot-sum .save-tip { margin-left: .6em; color: var(--dim); }
   html.touch-land #start .slot-sum .god-rule { display: block; font: 13px/1.3 var(--ui); color: var(--dim); }
-  html.touch-land #start .sum-btns { display: flex; gap: 4px; flex: none; }
+  html.touch-land #start .sum-btns { display: flex; gap: 4px; flex: none; margin-left: auto; }
   html.touch-land #start .sum-btns button { font-size: 13px; padding: 4px 12px; min-width: 0; }
   /* 越南文的難度名長（Lô hỏa thuần thanh），右欄放寬一點、墨點收起，四個頁籤才排得成一行 */
   html.lang-vi.touch-land #start .panel.title { grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); }
@@ -840,6 +871,14 @@ html.touch #dimcard-body p:has(kbd) { display: none; } html.touch #dimcard-body 
   html.touch-land .lcard .pg.lg { width: 76px; height: 76px; } html.touch-land .lcard .lc b { font-size: 20px; }
   html.touch-land .lgrid.mini .lcard { flex-basis: 62px; } html.touch-land .lgrid.mini .lcard .pg.lg { width: 46px; height: 46px; } html.touch-land .slip { font-size: 13px; max-width: 240px; }
   html.touch-land #lesson-lead { font-size: 13px; margin: 2px 0; }
+  /* v0.13.9 存檔匯出、匯入：框撐滿、字與文字框收一點（字仍不小於 13 點） */
+  html.touch-land #xfer .panel { padding: 8px 14px; width: calc(100vw - 20px); max-height: calc(100vh - 14px); max-height: calc(100dvh - 14px); }
+  html.touch-land #xfer h2 { font-size: 20px; margin: 0 0 4px; }
+  html.touch-land #xfer-text { font-size: 14px; margin: 2px 0; }
+  html.touch-land #xfer-help { margin: 2px 0 4px; }
+  html.touch-land #xfer-area { height: 60px; margin-top: 4px; }
+  html.touch-land #xfer-btns { margin: 6px 0 2px; gap: 8px; }
+  html.touch-land #xfer-btns button { font-size: 16px; padding: 5px 14px; }
 }
 
 </style>
@@ -1143,7 +1182,8 @@ html.touch #dimcard-body p:has(kbd) { display: none; } html.touch #dimcard-body 
     <div class="row diffrow" id="pause-diff"></div>
     <div class="row diffpick hidden" id="pause-diff-pick"></div>
     <p class="small diff-hint" id="pause-diff-hint"></p>
-    <p class="dim small" data-en="Going home saves the start of this level; Continue restarts it from there." data-ja="ホームへ戻ると、この面の始めが記録される。次の「続き」はそこから。" data-vi="Về trang chính sẽ lưu lại đầu màn này; lần sau «Viết tiếp» sẽ bắt đầu lại từ đó.">回到主頁會記下這一關的開頭，下次「續卷」從那裡重寫。</p>
+    <!-- v0.13.9 匯出存檔（src/xfer.js）：匯出的是現在回到主頁會留下的那一份 -->
+    <div class="row saverow"><span class="dim small" data-en="Going home saves the start of this level; Continue restarts it from there." data-ja="ホームへ戻ると、この面の始めが記録される。次の「続き」はそこから。" data-vi="Về trang chính sẽ lưu lại đầu màn này; lần sau «Viết tiếp» sẽ bắt đầu lại từ đó.">回到主頁會記下這一關的開頭，下次「續卷」從那裡重寫。</span><button id="pause-out" type="button" class="ghost small" title="把這一格存成檔案：換電腦、換瀏覽器也接得上" data-en-title="Save this slot as a file, to carry on on another computer or browser" data-ja-title="この枠をファイルに保存：別のパソコンやブラウザでも続けられる" data-vi-title="Lưu ô này thành tệp, để chơi tiếp trên máy hay trình duyệt khác" data-en="Export save" data-ja="セーブを書き出す" data-vi="Xuất dữ liệu lưu">匯出存檔</button></div>
   </div>
 </div>
 
@@ -1174,8 +1214,21 @@ html.touch #dimcard-body p:has(kbd) { display: none; } html.touch #dimcard-body 
   <div class="panel title">
     <h1 data-en="&lt;span&gt;To be&lt;/span&gt; &lt;span&gt;continued&lt;/span&gt;" data-ja="&lt;span&gt;つ&lt;/span&gt;&lt;span&gt;づく&lt;/span&gt;" data-vi="&lt;span&gt;Còn&lt;/span&gt; &lt;span&gt;tiếp&lt;/span&gt;"><span>待</span><span>續</span></h1>
     <p class="lore" id="demoend-text"></p>
-    <p class="lore demo-soon" data-en="The full game is coming soon." data-ja="製品版は近日公開。" data-vi="Bản đầy đủ sắp ra mắt.">完整版敬請期待。</p>
-    <div class="row"><button id="demoend-home" data-en="Home" data-ja="ホームへ" data-vi="Trang chính">回到主頁</button><a id="demoend-site" class="btnlink ghost" href="https://stejoy.com/litouzhibei/" target="_blank" rel="noopener" data-en="About the game ↗" data-ja="ゲームの紹介 ↗" data-vi="Giới thiệu trò chơi ↗">遊戲介紹 ↗</a><span class="dim small" data-en="or press Enter" data-ja="Enter でも" data-vi="hoặc nhấn Enter">回車亦可</span></div>
+    <p class="lore demo-soon" data-en="The full game is coming soon. Save this game as a file now, and load it into the full game to carry on." data-ja="製品版は近日公開。この一局をファイルに保存しておけば、製品版に取り込んで続けられる。" data-vi="Bản đầy đủ sắp ra mắt. Hãy lưu ván này thành tệp, rồi nhập vào bản đầy đủ để viết tiếp.">完整版敬請期待。這一局可以先存成檔案，到時讀進完整版接著寫。</p>
+    <div class="row"><button id="demoend-home" data-en="Home" data-ja="ホームへ" data-vi="Trang chính">回到主頁</button><button id="demoend-out" type="button" class="ghost" data-en="Export save" data-ja="セーブを書き出す" data-vi="Xuất dữ liệu lưu">匯出存檔</button><a id="demoend-site" class="btnlink ghost" href="https://stejoy.com/litouzhibei/" target="_blank" rel="noopener" data-en="About the game ↗" data-ja="ゲームの紹介 ↗" data-vi="Giới thiệu trò chơi ↗">遊戲介紹 ↗</a><span class="dim small" data-en="or press Enter" data-ja="Enter でも" data-vi="hoặc nhấn Enter">回車亦可</span></div>
+  </div>
+</div>
+
+<!-- v0.13.9 存檔匯出、匯入（src/xfer.js）：字由程式照語言寫進來；存檔的原文一律不給簡體轉換碰 -->
+<div id="xfer" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="xfer-title">
+  <div class="panel xferpanel">
+    <h2 id="xfer-title"></h2>
+    <p id="xfer-text"></p>
+    <p class="dim small" id="xfer-help"></p>
+    <textarea id="xfer-area" class="hidden" data-noconv spellcheck="false" autocomplete="off" autocapitalize="off" rows="5"></textarea>
+    <input type="file" id="xfer-file" accept=".json,.txt,application/json,text/plain" hidden>
+    <div class="row" id="xfer-btns"></div>
+    <p class="small" id="xfer-note" role="status" aria-live="polite"></p>
   </div>
 </div>
 
@@ -1315,7 +1368,7 @@ html.touch #dimcard-body p:has(kbd) { display: none; } html.touch #dimcard-body 
   'use strict';
   const R = {};
 
-  R.VERSION = '0.13.8';
+  R.VERSION = '0.13.9';
   R.TITLE = '力透紙背'; R.TITLE_EN = 'Through the Page';
   R.W = 24; R.H = 14;   // 一張紙：寬 24 格、高 14 格（三維時是紙的寬高，深另算）
 
@@ -4144,6 +4197,7 @@ window.KAI = {"一":{"d":["M500,520C594,510 727,499 861,520C889,523 912,503 895,
   const PRACTICE = {
     KEY, ORDER, groups, extraOpen,
     count(ch) { return load()[ch] || 0; },
+    reload() { S.count = null; },   // 匯入存檔併進了習字次數（v0.13.9）：下次照存著的重讀
     all() { const c = load(); return ORDER.every(ch => c[ch] > 0); },   // 臨池學書：字庫每個字都寫過
     total() { const c = load(); return ORDER.filter(ch => c[ch] > 0).length; },
     open(ch) { if (ch) PRACTICE.pick(ch); else if (!S.ch) PRACTICE.pick(ORDER[0]); },   // 再開面板接著上次寫到的那一筆
@@ -4232,6 +4286,8 @@ window.KAI = {"一":{"d":["M500,520C594,510 727,499 861,520C889,523 912,503 895,
     // 無敵格的底：第一章起、通透難度、不扣血。格子空了（打輸、清掉、沒玩過）就補一個，隨時有得玩
     static godRun(diff) { return { v: 3, diff: diff || 'normal', loop: 0, dim: 1, page: 0, learned: R.START_CHARS.slice(), boons: {}, kills: 0, casts: 0, zheng: 0, time: 0, hp: P.hp, seen: [], god: true }; }
     static ensureGodSlot(diff) { const k = Game.runKey(GOD_SLOT); if (!store.get(k)) store.set(k, Game.godRun(diff)); }
+    // v0.13.9 無敵格永遠有存檔；還沒寫過（剛補上的新局：沒斃敵、沒走時間）就當空格，給「匯入」讀別處的無敵格局
+    static godFresh(s) { return !!s && s.god === true && s.loop === 0 && !(s.time > 0) && !(s.kills > 0); }
     god() { return !!(this.run && this.run.god); }
     on(ev, f) { (this.listeners[ev] = this.listeners[ev] || []).push(f); }
     emit(ev, a) { for (const f of this.listeners[ev] || []) { try { f(a); } catch (e) { console.error(e); } } }
@@ -4296,6 +4352,98 @@ window.KAI = {"一":{"d":["M500,520C594,510 727,499 861,520C889,523 912,503 895,
       return { v: 3, diff: s.diff || 'normal', loop: s.loop || 0, dim: 2, page: 0, learned, boons: s.boons || {}, kills: s.kills || 0, casts: s.casts || 0, zheng: 0, time: s.time || 0, hp: s.hp || P.hp, seen: s.seen || [] };
     }
     static savedRun(slot) { return Game.migrate(store.get(Game.runKey(slot || 1))); }
+    // ---------- 存檔匯出、匯入（v0.13.9，提案第 10 項：試玩在 stejoy.com、完整版在 claude.ai，兩邊的瀏覽器存檔互相看不到） ----------
+    // 一份檔：這一格的局（save）＋跟著人的紀錄（me：成就、最遠、教過的字、說過的小紙籤、習字次數、教過十三筆）。介面在 src/xfer.js
+    static verNewer(v) {   // 存它的那一版比這一版新：新版的欄位、字、關這裡不認得，不讀
+      const a = String(v || '').split('.').map(n => parseInt(n, 10) || 0), b = R.VERSION.split('.').map(n => parseInt(n, 10) || 0);
+      for (let i = 0; i < Math.max(a.length, b.length); i++) { if ((a[i] || 0) !== (b[i] || 0)) return (a[i] || 0) > (b[i] || 0); }
+      return false;
+    }
+    // 讀進來的局：照舊格式換新（migrate），再一欄一欄查型別與範圍，只留認得的欄。不合就回 null（檔案是別人給的，不能讓它把字串塞進畫面）
+    static cleanRun(s) {
+      if (!s || typeof s !== 'object' || Array.isArray(s) || (typeof s.v === 'number' && s.v > 3)) return null;
+      let o = null; try { o = Game.migrate(JSON.parse(JSON.stringify(s))); } catch (e) { o = null; }
+      if (!o) return null;
+      const int = (v, lo, hi) => Number.isInteger(v) && v >= lo && v <= hi, num = (v, lo, hi) => typeof v === 'number' && isFinite(v) && v >= lo && v <= hi;
+      const obj = (v) => !!v && typeof v === 'object' && !Array.isArray(v), has = (t, k) => Object.prototype.hasOwnProperty.call(t, k);
+      const pages = [1, R.LINE.arcs.length, R.PAGES.length, R.SPACE.CELLS.length, R.HYPER.levels.length];
+      if (!has(R.DIFF, o.diff) || !int(o.loop, 0, 999) || !int(o.dim, 0, 4) || !int(o.page, 0, pages[o.dim] - 1) || !num(o.hp, 0.0001, 1e4)) return null;
+      const learned = Array.isArray(o.learned) ? o.learned.filter((c, i, a) => typeof c === 'string' && has(R.CHARS, c) && a.indexOf(c) === i) : null;
+      if (!learned || !learned.length) return null;
+      const out = { v: 3, diff: o.diff, loop: o.loop, dim: o.dim, page: o.page, learned, boons: {}, uses: {}, seen: [], hp: U.r4(o.hp) };
+      for (const k of ['kills', 'casts', 'zheng', 'time', 'lineWrong']) out[k] = num(o[k], 0, 1e9) ? o[k] : 0;
+      if (obj(o.boons)) for (const k in o.boons) if (has(R.BOONS, k) && int(o.boons[k], 0, R.BOONS[k].max)) out.boons[k] = o.boons[k];
+      if (obj(o.uses)) for (const c of learned) if (num(o.uses[c], 0, R.USE.max)) out.uses[c] = o.uses[c];
+      if (Array.isArray(o.seen)) out.seen = o.seen.filter((c, i, a) => typeof c === 'string' && has(R.SEQ, c) && a.indexOf(c) === i);
+      if (Array.isArray(o.six) && o.six.length === 6 && o.six.every(v => num(v, 0, 1e6))) out.six = o.six.slice();
+      for (const k of ['god', 'hardOnly', 'noEasy', 'skip', 'reward']) if (o[k] === true || o[k] === false) out[k] = o[k];
+      if (has(R.DIFF, o.diffNext)) out.diffNext = o.diffNext;
+      if (out.reward && out.dim !== 2 && out.dim !== 3) out.reward = false;   // 三選一只在二維、三維
+      return out;
+    }
+    // 跟著人的紀錄：匯出時抄一份，匯入時只加不減（成就沒得過的補上、最遠取大、教過的字與小紙籤取聯集、習字次數取大）
+    static meOut() {
+      const g = (k) => store.get(k);
+      return { ach: g(ACH_KEY) || {}, best: g(BEST_KEY) || {}, tut: !!g(TUT_KEY), x13: !!g(X13_KEY), taught: g('xieyi.zhan.taught') || [], tips: g('xieyi.zhan.tips') || {}, copy: g('xieyi.zhan.copy') || {} };
+    }
+    static meIn(me) {   // 回：這一次多了幾個成就
+      const obj = (v) => !!v && typeof v === 'object' && !Array.isArray(v), has = (t, k) => Object.prototype.hasOwnProperty.call(t, k);
+      if (!obj(me)) return 0;
+      let gain = 0;
+      if (obj(me.ach)) {
+        const a = Game.achs(); let add = false;
+        for (const k0 in me.ach) {
+          const k = has(R.ACH_OLD, k0) ? R.ACH_OLD[k0] : k0, v = me.ach[k0];
+          if (!has(R.ACH, k) || a[k] || !obj(v)) continue;
+          a[k] = { t: typeof v.t === 'number' && isFinite(v.t) ? v.t : Date.now(), diff: has(R.DIFF, v.diff) ? v.diff : 'normal' }; add = true; gain++;
+        }
+        if (add) store.set(ACH_KEY, a);
+      }
+      if (obj(me.best)) {
+        const b = Game.best(), int = (v, hi) => Number.isInteger(v) && v >= 0 && v <= hi;
+        for (const [k, hi] of [['reach', 99999], ['wins', 1e6], ['loop', 999]]) if (int(me.best[k], hi) && me.best[k] > (b[k] || 0)) b[k] = me.best[k];
+        store.set(BEST_KEY, b);
+      }
+      if (me.tut === true) store.set(TUT_KEY, 1);
+      if (me.x13 === true) store.set(X13_KEY, 1);
+      if (Array.isArray(me.taught)) {
+        const t = store.get('xieyi.zhan.taught'), a = Array.isArray(t) ? t : [];
+        for (const c of me.taught) if (typeof c === 'string' && /^[㐀-鿿]$/.test(c) && a.indexOf(c) < 0) a.push(c);
+        store.set('xieyi.zhan.taught', a);
+      }
+      if (obj(me.tips)) {
+        const t = store.get('xieyi.zhan.tips'), o = obj(t) ? t : {};
+        for (const k in me.tips) if (/^[a-z]{1,16}$/.test(k) && me.tips[k]) o[k] = 1;
+        store.set('xieyi.zhan.tips', o);
+      }
+      if (obj(me.copy)) {
+        const t = store.get('xieyi.zhan.copy'), o = obj(t) ? t : {};
+        for (const c in me.copy) if (has(R.SEQ, c) && Number.isInteger(me.copy[c]) && me.copy[c] > 0 && me.copy[c] <= 1e6 && me.copy[c] > (o[c] || 0)) o[c] = me.copy[c];
+        store.set('xieyi.zhan.copy', o);
+        if (window.PRACTICE && PRACTICE.reload) PRACTICE.reload();
+      }
+      return gain;
+    }
+    // 檔案的原文 → { save, me, ver, demo } 或 { why: 'json'|'other'|'newer'|'shape' }（說法在 xfer.js）
+    // 認兩種：匯出的檔（kind: xieyi-zhan-save），或直接從瀏覽器存檔抄出來的那一格（只有局）
+    static parseXfer(text) {
+      let o = null; try { o = JSON.parse(String(text || '').trim()); } catch (e) { return { why: 'json' }; }
+      if (!o || typeof o !== 'object' || Array.isArray(o)) return { why: 'json' };
+      if (o.kind === 'xieyi-save') return { why: 'other' };   // 《墨畫蒼生》的存檔
+      const wrap = o.kind === 'xieyi-zhan-save', s = wrap ? o.save : o, ver = wrap && typeof o.ver === 'string' ? o.ver.slice(0, 20) : '';
+      if (wrap && Game.verNewer(ver)) return { why: 'newer', ver };
+      if (s && typeof s === 'object' && typeof s.v === 'number' && s.v > 3) return { why: 'newer', ver };
+      if (!wrap && o.kind !== undefined) return { why: 'other' };
+      const save = Game.cleanRun(s); if (!save) return { why: 'shape' };
+      return { save, me: wrap ? o.me : null, ver, demo: wrap && o.demo === true };
+    }
+    static packXfer(slot, save) {   // 匯出的檔（原文）
+      return JSON.stringify({ kind: 'xieyi-zhan-save', game: R.TITLE, ver: R.VERSION, demo: Game.demo(), slot, at: new Date().toISOString(), save, me: Game.meOut() });
+    }
+    static importRun(slot, save, me) {   // 寫進第 slot 格（ui 先查過是空格、不是無敵格）；回多了幾個成就，寫不進去回 -1
+      try { localStorage.setItem(Game.runKey(slot), JSON.stringify(save)); } catch (e) { return -1; }
+      return Game.meIn(me);
+    }
     static best() { return store.get(BEST_KEY) || { reach: 0, wins: 0, loop: 0 }; }
     static tutorialDone() { return !!store.get(TUT_KEY); }
     static setTutorialDone() { store.set(TUT_KEY, 1); }
@@ -4343,6 +4491,8 @@ window.KAI = {"一":{"d":["M500,520C594,510 727,499 861,520C889,523 912,503 895,
     // 回到主頁、換難度時記下的位置：這一關的開頭（序章從頭）。v0.10 以前三維、四維記成第一個胞，是 v0.3 加胞時留下的漏洞
     homeSave() { return this.dim === 0 ? { page: 0 } : { reward: false }; }
     saveRun(over) { if (this.run) { this.run.hp = U.r4(this.p.hp); store.set(Game.runKey(this.slot), Object.assign({}, this.run, over || {})); } }
+    // 現在回到主頁會留在這一格的那一份（暫停面板的「匯出存檔」用，v0.13.9）：打著的時候照 goHome 的寫法，只算不寫；等升維時已經存好了
+    homeRun() { return this.state === 'play' && this.run && this.p ? Object.assign({}, this.run, { hp: U.r4(this.p.hp) }, this.homeSave()) : Game.savedRun(this.slot); }
     clearRun() { store.del(Game.runKey(this.slot)); }
     // 最遠：卷 × 100 ＋ 維 × 10 ＋ 關
     reachNo() { return this.run.loop * 100 + this.dim * 10 + (this.dim >= 2 ? this.run.page : 0); }
@@ -7022,6 +7172,190 @@ window.MARK_DATA = {
 })();
 
 </script>
+<script>
+// xfer.js —— 存檔匯出、匯入（v0.13.9，提案第 10 項，照《墨畫蒼生》v0.9.3 的 Xfer）
+// 試玩在 stejoy.com、完整版在 claude.ai，兩個網域的瀏覽器存檔互相看不到；換電腦、換瀏覽器也一樣會丟。
+// 起始頁每一格有存檔的加「匯出」、空格加「匯入」，暫停面板與試玩寫完那一張也能匯出。
+// 檔案是 JSON（Game.packXfer）：這一格的局＋跟著人的紀錄（成就、最遠、教過的字、習字次數）。讀檔前照 Game.parseXfer 查：比這一版新的不讀、欄位不合的不讀。
+// 存成檔案：在 claude.ai 的 Artifact 裡框不能自己下載，要經 downloads 能力（發佈時 capabilities: {downloads: true}）；
+// 別的地方（網站、本機）用下載連結；都不行就給一段文字複製。讀檔用選檔（<input type=file>）或貼上文字，兩邊都不需要能力。
+(function () {
+  'use strict';
+  const $ = (id) => document.getElementById(id);
+  let api = null;
+  const T = (zh, en, ja, vi) => EN.tr(zh, en, ja, vi);
+  const cn = (n) => '零一二三四五六七八九'[n] || String(n);
+  // 第幾格的說法
+  const slotName = (n) => n === Game.GOD_SLOT ? T('無敵格', 'the God slot', '無敵の枠', 'ô Bất tử') : T('第' + cn(n) + '格', 'slot ' + n, cn(n) + 'の枠', 'ô ' + n);
+
+  // ---- downloads 能力：開面板時就先問好，按「存成檔案」時直接在那一下裡存（一個小檔有機會免確認） ----
+  let dlP = null, dl;   // dl：undefined 還沒回、null 這裡用不了、其餘是能力本身
+  function prepDl() {
+    const c = window.claude;
+    if (!c || typeof c.use !== 'function') { dl = null; return; }   // 不在 claude.ai 的框裡（網站、本機開的檔）
+    if (!dlP) dlP = Promise.resolve().then(() => c.use('downloads')).then((ns) => { dl = ns || null; return dl; }, () => { dl = null; return null; });
+  }
+  // 'saved' 存好了／'link' 下載連結（看不到結果）／'declined' 沒存／'busy' 前一個還開著／'host' 這個 App 存不了／'none' 這裡存不了
+  async function saveFile(name, text) {
+    const c = window.claude;
+    if (c && typeof c.use === 'function') {
+      prepDl();
+      const ns = dl !== undefined ? dl : await dlP;
+      if (!ns) return 'none';
+      try { await ns.save({ filename: name, data: text }); return 'saved'; }
+      catch (e) { const k = e && e.code; return k === 'declined' ? 'declined' : k === 'rate_limited' ? 'busy' : k === 'host_unavailable' ? 'host' : 'none'; }
+    }
+    try {
+      const url = URL.createObjectURL(new Blob([text], { type: 'application/json' })), a = document.createElement('a');
+      a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 60000);
+      return 'link';
+    } catch (e) { return 'none'; }
+  }
+  function fileName(n) {
+    const d = new Date(), p = (v) => String(v).padStart(2, '0'), at = d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate()) + '-' + p(d.getHours()) + p(d.getMinutes());
+    const god = n === Game.GOD_SLOT, demo = Game.demo();
+    const name = EN.on && !EN.ja
+      ? 'ThroughThePage-' + (demo ? 'demo-' : '') + (god ? 'god' : 'slot' + n) + '-' + at + '.json'
+      : '力透紙背-' + (demo ? T('試玩', 'demo', '体験版', 'demo') + '-' : '') + (EN.ja ? (god ? '無敵の枠' : cn(n) + 'の枠') : god ? '無敵格' : '第' + cn(n) + '格') + '-' + at + '.json';
+    return window.I18N && I18N.t ? I18N.t(name) : name;   // 簡體時檔名也是簡體
+  }
+
+  // ---- 面板 ----
+  function isOpen() { return !$('xfer').classList.contains('hidden'); }
+  function show(title, text, help) {
+    const box = $('xfer');
+    box.toggleAttribute('data-noconv', EN.on);   // 外語的字不給簡體轉換碰（存檔的原文另外標 data-noconv，一律不轉）
+    $('xfer-title').textContent = title; $('xfer-text').textContent = text; $('xfer-help').textContent = help || '';
+    note(''); $('xfer-btns').innerHTML = '';
+    const a = $('xfer-area'); a.value = ''; a.classList.add('hidden'); a.readOnly = false; a.placeholder = ''; a.oninput = null;
+    box.classList.remove('hidden');
+  }
+  function close() { $('xfer').classList.add('hidden'); $('xfer-file').value = ''; if (api && api.closed) api.closed(); }
+  function note(t, ok) { const n = $('xfer-note'); n.textContent = t; n.classList.toggle('ok', !!ok); }
+  function btn(label, fn, ghost) {
+    const b = document.createElement('button'); b.type = 'button'; b.textContent = label; if (ghost) b.className = 'ghost';
+    b.addEventListener('click', () => fn(b)); $('xfer-btns').appendChild(b); return b;
+  }
+  function area(text, readOnly, placeholder) {
+    const a = $('xfer-area'); a.classList.remove('hidden'); a.value = text; a.readOnly = !!readOnly; a.placeholder = placeholder || ''; return a;
+  }
+  const touch = () => !!(window.TOUCH && TOUCH.on);
+  function focusFirst() { if (touch()) return; const b = $('xfer-btns').querySelector('button'); if (b) b.focus(); }
+  // 複製：先試剪貼簿（要在按的那一下裡叫），不行就全選讓人自己複製
+  function copy() {
+    const a = $('xfer-area'); a.focus(); a.select(); try { a.setSelectionRange(0, a.value.length); } catch (e) { /* 舊瀏覽器 */ }
+    const done = () => note(T('已經複製了。貼到記事本存起來，或貼進另一邊的「匯入」。', 'Copied. Paste it into a text file to keep, or into “Import” on the other side.', 'コピーした。メモ帳に貼って保存するか、移り先の「取り込む」に貼り付けよう。', 'Đã sao chép. Dán vào một tệp văn bản để giữ, hoặc dán vào «Nhập» ở bên kia.'), true);
+    const stuck = () => note(touch() ? T('自動複製不了：文字已經全選，長按選「拷貝」。', 'Couldn’t copy automatically: the text is selected — press and hold, then choose Copy.', '自動でコピーできなかった：文章は全選択してある。長押しして「コピー」を選ぼう。', 'Không tự sao chép được: chữ đã được chọn hết — nhấn giữ rồi chọn «Sao chép».')
+      : T('自動複製不了：文字已經全選，按 Ctrl+C（Mac 是 ⌘C）複製。', 'Couldn’t copy automatically: the text is selected — press Ctrl+C (⌘C on a Mac).', '自動でコピーできなかった：文章は全選択してあるので、Ctrl+C（Mac は ⌘C）でコピーしよう。', 'Không tự sao chép được: chữ đã được chọn hết — nhấn Ctrl+C (trên Mac là ⌘C).'));
+    const legacy = () => { let ok = false; try { ok = document.execCommand('copy'); } catch (e) { ok = false; } if (ok) done(); else stuck(); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(a.value).then(done, legacy); else legacy();
+  }
+
+  // 一份存檔的一句話：到哪裡、難度、識字、命（ui.js 的 saveText），無敵格的、試玩存的另外標
+  function summary(s, demo) {
+    return api.saveText(s) + (s.god ? T('（無敵格：不扣血）', ' (God slot: no HP loss)', '（無敵の枠：HP が減らない）', ' (ô Bất tử: không mất máu)') : '') + (demo ? T('（試玩存的）', ' (saved in the demo)', '（体験版で保存）', ' (lưu ở bản thử)') : '');
+  }
+  // 讀不進來的原因
+  function why(r) {
+    if (r.why === 'json') return T('看不懂這段文字，不是存檔。', 'This text can’t be understood; it isn’t a save.', 'この文章は読み取れない。セーブではない。', 'Không đọc được đoạn chữ này; đây không phải bản lưu.');
+    if (r.why === 'other') return T('這不是《力透紙背》的存檔。', 'This isn’t a save from Through the Page.', 'これは《力透紙背》のセーブではない。', 'Đây không phải bản lưu của «Lực Thấu Chỉ Bối».');
+    if (r.why === 'newer') return T('這份存檔是比這裡新的版本' + (r.ver ? '（v' + r.ver + '）' : '') + '存的，這裡讀不了，免得把它弄壞。請在新版讀。', 'This save was made by a newer version' + (r.ver ? ' (v' + r.ver + ')' : '') + ', so it isn’t read here, to keep it from breaking. Load it in the newer version.', 'このセーブはここより新しい版' + (r.ver ? '（v' + r.ver + '）' : '') + 'で保存されたもので、壊さないようにここでは読まない。新しい版で読もう。', 'Bản lưu này do phiên bản mới hơn' + (r.ver ? ' (v' + r.ver + ')' : '') + ' tạo ra nên không đọc ở đây, kẻo làm hỏng nó. Hãy mở ở phiên bản mới.');
+    return T('這份存檔讀不出來：裡面的進度不完整，或被改過。', 'This save can’t be read: the progress in it is incomplete or has been altered.', 'このセーブは読めない。中の進行が欠けているか、書き換えられている。', 'Không đọc được bản lưu này: tiến độ bên trong không đầy đủ hoặc đã bị sửa.');
+  }
+  // 第 n 格有東西擋著嗎：有存檔就是；無敵格還沒寫過的新局不算（v0.13.9）
+  const taken = (n) => { const c = Game.savedRun(n); return !!c && !(n === Game.GOD_SLOT && Game.godFresh(c)); };
+  // 讀得進第 n 格嗎（讀得進回空字串）
+  function refuse(s, n) {
+    if (s.god && n !== Game.GOD_SLOT) return T('這是無敵格的局（不扣血、不算成就），讀不進一般的格子。', 'This is a God-slot game (no HP loss, no achievements); it can’t go into an ordinary slot.', 'これは無敵の枠の局（HP が減らず、実績もない）で、ふつうの枠には読み込めない。', 'Đây là ván của ô Bất tử (không mất máu, không tính thành tựu); không nhập vào ô thường được.');
+    if (Game.demo() && !Game.demoOk(s)) return T('這是完整版走得更遠的進度，試玩讀不了。請在完整版讀。', 'This is full-game progress beyond the demo; the demo can’t read it. Load it in the full game.', 'これは体験版より先へ進んだ製品版の進行で、体験版では読めない。製品版で読もう。', 'Đây là tiến độ bản đầy đủ đi xa hơn bản thử; bản thử không đọc được. Hãy mở ở bản đầy đủ.');
+    if (!s.god && n === Game.GOD_SLOT) return T('這不是無敵格的局，請讀進一般的空格。', 'This isn’t a God-slot game; import it into an ordinary empty slot.', 'これは無敵の枠の局ではない。ふつうの空き枠に取り込もう。', 'Đây không phải ván của ô Bất tử; hãy nhập vào một ô thường còn trống.');
+    if (taken(n)) return T(slotName(n) + '已經有存檔了。先清掉，再匯入。', 'There’s already a save in ' + slotName(n) + '. Clear it first, then import.', slotName(n) + 'にはもうセーブがある。消してから取り込もう。', slotName(n) + ' đã có bản lưu. Xóa trước rồi hãy nhập.');
+    return '';
+  }
+
+  // ---- 匯出：n 是第幾格；save 給了就匯出它（暫停面板：現在回到主頁會留下的那一份），沒給就讀那一格 ----
+  function openExport(n, save) {
+    const s = save || Game.savedRun(n); if (!s) return false;
+    prepDl();
+    const text = Game.packXfer(n, s), name = fileName(n);
+    show(T('匯出存檔 · ' + slotName(n), 'Export save · ' + slotName(n), 'セーブを書き出す · ' + slotName(n), 'Xuất dữ liệu lưu · ' + slotName(n)), summary(s),
+      T('檔案裡是這一格的局，連同成就、最遠、教過的字與習字次數。換電腦、換瀏覽器，或把網站上試玩的進度帶到完整版：在那一邊的起始頁點空格的「匯入」，選這個檔案。',
+        'The file holds this slot’s game, plus your achievements, best reach, taught characters and practice counts. To move to another computer or browser — or carry the web demo’s progress into the full game — click “Import” on an empty slot on that side’s title screen and choose this file.',
+        'ファイルにはこの枠の局と、実績・最遠・教わった字・習字の回数が入っている。別のパソコンやブラウザへ、あるいはサイトの体験版の進み具合を製品版へ移すには、移り先のタイトル画面で空き枠の「取り込む」を押し、このファイルを選ぶ。',
+        'Tệp chứa ván của ô này, cùng thành tựu, chặng xa nhất, các chữ đã học và số lần luyện chữ. Muốn chuyển sang máy hay trình duyệt khác — hoặc mang tiến độ bản thử trên web sang bản đầy đủ — ở màn hình đầu bên kia bấm «Nhập» trên một ô trống rồi chọn tệp này.'));
+    btn(T('存成檔案', 'Save as file', 'ファイルに保存', 'Lưu thành tệp'), async (b) => {
+      b.disabled = true; note(T('準備檔案……', 'Preparing the file…', 'ファイルを用意しています……', 'Đang chuẩn bị tệp…'), true);
+      const r = await saveFile(name, text); b.disabled = false;
+      if (r === 'saved') note(T('存好了：', 'Saved: ', '保存した：', 'Đã lưu: ') + name, true);
+      else if (r === 'link') note(T('下載了：' + name + '。找不到檔案的話，改按「複製文字」。', 'Downloaded: ' + name + '. If you can’t find the file, press “Copy text” instead.', 'ダウンロードした：' + name + '。ファイルが見つからなければ「文章をコピー」を押そう。', 'Đã tải xuống: ' + name + '. Nếu không thấy tệp, hãy bấm «Sao chép chữ».'), true);
+      else if (r === 'declined') note(T('沒有存。要存的話再按一次「存成檔案」。', 'Not saved. Press “Save as file” again to save it.', '保存しなかった。保存するならもう一度「ファイルに保存」を押そう。', 'Chưa lưu. Bấm «Lưu thành tệp» lần nữa nếu muốn lưu.'));
+      else if (r === 'busy') note(T('前一個存檔的視窗還開著，等一下再按。', 'The previous save window is still open; wait a moment and press again.', '前の保存ウィンドウがまだ開いている。少し待ってからもう一度押そう。', 'Cửa sổ lưu trước vẫn đang mở; đợi một chút rồi bấm lại.'));
+      else {
+        area(text, true);
+        note(r === 'host' ? T('這個 App 存不了檔案：按「複製文字」，或在瀏覽器、電腦上打開再存。', 'This app can’t save files: press “Copy text”, or open the game in a browser or on a computer to save it.', 'このアプリではファイルを保存できない。「文章をコピー」を押すか、ブラウザやパソコンで開いて保存しよう。', 'Ứng dụng này không lưu được tệp: bấm «Sao chép chữ», hoặc mở trò chơi trên trình duyệt hay máy tính để lưu.')
+          : T('這裡不能直接存成檔案，改用下面這段文字：按「複製文字」，貼到記事本存起來，或貼進另一邊的「匯入」。', 'Files can’t be saved here, so use the text below: press “Copy text” and paste it into a text file, or into “Import” on the other side.', 'ここでは直接ファイルに保存できないので、下の文章を使おう：「文章をコピー」を押してメモ帳に貼るか、移り先の「取り込む」に貼り付けよう。', 'Ở đây không lưu tệp trực tiếp được, hãy dùng đoạn chữ bên dưới: bấm «Sao chép chữ» rồi dán vào một tệp văn bản, hoặc vào «Nhập» ở bên kia.'));
+      }
+    });
+    btn(T('複製文字', 'Copy text', '文章をコピー', 'Sao chép chữ'), () => { area(text, true); copy(); }, true);
+    btn(T('關閉', 'Close', '閉じる', 'Đóng'), close, true);
+    focusFirst();
+    return true;
+  }
+
+  // ---- 匯入：只讀進空格（v0.13.9 照提案：空格加「匯入」；要蓋掉先「清」）。無敵格的局只進無敵格（還沒寫過的那一局當空格） ----
+  function openImport(n) {
+    if (taken(n)) return false;
+    show(T('匯入存檔 · 讀進' + slotName(n), 'Import save · into ' + slotName(n), 'セーブを取り込む · ' + slotName(n) + 'へ', 'Nhập dữ liệu lưu · vào ' + slotName(n)),
+      T('選一個匯出的存檔檔案，或把存檔的文字貼在下面。', 'Choose an exported save file, or paste the save’s text below.', '書き出したセーブのファイルを選ぶか、セーブの文章を下に貼り付けよう。', 'Chọn một tệp bản lưu đã xuất, hoặc dán chữ của bản lưu vào bên dưới.'),
+      T('讀進來的是那一格的局；成就、最遠、教過的字與習字次數跟這裡的併在一起，只加不減。比這一版新的存檔不讀。', 'You get that slot’s game; achievements, best reach, taught characters and practice counts merge with the ones here — added, never removed. Saves from a newer version aren’t read.', '読み込むのはその枠の局。実績・最遠・教わった字・習字の回数はここのものと合わせる（増えるだけで減らない）。この版より新しいセーブは読まない。', 'Bạn nhận ván của ô đó; thành tựu, chặng xa nhất, các chữ đã học và số lần luyện chữ gộp với dữ liệu ở đây — chỉ thêm, không bớt. Bản lưu từ phiên bản mới hơn sẽ không đọc.'));
+    const a = area('', false, T('把存檔的文字貼在這裡', 'Paste the save text here', 'ここにセーブの文章を貼り付ける', 'Dán chữ của bản lưu vào đây'));
+    // 讀到檔案或貼上文字：先說這一份是什麼，按「讀進」才寫
+    const peek = (src) => {
+      const r = Game.parseXfer(a.value);
+      if (r.why) { if (src) note(why(r)); else note(''); return; }
+      const bad = refuse(r.save, n); if (bad) { note(bad); return; }
+      note(T('這一份：', 'This save: ', 'このセーブ：', 'Bản này: ') + summary(r.save, r.demo) + T('。按「讀進' + slotName(n) + '」。', '. Press “Import into ' + slotName(n) + '”.', '。「' + slotName(n) + 'へ取り込む」を押そう。', '. Bấm «Nhập vào ' + slotName(n) + '».'), true);
+    };
+    a.oninput = () => peek(false);
+    const file = $('xfer-file'); file.value = '';
+    file.onchange = () => {
+      const f = file.files && file.files[0]; if (!f) return;
+      if (f.size > 1e6) { note(T('這個檔案太大，不是存檔。', 'This file is too large to be a save.', 'このファイルは大きすぎる。セーブではない。', 'Tệp này quá lớn, không phải bản lưu.')); file.value = ''; return; }
+      const rd = new FileReader();
+      rd.onload = () => { a.value = String(rd.result || ''); peek(true); file.value = ''; };
+      rd.onerror = () => { note(T('這個檔案讀不出來。', 'This file can’t be read.', 'このファイルは読めない。', 'Không đọc được tệp này.')); file.value = ''; };
+      rd.readAsText(f);
+    };
+    btn(T('選檔案', 'Choose file', 'ファイルを選ぶ', 'Chọn tệp'), () => file.click(), true);
+    btn(T('讀進' + slotName(n), 'Import into ' + slotName(n), slotName(n) + 'へ取り込む', 'Nhập vào ' + slotName(n)), () => {
+      const r = Game.parseXfer(a.value);
+      if (r.why) { note(a.value.trim() ? why(r) : T('先選檔案，或把文字貼上。', 'Choose a file or paste the text first.', '先にファイルを選ぶか、文章を貼り付けよう。', 'Hãy chọn tệp hoặc dán chữ trước.')); return; }
+      const bad = refuse(r.save, n); if (bad) { note(bad); return; }
+      const gain = Game.importRun(n, r.save, r.me);
+      if (gain < 0) { note(T('瀏覽器存不進去（空間不夠，或是私密視窗）。', 'The browser couldn’t store it (out of space, or a private window).', 'ブラウザに保存できなかった（容量不足か、プライベートウィンドウ）。', 'Trình duyệt không lưu được (hết chỗ, hoặc đang ở cửa sổ riêng tư).')); return; }
+      if (api.imported) api.imported(n);
+      // 讀好了：說讀進了什麼，給「續卷」直接接著寫
+      show(T('匯入存檔 · 讀進' + slotName(n), 'Import save · into ' + slotName(n), 'セーブを取り込む · ' + slotName(n) + 'へ', 'Nhập dữ liệu lưu · vào ' + slotName(n)),
+        T('讀進' + slotName(n) + '了：', 'Imported into ' + slotName(n) + ': ', slotName(n) + 'に取り込んだ：', 'Đã nhập vào ' + slotName(n) + ': ') + summary(r.save, r.demo),
+        gain > 0 ? T('另外補上 ' + gain + ' 個這裡還沒有的成就。', 'Also added ' + gain + (gain > 1 ? ' achievements' : ' achievement') + ' you didn’t have here.', 'ここにまだなかった実績を ' + gain + ' 個補った。', 'Đã thêm ' + gain + ' thành tựu mà ở đây chưa có.') : '');
+      if (api.canResume(n)) btn(T('續卷', 'Continue', '続き', 'Viết tiếp'), () => { close(); api.resume(n); });
+      btn(T('關閉', 'Close', '閉じる', 'Đóng'), close, true);
+      focusFirst();
+    });
+    btn(T('關閉', 'Close', '閉じる', 'Đóng'), close, true);
+    if (!touch()) a.focus();   // 電腦上直接 Ctrl+V 貼；手機上不叫出鍵盤
+    return true;
+  }
+
+  // api：{ saveText(s), imported(n), canResume(n), resume(n), closed() }（ui.js 給）
+  function init(a) {
+    api = a;
+    $('xfer').addEventListener('keydown', (e) => { if (e.code === 'Escape') { e.preventDefault(); e.stopPropagation(); close(); } });
+  }
+  window.XFER = { init, isOpen, close, openExport, openImport, saveFile, refuse, why, fileName };
+})();
+
+</script>
 <script type="text/plain" id="arphicpl">
 ARPHIC PUBLIC LICENSE
 
@@ -7205,7 +7539,12 @@ Legal Terms
       // v0.11.2 照《墨畫蒼生》：起始頁上面那行說明拿掉，怎麼用寫進格子——空格「選這一格，落筆開新卷」，無敵格標它的規矩
       const rule = T('不扣血 · 不算成就', 'no HP lost · no achievements', 'HP 減らず · 実績なし', 'không mất máu · không tính thành tựu');
       const body = '<div class="save-body">' + (s ? where(s.loop, s.dim, s.page) + rewardTag(s) + demoTag(s) + ' · ' + diffName(s.diff) : T('空格', 'Empty', '空き', 'Ô trống') + '<span class="save-tip">' + T('選這一格，落筆開新卷。', 'Pick it; Begin starts a new scroll here.', '選んで「筆を下ろす」で新しい巻。', 'Chọn ô này; «Hạ bút» để mở quyển mới ở đây.') + '</span>') + '</div>';
-      const btns = (cls) => s ? '<div class="' + cls + '">' + (contOk(n) ? '<button class="ghost small slot-go">' + T('續', 'Resume', '続き', 'Tiếp') + '</button>' : '') + '<button class="ghost small slot-del">' + T('清', 'Clear', '消す', 'Xóa') + '</button></div>' : '';
+      // v0.13.9 存檔匯出、匯入（src/xfer.js）：有存檔的多「匯出」；空格有「匯入」。無敵格不會空：還沒寫過的那一局當空格，有「匯入」（只收無敵格的局）
+      const inBtn = '<button class="ghost small slot-in" title="' + T('讀進一份匯出的存檔', 'Load an exported save', '書き出したセーブを読み込む', 'Đọc một bản lưu đã xuất') + '">' + T('匯入', 'Import', '取り込む', 'Nhập') + '</button>';
+      const outBtn = god && Game.godFresh(s) ? inBtn   // 無敵格還沒寫過：匯出沒東西帶，換成匯入（只收無敵格的局）
+        : '<button class="ghost small slot-out" title="' + T('把這一格存成檔案', 'Save this slot as a file', 'この枠をファイルに保存', 'Lưu ô này thành tệp') + '">' + T('匯出', 'Export', '書き出す', 'Xuất') + '</button>';
+      const btns = (cls) => s ? '<div class="' + cls + '">' + (contOk(n) ? '<button class="ghost small slot-go">' + T('續', 'Resume', '続き', 'Tiếp') + '</button>' : '') + outBtn + '<button class="ghost small slot-del">' + T('清', 'Clear', '消す', 'Xóa') + '</button></div>'
+        : '<div class="' + cls + '">' + inBtn + '</div>';
       d.innerHTML = '<div class="save-no">' + (god ? T('無敵', 'God', '無敵', 'Bất tử') + '<small>' + rule + '</small>' : T(cn(n), String(n), cn(n), String(n))) + '</div>' + body + btns('slot-btns');
       box.appendChild(d);
       // v0.13.8 手機橫拿：四格縮成一排小格，選著那一格寫到哪裡、續、清，排在底下這一行（電腦不顯示）
@@ -7539,6 +7878,7 @@ Legal Terms
     setTimeout(() => { if (game.state === 'demoend') show('demoend', true); }, 1200);
   });
   $('demoend-home').addEventListener('click', () => goHome());
+  $('demoend-out').addEventListener('click', () => XFER.openExport(game.slot));   // v0.13.9：試玩寫完先存成檔案，完整版讀得進去
   // ---------- 再看一次教學（v0.13.7，使用者照《墨畫蒼生》暫停面板的「引路」要的「丁」）----------
   // 一維：在線上把教程（連按鍵那幾步）再走一遍，場上的敵先收起來、教完原樣放回（tutor.js 的 replay）；
   // 二維起：再開這一關的說明卡（沒有說明卡的關開這一章的章卡），這一關的字併在卡裡
@@ -8409,6 +8749,7 @@ Legal Terms
   const NO_REPEAT = /^(KeyJ|Digit[0-9]|Numpad[0-9]|KeyI|KeyO|KeyP|KeyK|ShiftLeft|ShiftRight)$/;
   window.addEventListener('keydown', (e) => {
     const c = e.code;
+    if (XFER.isOpen()) { if (c === 'Escape') { e.preventDefault(); XFER.close(); } return; }   // v0.13.9 存檔匯出、匯入：鍵都給面板（文字框照常打字）
     if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space', 'Tab'].indexOf(c) >= 0) e.preventDefault();
     if (e.target && e.target.tagName === 'INPUT') return;
     SFX.init();
@@ -8481,6 +8822,8 @@ Legal Terms
     const card = e.target.closest('.slot, .slot-sum'); if (!card) return;
     const n = parseInt(card.dataset.slot, 10); game.setSlot(n);
     if (e.target.closest('.slot-go')) { begin(true); return; }
+    if (e.target.closest('.slot-out')) { renderStart(); XFER.openExport(n); return; }   // v0.13.9
+    if (e.target.closest('.slot-in')) { renderStart(); XFER.openImport(n); return; }
     if (e.target.closest('.slot-del')) { game.clearRun(); }   // 無敵格清掉會由 renderSlots 補一個新的
     renderStart();
   });
@@ -8513,6 +8856,14 @@ Legal Terms
   $('look-go').addEventListener('click', () => setPause(false));
   $('pause-help').addEventListener('click', () => { renderHelp(); openPanel('help'); });
   $('pause-home').addEventListener('click', goHome);
+  // v0.13.9 存檔匯出、匯入（src/xfer.js）。暫停時匯出的是現在回到主頁會留下的那一份（game.homeRun()），只算不寫
+  $('pause-out').addEventListener('click', () => XFER.openExport(game.slot, game.homeRun()));
+  XFER.init({
+    saveText,
+    imported(n) { game.setSlot(n); renderStart(); },
+    canResume: contOk,
+    resume(n) { game.setSlot(n); begin(true); },
+  });
   $('dead-again').addEventListener('click', () => begin(false, { prologue: false, tutorial: false }));
   $('dead-home').addEventListener('click', goHome);
   $('win-next').addEventListener('click', () => { show('win', false); game.nextLoop(); });
