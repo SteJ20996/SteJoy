@@ -14049,7 +14049,7 @@ window.HELP_GIST = {
   const newGid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
    
    
-  const GAME_VER = 'v0.9.191';    
+  const GAME_VER = 'v0.9.192';    
    
   const SAVE_V = 6, saveV = (s) => s.v === 5 || s.v === 6;
    
@@ -22658,6 +22658,7 @@ window.HELP_GIST = {
         const v = $('vitals'), vu = v && !v.closest('.hidden') && this.unionRect(v); if (vu) out.push(Object.assign(vu, { sel: '#vitals*' }));    
         for (const id of MARK_BOX) {    
           const ov = $(id), pn = ov && !ov.classList.contains('hidden') && ov.querySelector(':scope > .panel'); if (!pn || !pn.getClientRects().length) continue;
+          if (!ov.classList.contains('scene') && !ov.classList.contains('tag')) continue;    
           const r = viewRect(pn); if (r.width < 2 || r.height < 2) continue; let u = { l: r.left, t: r.top, r: r.right, b: r.bottom };
           const h = pn.querySelector(':scope > h2'); if (h && h.getClientRects().length) { const q = viewRect(h); u = { l: Math.min(u.l, q.left), t: Math.min(u.t, q.top), r: Math.max(u.r, q.right), b: Math.max(u.b, q.bottom) }; }
           out.push({ l: u.l - 4, t: u.t - 4, r: u.r + 4, b: u.b + 4, sel: '#' + id, box: true });
