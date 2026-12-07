@@ -1352,8 +1352,8 @@ body.wei-cine #tut-marks { visibility: hidden !important; }
 #hud > #marks, #hud > #marks-svg { position: absolute; inset: 0; pointer-events: none; z-index: 1; }   
 #marks-svg { width: 100%; height: 100%; overflow: visible; }
 body.wei-cine #marks, body.wei-cine #marks-svg { visibility: hidden !important; }
-#marks .toast.mk { position: absolute; left: 0; top: 0; margin: 0; pointer-events: none; box-shadow: 0 3px 10px rgba(0,0,0,.16); animation: mk-in .35s ease; }
-#marks .toast.mk.out { animation: toast-out .6s ease forwards; }
+#marks .toast.mk { position: absolute; left: 0; top: 0; margin: 0; pointer-events: auto; cursor: pointer; box-shadow: 0 3px 10px rgba(0,0,0,.16); animation: mk-in .35s ease; }
+#marks .toast.mk.out { animation: toast-out .6s ease forwards; pointer-events: none; }   
 #marks .toast.mk.out.fast { animation-duration: .3s; }
 
 #marks .toast.mk-slip { background: rgba(246,239,224,.95); color: #1c1a17; border-left: 3px solid #b4392a; border-radius: 2px; padding: 5px 12px 5px 10px; width: max-content; max-width: min(380px, calc(100 * var(--vw) - 40px)); font-size: 14px; line-height: 1.5; animation: mk-rise .4s ease; }
@@ -2023,9 +2023,9 @@ html.sd-start #start .footrow { margin-left: -120px; padding-left: 120px; margin
 html.lang-ja.sd-start #start .panel .sd-card button.brush { letter-spacing: .2em; padding-left: 36px; padding-right: 40px; }   
 
 
-#marks .toast.mk-meet { pointer-events: auto; cursor: pointer; }
-#marks .toast.mk-meet.out { pointer-events: none; }
-@media (hover: hover) { #marks .toast.mk-meet:hover { border-color: #b4392a; } }
+@media (hover: hover) { #marks .toast.mk-meet:hover, #marks .toast.mk-event:hover { border-color: #b4392a; } #marks .toast.mk-slip:hover { background: rgba(250,244,232,.98); } }
+#toasts .toast { pointer-events: auto; cursor: pointer; } #toasts .toast.out { pointer-events: none; } #toasts .toast.out.fast { animation-duration: .3s; }
+#achpops .achpop { pointer-events: auto; cursor: pointer; } #achpops .achpop.out { pointer-events: none; } #achpops .achpop.out.fast { transition-duration: .3s; }
 #btn-next.mk-near::after, #topright .hudbtns button.mk-near::after { display: none; }   
 
 
@@ -2367,7 +2367,7 @@ html.rot.sd #sd-prail > .row > button, html.rot.sd #sd-pnav > button { min-heigh
           <li>在船上 <kbd>1</kbd> 左 <kbd>2</kbd> 上 <kbd>3</kbd> 下 <kbd>4</kbd> 右開船（往東西開船身東西長、往南北開南北長；兩鍵一起按斜著開，哪邊長隨機定，放開一個鍵才重抽）· 數字鍵不選囊格，製作面板與說話視窗裡照舊直接選 · <kbd>Tab</kbd><kbd>[</kbd><kbd>]</kbd>、滾輪、點一下換格 · <kbd>=</kbd> 捉面前的魚 · <kbd>Shift</kbd>+<kbd>=</kbd>／<kbd>-</kbd> 字格放大縮小</li>
           <li><kbd>\</kbd> 一鍵截圖（眼前的畫面存成圖，不帶介面；觀星時截天） · <kbd>X</kbd> 寫生（停住畫面裱成畫、存成圖） · <kbd>K</kbd> 農書（時令、五穀、料理、物候冊；右上角也有鈕） · <kbd>I</kbd> 下一步（畫面正上方也有鈕）：照你現在的進度建議三個方向，只是建議 · 右上角最右邊的「吐槽」小鈕（起始頁也有）：說說哪裡好玩、哪裡無聊、哪裡卡住，按「寫信」寄到 hello@stejoy.com（在 claude.ai 上也可以按「留言」貼上送出）；都用不了就「複製」或「存成檔案」再寄過去 · 手機直拿時畫面自動轉成橫向，橫著拿就好；左下的搖桿走路、右下的鈕取放吃造，暫停面板「觸控」那一行可以關掉</li>
           <li><kbd>M</kbd> 地圖（<kbd>G</kbd> 指路） · <kbd>J</kbd> 見聞錄 · <kbd>H</kbd> 生存之道（打字檢索、看目錄；按 <kbd>/</kbd> 跳到檢索框；右上角換成「專題」就照大類細類找，<kbd>Esc</kbd> 回上一層） · <kbd>N</kbd> 靜音 · <kbd>Esc</kbd> 暫停 · <kbd>+</kbd><kbd>−</kbd> 縮放 · <kbd>Y</kbd>／<kbd>N</kbd> 霧障用不用扇子 · 暫停面板的「引路」：一步一步教每個鍵是做什麼的（鍵盤或手柄；新開的島會先問一聲）</li>
-          <li>滑鼠（點地上時左右鍵不分，觸控板也好用）：點的是空地（地面、白紙、草花、棧台階）就直接走上去；點身旁一格有東西的跟按 E 一樣（身旁的白紙、路這種上頭沒東西可取的就走過去）；點遠一點、有東西的格子，自己找路走到它周圍八格裡站得上去、最近的那一格，面向它，接著按 E 打或取、= 捉、Q 餵、F 放；路先避開沼澤與霧障，繞不開才穿過去並說一聲；點的是會動的生靈就一路跟著，跟到牠身旁、面向牠為止；按方向鍵就停。滑鼠指著的格子會框起來。點身上的衣甲脫下，右鍵修補</li>
+          <li>滑鼠（點地上時左右鍵不分，觸控板也好用）：點的是空地（地面、白紙、草花、棧台階）就直接走上去；點身旁一格有東西的跟按 E 一樣（身旁的白紙、路這種上頭沒東西可取的就走過去）；點遠一點、有東西的格子，自己找路走到它周圍八格裡站得上去、最近的那一格，面向它，接著按 E 打或取、= 捉、Q 餵、F 放；路先避開沼澤與霧障，繞不開才穿過去並說一聲；點的是會動的生靈就一路跟著，跟到牠身旁、面向牠為止；按方向鍵就停。滑鼠指著的格子會框起來。點身上的衣甲脫下，右鍵修補；畫面裡浮起的提示（身旁的紙籤、初見、題字、成就）點一下就收，手指點也一樣</li>
         </ul>
         <h3>字型與授權</h3>
         <p class="small">字型是霞鶩文楷 TC（LXGW WenKai TC，© The LXGW WenKai Project Authors）與思源宋體 TC／SC（Noto Serif TC／SC，© Google），都照 SIL Open Font License 1.1 使用；成就小印的字形取自霞鶩文楷 TC Bold 的輪廓，授權全文附在程式裡；桌面版的字型檔與授權全文放在遊戲資料夾的 fonts 裡。觀星的星表取自 d3-celestial（© Olaf Frohn，BSD-3-Clause，授權全文附在程式裡）；星官的連線與中國星名取自 Stellarium 的「中國」星空（Karrie Berglund 初編，孫書偉依伊世同《中西對照恆星圖表》補齊），CC BY-SA 4.0——本作轉成繁體、略作取捨，改過的這份星官資料（程式裡的 stars.js）同樣照 CC BY-SA 4.0 授權，出處與改動寫在檔頭。桌面版用 Electron 包裝（MIT）。</p>
@@ -2458,7 +2458,7 @@ html.rot.sd #sd-prail > .row > button, html.rot.sd #sd-pnav > button { min-heigh
           <li>On a boat, <kbd>1</kbd> left, <kbd>2</kbd> up, <kbd>3</kbd> down, <kbd>4</kbd> right to sail (sailing east–west the hull lies east–west, north–south it lies north–south; press two at once to sail diagonally, with the long side chosen at random and drawn again only when you let go of one key) · number keys don’t pick bag slots, though in the crafting panel and in conversations they still choose directly · <kbd>Tab</kbd><kbd>[</kbd><kbd>]</kbd>, the mouse wheel or a click change slot · <kbd>=</kbd> catch the fish in front of you · <kbd>Shift</kbd>+<kbd>=</kbd>/<kbd>-</kbd> enlarge / shrink the tiles</li>
           <li><kbd>\</kbd> screenshot (saves the view in front of you as an image, without the interface; while stargazing it captures the sky) · <kbd>X</kbd> sketch (freezes the scene, mounts it as a painting and saves it as an image) · <kbd>K</kbd> the Almanac (seasons, the five grains, cooking, the nature log; there is a button at the top right too) · <kbd>I</kbd> Next step (also the button at the top centre): three directions suggested from where you are — only suggestions · the small “Feedback” button at the far right of the top-right corner (also on the start page): say what is fun, what is dull, where you got stuck, and press “Email” to send it to hello@stejoy.com (on claude.ai you can also press “Comment” and paste it in); if neither works, press “Copy” or “Save as file” and send it on · on a phone held upright the screen turns to landscape by itself, so just hold it sideways; the stick at the lower left walks and the buttons at the lower right take, use, eat and craft (turn them off under Touch in the pause panel)</li>
           <li><kbd>M</kbd> map (<kbd>G</kbd> directions) · <kbd>J</kbd> journal · <kbd>H</kbd> The Way to Survive (type to search, or browse the contents; <kbd>/</kbd> jumps to the search box; switch to “Topics” at the top right to browse by topic and sub-topic, <kbd>Esc</kbd> goes back a level) · <kbd>N</kbd> mute · <kbd>Esc</kbd> pause · <kbd>+</kbd><kbd>−</kbd> zoom · <kbd>Y</kbd>/<kbd>N</kbd> use the fan on a fog bank, or not · “Tutorial” in the pause panel: what each key does, step by step (keyboard or gamepad; a new island asks first)</li>
-          <li>Mouse (on the ground, left and right buttons do the same, and a touchpad works well): click open ground (earth, blank paper, grass and flowers, boardwalk, platform or steps) and you walk straight onto it; click something on a tile next to you and it is the same as pressing E (if the tile beside you is blank paper, path or the like, with nothing to take, you simply walk onto it); click a tile farther off with something on it and you find your own way to the nearest tile you can stand on among the eight around it and face it, ready for E to strike or take, = to catch, Q to feed, F to place. The path avoids marshes and fog banks first, and goes through them only if there is no way round, telling you so. Click a creature that moves and you follow it all the way, until you are beside it and facing it; press a direction key and you stop. The tile under the mouse is outlined. Click a piece of clothing or armour you are wearing to take it off; right-click to mend it</li>
+          <li>Mouse (on the ground, left and right buttons do the same, and a touchpad works well): click open ground (earth, blank paper, grass and flowers, boardwalk, platform or steps) and you walk straight onto it; click something on a tile next to you and it is the same as pressing E (if the tile beside you is blank paper, path or the like, with nothing to take, you simply walk onto it); click a tile farther off with something on it and you find your own way to the nearest tile you can stand on among the eight around it and face it, ready for E to strike or take, = to catch, Q to feed, F to place. The path avoids marshes and fog banks first, and goes through them only if there is no way round, telling you so. Click a creature that moves and you follow it all the way, until you are beside it and facing it; press a direction key and you stop. The tile under the mouse is outlined. Click a piece of clothing or armour you are wearing to take it off; right-click to mend it. Click any notice floating on the screen (a note beside you, a first sighting, an event card, an achievement) to dismiss it; a tap does the same</li>
         </ul>
         <h3>Fonts and Licences</h3>
         <p class="small">The fonts are LXGW WenKai TC (<span data-han>霞鶩文楷 TC</span>; © The LXGW WenKai Project Authors) and Noto Serif TC/SC (<span data-han>思源宋體 TC／SC</span>; © Google), both used under the SIL Open Font License 1.1. The character shapes on the achievement seals are taken from the outlines of LXGW WenKai TC Bold, and the full licence text is included in the program. In the desktop version, the font files and their full licence texts are in the fonts folder inside the game folder. The star catalogue for stargazing comes from d3-celestial (© Olaf Frohn, BSD-3-Clause; the full licence text is included in the program). The lines and names of the Chinese asterisms come from Stellarium’s “Chinese” sky culture (first compiled by Karrie Berglund, completed by Sun Shuwei after Yi Shitong’s <i>Chinese and Western Contrast Star Chart</i>), CC BY-SA 4.0; we converted them to traditional characters and trimmed a few, and our adapted asterism data (stars.js in the program) is likewise licensed CC BY-SA 4.0, with the source and the changes noted at the top of the file. The desktop version is packaged with Electron (MIT).</p>
@@ -2549,7 +2549,7 @@ html.rot.sd #sd-prail > .row > button, html.rot.sd #sd-pnav > button { min-heigh
           <li>船の上で <kbd>1</kbd> 左 <kbd>2</kbd> 上 <kbd>3</kbd> 下 <kbd>4</kbd> 右に船を動かす（東西へ進めば船体は東西に長く、南北へ進めば南北に長い。二つのキーを同時に押せば斜めに進み、どちらに長いかは乱数、キーを一つ離すと引きなおす）· 数字キーでは袋のマスを選ばない。製作画面と会話の窓ではこれまでどおりそのまま選べる · <kbd>Tab</kbd><kbd>[</kbd><kbd>]</kbd>、ホイール、クリックでマスを替える · <kbd>=</kbd> 正面の魚を捕まえる · <kbd>Shift</kbd>+<kbd>=</kbd>／<kbd>-</kbd> 字のマスを拡大・縮小</li>
           <li><kbd>\</kbd> スクリーンショット（目の前の画面を画像に、画面の枠は入らない。星見のときは空を撮る） · <kbd>X</kbd> 写生（画面を止めて表装し、画像に保存） · <kbd>K</kbd> 農書（時令、五穀、料理、物候帳。右上にもボタン） · <kbd>I</kbd> 次の一歩（画面のまん中の上にもボタン）：いまの進み具合から三つの方向をすすめる。すすめにすぎない · 右上のいちばん右の「ご意見」の小さなボタン（タイトル画面にもある）：どこが楽しくて、どこが退屈で、どこで詰まったかを、「メールを書く」で hello@stejoy.com へ送れる（claude.ai では「コメント」から貼りつけて送ってもよい）。どれも使えなければ「コピー」か「ファイルに保存」してから送ってほしい · スマートフォンを縦に持つと画面は自動で横向きになるので、横にして持てばよい。左下のスティックで歩き、右下のボタンで取る・置く・食べる・作る（一時停止の「タッチ」で消せる）</li>
           <li><kbd>M</kbd> 地図（<kbd>G</kbd> 道案内） · <kbd>J</kbd> 見聞録 · <kbd>H</kbd> 生存の道（文字で検索、目次を見る。<kbd>/</kbd> で検索欄へ。右上を「テーマ」に切り替えると大分類・小分類で探せる。<kbd>Esc</kbd> で一つ戻る） · <kbd>N</kbd> 消音 · <kbd>Esc</kbd> 一時停止 · <kbd>+</kbd><kbd>−</kbd> 拡大縮小 · <kbd>Y</kbd>／<kbd>N</kbd> 霧で扇子を使うかどうか · 一時停止画面の「手引き」：キーが何をするか一歩ずつ教える（キーボードかゲームパッド。新しい島ではまず尋ねる）</li>
-          <li>マウス（地面を押すときは左右のボタンを区別しない。タッチパッドでも使いやすい）：押したのが空き地（地面、白紙、草花、桟・台・階）なら、そこまで歩いて行く。隣のマスでものがあるところを押せば E と同じ（隣の白紙や道のように取るもののないところなら歩いて行く）。少し遠くのものがあるマスを押せば、自分で道を探してそのまわり八マスのうち立てるいちばん近いマスまで歩き、それに向く。そのあと E で打つか取る、= で捕まえる、Q で餌をやる、F で置く。道はまず沼と霧を避け、避けられなければ通り抜けて知らせる。押したのが動く生き物なら、そのそばまで行ってそれに向くまでずっとついていく。方向キーを押せば止まる。マウスを重ねたマスは枠で囲まれる。体の衣甲を押せば脱ぎ、右クリックで繕う</li>
+          <li>マウス（地面を押すときは左右のボタンを区別しない。タッチパッドでも使いやすい）：押したのが空き地（地面、白紙、草花、桟・台・階）なら、そこまで歩いて行く。隣のマスでものがあるところを押せば E と同じ（隣の白紙や道のように取るもののないところなら歩いて行く）。少し遠くのものがあるマスを押せば、自分で道を探してそのまわり八マスのうち立てるいちばん近いマスまで歩き、それに向く。そのあと E で打つか取る、= で捕まえる、Q で餌をやる、F で置く。道はまず沼と霧を避け、避けられなければ通り抜けて知らせる。押したのが動く生き物なら、そのそばまで行ってそれに向くまでずっとついていく。方向キーを押せば止まる。マウスを重ねたマスは枠で囲まれる。体の衣甲を押せば脱ぎ、右クリックで繕う。画面に浮かぶ知らせ（そばの札、初見、題字、実績）は押せば消える。指で触れても同じ</li>
         </ul>
         <h3>フォントとライセンス</h3>
         <p class="small">フォントは霞鶩文楷 TC（LXGW WenKai TC、© The LXGW WenKai Project Authors）と Noto Serif TC／SC（© Google）で、どちらも SIL Open Font License 1.1 にしたがって使っている。日本語の表示には、お使いの機器の明朝体を借りる。実績の小さな印の字形は霞鶩文楷 TC Bold の輪郭から取り、ライセンス全文はプログラムに添えてある。デスクトップ版のフォントファイルとライセンス全文はゲームフォルダの fonts にある。星見の星表は d3-celestial（© Olaf Frohn、BSD-3-Clause、ライセンス全文はプログラムに添えてある）から。星官の線と中国の星名は Stellarium の「中国」の星空（Karrie Berglund が最初に編み、孫書偉が伊世同『中西対照恒星図表』にもとづいて補った、CC BY-SA 4.0）から取った。繁体字に直して少し取捨しており、手を加えたこの星官データ（プログラムの stars.js）も CC BY-SA 4.0 で公開する。出典と変更はファイルの冒頭に書いてある。デスクトップ版は Electron で包んでいる（MIT）。</p>
@@ -14056,7 +14056,7 @@ window.HELP_GIST = {
   const newGid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
    
    
-  const GAME_VER = 'v0.9.198';    
+  const GAME_VER = 'v0.9.199';    
    
   const SAVE_V = 6, saveV = (s) => s.v === 5 || s.v === 6;
    
@@ -22668,7 +22668,9 @@ window.HELP_GIST = {
       const box = $('achpops'); if (!box) return;
       const a = id && ACH.BY[id], el = this.achEl(id, many);
       box.appendChild(el); if (a) ACH.paint(el); this.achShowing = true; this.achPlace(); try { SFX.learn(); } catch (e) {   }
-      setTimeout(() => { el.classList.add('out'); setTimeout(() => { el.remove(); this.achShowing = false; this.achNext(); }, 500); }, a ? ACH_POP_MS : ACH_POP_MS + 2000);
+      let done = false; const fin = (fast) => { if (done) return; done = true; clearTimeout(tm); el.classList.add('out'); if (fast) el.classList.add('fast'); setTimeout(() => { el.remove(); this.achShowing = false; this.achNext(); }, fast ? 300 : 500); };
+      const tm = setTimeout(() => fin(false), a ? ACH_POP_MS : ACH_POP_MS + 2000), shut = (ev) => { ev.preventDefault(); ev.stopPropagation(); fin(true); };    
+      el.addEventListener('pointerdown', shut); el.addEventListener('click', shut);
     }
     achWait(x) {    
       const ev = (this.marks || []).filter(m => m.k === 'event' && !m.gone);
@@ -22714,7 +22716,9 @@ window.HELP_GIST = {
       const el = document.createElement('div'); el.className = 'toast';
       el.innerHTML = '<b>' + title + '</b>' + (body ? '<span>' + body + '</span>' : ''); this.keepPct(el);
       $('toasts').appendChild(el);
-      setTimeout(() => { el.classList.add('out'); setTimeout(() => el.remove(), 600); }, ms || 4500);
+      const gone = () => { if (el.classList.contains('out')) return; el.classList.add('out'); setTimeout(() => el.remove(), 600); }, shut = (ev) => { ev.preventDefault(); ev.stopPropagation(); el.classList.add('fast'); gone(); };    
+      el.addEventListener('pointerdown', shut); el.addEventListener('click', shut);
+      setTimeout(gone, ms || 4500);
       return el;
     }
      
@@ -22771,7 +22775,7 @@ window.HELP_GIST = {
       box.appendChild(el);
       const m = { el, k, o, e: o.e || null, at: o.at || null, tel: o.bar ? '#vitals .bar.' + o.bar : (o.el || null), ms: ms || (k === 'event' ? 9000 : k === 'meet' ? MEET_MS : 4500) };
       const L = this.marks || (this.marks = []); L.push(m);
-      if (k === 'meet') { const shut = (ev) => { ev.preventDefault(); ev.stopPropagation(); this.unmark(m, true); }; el.addEventListener('pointerdown', shut); el.addEventListener('click', shut); }    
+      { const shut = (ev) => { ev.preventDefault(); ev.stopPropagation(); this.unmark(m, true); }; el.addEventListener('pointerdown', shut); el.addEventListener('click', shut); }    
       if (k === 'slip' && !m.tel) { const own = L.filter(q => q.k === 'slip' && !q.tel && !q.gone); for (const q of own.slice(0, Math.max(0, own.length - SLIP_MAX))) this.unmark(q, true); }    
       m.left = m.ms; m.born = performance.now(); this.markSize(m); this.tickMarks(true);    
       return el;
@@ -22817,7 +22821,7 @@ window.HELP_GIST = {
         const bot = $('bottom'); if (bot && bot.getClientRects().length && !bot.closest('.hidden')) for (const k of bot.children) for (const e of (k.classList.contains('rowline') ? [...k.children] : [k])) {    
           if (!e.getClientRects().length || e.closest('.hidden')) continue; const r = viewRect(e); if (r.width > 1 && r.height > 1) out.push({ l: r.left, t: r.top, r: r.right, b: r.bottom, sel: e.id === 'toolbar' || e.id === 'bagbar' ? '#' + e.id : '#bottom>' });
         }
-        for (const q of ['#tp-stick', '#tp-btns', '#tp-more', '#companions', '#jingbeads', '#courlabel', '#achpops', '#debuffs', '#hold', '#bars-top', '#toasts', '#tut', '#flipbar']) for (const e of document.querySelectorAll(q)) {
+        for (const q of ['#tp-stick', '#tp-btns', '#tp-more', '#companions', '#jingbeads', '#courlabel', '#achpops', '#debuffs', '#hold', '#bars-top', '#toasts', '#tut', '#flipbar']) for (const e of document.querySelectorAll(q === '#tp-btns' ? '#tp-btns button' : q)) {    
           if (!e.getClientRects().length || e.closest('.hidden')) continue; const r = viewRect(e); if (r.width > 1 && r.height > 1) out.push({ l: r.left, t: r.top, r: r.right, b: r.bottom, sel: q, txt: MARK_TXT.indexOf(q) >= 0 });    
         }
         const v = $('vitals'), vu = v && !v.closest('.hidden') && this.unionRect(v); if (vu) out.push(Object.assign(vu, { sel: '#vitals*' }));    
@@ -22828,7 +22832,7 @@ window.HELP_GIST = {
           const h = pn.querySelector(':scope > h2'); if (h && h.getClientRects().length) { const q = viewRect(h); u = { l: Math.min(u.l, q.left), t: Math.min(u.t, q.top), r: Math.max(u.r, q.right), b: Math.max(u.b, q.bottom) }; }
           out.push({ l: u.l - 4, t: u.t - 4, r: u.r + 4, b: u.b + 4, sel: '#' + id, box: true });
         }
-        for (const q of out) if (MARK_MID.indexOf(q.sel) >= 0) q.tap = true;    
+        for (const q of out) { if (MARK_MID.indexOf(q.sel) >= 0) q.tap = true; if (MARK_OVER.indexOf(q.sel) >= 0) q.over = true; }    
         this.markHudList = out;
       }
       return this.markHudList || [];
@@ -22858,7 +22862,7 @@ window.HELP_GIST = {
       for (const l0 of xs) for (const t0 of ys) {    
         const l = cl(l0, M, W - w - M), t = cl(t0, M, H - h - M), moved = Math.abs(l - l0) + Math.abs(t - t0);
         const hits = keep.reduce((n, [x, y, rr, wt]) => n + (x + rr > l && x - rr < l + w && y + rr > t && y - rr < t + h ? wt : 0), 0) * 1000
-          + ((seen) => hud.reduce((n, q) => { const ow = Math.min(q.r, l + w) - Math.max(q.l, l), oh = Math.min(q.b, t + h) - Math.max(q.t, t); if (!(ow > 0 && oh > 0)) return n; const b0 = seen.has(q.sel) ? 0 : (seen.add(q.sel), 1); return n + (q.box || q.txt ? 6000 * b0 + ow * oh * 2 : q.tap ? 3000 * b0 + ow * oh : 1500 * b0 + ow * oh * 0.5); }, 0))(new Set())    
+          + ((seen) => hud.reduce((n, q) => { const ow = Math.min(q.r, l + w) - Math.max(q.l, l), oh = Math.min(q.b, t + h) - Math.max(q.t, t); if (!(ow > 0 && oh > 0)) return n; const b0 = seen.has(q.sel) ? 0 : (seen.add(q.sel), 1); return n + (q.box || q.txt ? 6000 * b0 + ow * oh * 2 : q.over ? 500 * b0 + ow * oh * 2.5 : q.tap ? 3000 * b0 + ow * oh : 1500 * b0 + ow * oh * 0.5); }, 0))(new Set())    
           + (avoid || []).reduce((n, q) => { const ow = Math.min(q.r, l + w) - Math.max(q.l, l), oh = Math.min(q.b, t + h) - Math.max(q.t, t); return n + (ow > 0 && oh > 0 ? 3000 + ow * oh * 1.5 : 0); }, 0);    
         const sc = hits + moved + Math.hypot(l + w / 2 - sx, t + h / 2 - sy) * 0.3; if (!best || sc < best[2]) best = [l, t, sc];
       }
@@ -22965,7 +22969,7 @@ window.HELP_GIST = {
         if (!free(l, t)) {    
           let best = null; const A = Math.max(1, m.w * m.h), ovr = (b, q) => Math.max(0, Math.min(b.l + b.w, q.r) - Math.max(b.l, q.l)) * Math.max(0, Math.min(b.t + b.h, q.b) - Math.max(b.t, q.t));
           const cost = (ll, tt) => { const b = { l: ll, t: tt, w: m.w, h: m.h }; let c = (ll < M || tt < M || ll + m.w > W - M || tt + m.h > H - M ? 50 : 0) + (hit(b, meBox) ? 40 : 0);    
-            const sd = new Set(); for (const q of hud) if (hit(b, q)) { const f = ovr(b, q) / A, b0 = sd.has(q.sel) ? 0 : (sd.add(q.sel), 1); c += q.box || q.txt ? 4 * b0 + 12 * Math.max(f, ovr(b, q) / Math.max(1, (q.r - q.l) * (q.b - q.t))) : q.tap ? 2 * b0 + 8 * f : 1 * b0 + 4 * f; }    
+            const sd = new Set(); for (const q of hud) if (hit(b, q)) { const f = ovr(b, q) / A, b0 = sd.has(q.sel) ? 0 : (sd.add(q.sel), 1); c += q.box || q.txt ? 4 * b0 + 12 * Math.max(f, ovr(b, q) / Math.max(1, (q.r - q.l) * (q.b - q.t))) : q.over ? 0.5 * b0 + 12 * f : q.tap ? 2 * b0 + 8 * f : 1 * b0 + 4 * f; }    
             for (const q of tags.concat(oth)) if (hit(b, q)) { const a = ovr(b, q); c += 4 + 12 * Math.max(a / A, a / Math.max(1, (q.r - q.l) * (q.b - q.t))); }    
             return c; };
           for (const k of [0, 1, 2, 3, 4, 5, 6, 7]) for (const dir of [1, -1]) for (const dx of [0, -0.5, 0.5, -0.9, 0.9]) {    
@@ -22982,7 +22986,6 @@ window.HELP_GIST = {
         svg.push('<circle cx="' + f(sx) + '" cy="' + f(ey) + '" r="2.6" fill="#1c1a17" opacity="' + op + '"/>');
         m.at2 = { off: false, l, t, sx, sy };
       }
-      this.markNear(tags);
        
       const evNow = [];
       for (const m of L) {
@@ -22991,7 +22994,7 @@ window.HELP_GIST = {
         if (r) { const x = r.left + r.size / 2, y = r.top + r.size / 2; if (x >= 0 && x <= W && y >= 0 && y <= H) { sx = x; sy = y; ts = r.size; pin = true; } }
         let l = m.dx === undefined || m.pin !== pin ? undefined : sx + m.dx, t = l === undefined ? undefined : sy + m.dy;
         const box = l === undefined ? null : { l, t, w: m.w, h: m.h };
-        const under = box && now - (m.placedAt || 0) > 900 ? hud.reduce((n, q) => n + (q.box || q.txt ? Math.max(0, Math.min(q.r, l + m.w) - Math.max(q.l, l)) * Math.max(0, Math.min(q.b, t + m.h) - Math.max(q.t, t)) : 0), 0) : 0;    
+        const under = box && now - (m.placedAt || 0) > 900 ? hud.reduce((n, q) => n + (q.box || q.txt || q.over ? Math.max(0, Math.min(q.r, l + m.w) - Math.max(q.l, l)) * Math.max(0, Math.min(q.b, t + m.h) - Math.max(q.t, t)) : 0), 0) : 0;    
         if (!box || l < M - 2 || t < M - 2 || l + m.w > W - M + 2 || t + m.h > H - M + 2 || (hit(box, meBox) && now - (m.placedAt || 0) > 600) || under > 0.2 * m.w * m.h) {
           [l, t] = this.markPlaceBest(m, sx, sy, ts, pin, me, hud, ownB.concat(placedS, tags, evNow)); m.dx = l - sx; m.dy = t - sy; m.pin = pin; m.placedAt = now;    
         }
@@ -23004,6 +23007,7 @@ window.HELP_GIST = {
           m.at2 = { sx, sy, ring };    
         } else m.at2 = null;
       }
+      this.markNear(L.filter(m => !m.gone && m.l !== undefined).map(box));    
       const s = svg.join(''); if (s !== this.markSvg) { this.markSvg = s; sv.setAttribute('viewBox', '0 0 ' + W + ' ' + H); sv.innerHTML = s; }
     }
 
@@ -23415,7 +23419,7 @@ window.HELP_GIST = {
       '日夜 白天 晚上 天黑 天亮 夜 夜晚 晝夜', '睡 睡覺 睡眠 床 休息 過夜', '不寐 失眠 不睡 熬夜 打盹', '彈弓 弓 射 遠程 射擊', '台 平台 高台', '階 台階 樓梯', '棧 棧道 橋', '櫃 箱子 箱 儲物 倉庫 收納', '預警 撲', '陷阱 阱 穽 捕獸 坑', '稻草人 嚇鳥 驅鳥',
       '拆 拆掉 拆除 拆下 收回', '瓶 酒 喝酒 釀酒 淡水 喝水 水', '船 舟 小船 孤帆 帆 開船 造船 坐船', '火把 火炬 照明', '燈 燈火 燈籠 油燈 蠟燭 燈帽', '藥 治療 療傷 補血 解藥 藥水 藥品', '木 木頭 樹 砍樹 伐木 木材', '石 石頭 石子 挖礦 礦 礦石', '煤 精煤 炭', '棉 棉花',
       '麻 麻布', '獸 野獸 動物 怪物 敵人 猛獸', '虎 老虎', '狼 野狼', '豹 豹子', '鹿 小鹿', '蛇 毒蛇', '蛛 蜘蛛', '蟾 蟾蜍 癩蝦蟆', '田 種田 耕種 種地 農田 下種 播種 收割', '魚 魚肉 烤魚', '烤 烤肉 燒烤', '肉 生肉 烤肉', '手柄 搖桿 手把 控制器',
-      '滑鼠 鼠標 點擊 觸控 觸控板', '按鍵 鍵盤 快捷鍵 鍵位 改鍵 操作', '截圖 拍照 存圖', '字型 字體 授權 版權', '檢索 搜尋 查詢 目錄', '暫停 選單 設定 設置', '引路 教程 教學 新手 引導', '生存之道 說明 幫助 說明書 手冊',
+      '滑鼠 鼠標 點擊 觸控 觸控板 提示 關掉提示 收起 紙籤 名籤 題字 初見', '按鍵 鍵盤 快捷鍵 鍵位 改鍵 操作', '截圖 拍照 存圖', '字型 字體 授權 版權', '檢索 搜尋 查詢 目錄', '暫停 選單 設定 設置', '引路 教程 教學 新手 引導', '生存之道 說明 幫助 說明書 手冊',
     ],
     en: [    
       'take, gather, collect, pick, harvest, mine, chop', 'craft, crafting, make, build, recipe, recipes', 'grinding, grind, sharpen, whetstone, repair',
@@ -23441,7 +23445,7 @@ window.HELP_GIST = {
       'wood, tree, trees, logs, timber', 'stone, stones, rock, rocks, pebbles, ore, mining', 'coal, charcoal', 'cotton', 'hemp, linen',
       'beast, beasts, animal, animals, monster, monsters, enemy, enemies, creature, creatures', 'tiger, tigers', 'wolf, wolves', 'leopard, leopards', 'deer', 'snake, snakes',
       'spider, spiders', 'toad, toads, frog', 'field, fields, farm, farming, plant, planting, sow', 'fish, fishes', 'grilled, grill, roast, roasted', 'meat, raw meat',
-      'gamepad, controller, joystick', 'mouse, click, touch, touchpad', 'keys, keyboard, shortcuts, keybinds, controls', 'screenshot, photo', 'font, fonts, license',
+      'gamepad, controller, joystick', 'mouse, click, touch, touchpad, notice, notices, dismiss, popup, pop-up, close', 'keys, keyboard, shortcuts, keybinds, controls', 'screenshot, photo', 'font, fonts, license',
       'search, find, contents', 'pause, menu, settings, options', 'tutorial, guide', 'the way to survive, manual, help',
     ],
     ja: [
@@ -23453,7 +23457,7 @@ window.HELP_GIST = {
       '鷹 タカ 手なずける ペット', '丹 仙丹 薬', '死 死亡 死ぬ 復活 巾着', '亀 カメ 甲羅 占い', '猪 イノシシ', '野牛 牛', '脂', '煉瓦 壁', '窓', '扉 戸', '沼 湿地', '小屋 家 シェルター', '魄 幽霊 お化け 霊', '昼 夜 昼夜', '眠る 睡眠 寝る 寝床 ベッド',
       '不寐 不眠', 'パチンコ スリングショット 弓 射る', '台', '階 階段', '桟道 橋', '櫃 箱 チェスト 収納', '予兆', '落とし穴 罠', '案山子 かかし', '外す 解体 撤去', '瓶 酒 水 飲む', '船 舟 ボート', '松明 たいまつ', '灯 ランプ 明かり ろうそく', '薬 治療 回復 ポーション',
       '木 木材 樹 伐採', '石 石ころ 岩 鉱石 採掘', '石炭 炭', '綿', '麻', '獣 動物 モンスター 敵', '虎 トラ', '狼 オオカミ', '豹', '鹿 シカ', '蛇 ヘビ', '蜘蛛 クモ', '蟾 ヒキガエル', '田 畑 農業 種まき 収穫', '焼く 焼き', '肉 生肉',
-      'ゲームパッド コントローラー', 'マウス クリック タッチ', 'キー キーボード ショートカット キー配置 操作', 'スクリーンショット 撮影', 'フォント 書体 ライセンス', '検索 探す 目次', '一時停止 メニュー 設定', '手引き チュートリアル ガイド', '生存の道 説明 ヘルプ',
+      'ゲームパッド コントローラー', 'マウス クリック タッチ 知らせ 通知 消す 閉じる', 'キー キーボード ショートカット キー配置 操作', 'スクリーンショット 撮影', 'フォント 書体 ライセンス', '検索 探す 目次', '一時停止 メニュー 設定', '手引き チュートリアル ガイド', '生存の道 説明 ヘルプ',
     ],
   };
    
