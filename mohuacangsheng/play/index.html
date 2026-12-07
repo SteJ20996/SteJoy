@@ -1370,6 +1370,8 @@ body.wei-cine #marks, body.wei-cine #marks-svg { visibility: hidden !important; 
 #marks .toast.mk-event { background: rgba(246,239,224,.97); color: #1c1a17; border: 1.5px solid #1c1a17; border-radius: 2px; padding: 14px 18px 14px 18px; width: max-content; max-width: min(440px, calc(100 * var(--vw) - 40px)); box-shadow: 5px 5px 0 rgba(28,26,23,.12), 0 10px 26px rgba(0,0,0,.2); animation: mk-ink .6s ease; }
 #marks .toast.mk-event .mk-t { display: block; margin: 0 0 6px; font: 700 24px/1.3 var(--font); letter-spacing: .08em; }
 #marks .toast.mk-event .mk-b { display: block; margin: 0; font-size: 15px; line-height: 1.75; opacity: 1; }
+#marks .toast.mk-event .mk-more { display: block; margin-top: 2px; opacity: .72; font-style: normal; }   
+#journal ul.evlog li { margin-bottom: 6px; }   
 #marks .toast.mk-event .mk-seal { position: absolute; right: 12px; top: 14px; font: 700 14px/1.1 var(--font); color: #f6efe0; background: #b4392a; padding: 4px 5px; white-space: nowrap; border-radius: 2px; letter-spacing: .05em; }
 html.lang-en:not(.lang-ja) #marks .toast.mk-event .mk-t { letter-spacing: .01em; }
 #marks .toast.mk-event.sealed .mk-t { padding-right: 3.6em; }
@@ -3283,7 +3285,7 @@ html.rot.sd #sd-prail > .row > button, html.rot.sd #sd-pnav > button { min-heigh
   '稻': '稲', '稷': '粟', '麥': '麦', '菽': '豆', '灰': '草木灰', '釜': '鉄の釜', '陶釜': '陶の釜', '陶甑': '陶の甑', '陶盆': '陶の鉢', '埴': '粘土',
   '柘葉': 'ハリグワの葉', '蠶': '蚕', '絲': '絹糸', '茶芽': '茶の芽', '茶': '茶葉', '茶湯': '茶', '箔': '蚕箔', '琴': '古琴', '匾': '扁額', "": "人の珠",
   '稷粥': '粟粥', '豆羹': '豆の羹', '豉': '豆豉', '稻飯': '米の飯', '黍糕': '黍餅', '麥餅': '麦餅', '魚羹': '魚の羹', '果酒': '果実酒',
-  '錦囊': '錦の袋', '子': '偏旁の子', "": "", '燧石': '火打石', '油脂': '獣脂', '麻布包': '麻袋',
+  '錦囊': '錦の袋', '子': '偏旁の子', '寸': '偏旁の寸', "": "", '燧石': '火打石', '油脂': '獣脂', '麻布包': '麻袋',
   "": "の残骸", "": "の残骸", "": "の残骸", "": "の羽", '虎首骨': '虎の頭骨', '豹首骨': '豹の頭骨', '狼首骨': '狼の頭骨',
   '鐵礦': '鉄鉱', '鎢礦': 'タングステン鉱', '精煤': '精炭', '鎢鋼': 'タングステン鋼', '鐵': '鉄', "": "石",
   '燈帽': '灯の帽子', '彈弓': 'パチンコ', '火把': '松明', '蠟燭': '蝋燭', '玻璃瓶': 'ガラス瓶', '海水瓶': '海水の瓶', '淡水瓶': '真水の瓶', "": "の刃",
@@ -4328,6 +4330,7 @@ window.XIEYI_SD_BG = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAY
     '井': { s: 4, walk: 0, kind: 'place', ink: INK.water, flavor: "井裡有水。", enFlavor: "There is water in the well." },
      
     '字': { s: 6, kind: 'beast', ink: '#8f2c20', hp: 60, name: '字民', flavor: '字民「字」。《說文》：「字，乳也。从子在宀下，子亦聲。」把偏旁「子」擺進村裡的一間屋，屋頂底下有了孩子，就是字。他住在村裡的屋子，一天吃一份穀，替你照看村裡的田；面向他按 E 說話，他告訴你還有哪些字寫得成。不是敵人，打不得。', enFlavor: 'Zi (字), a villager. 「字，乳也。从子在宀下，子亦聲。」 — “Zi: to nurture. From a child under a roof; the child also gives the sound.” (Shuowen) Put the radical 子 into a house in the village, and with a child under the roof it becomes 字. He lives in his village house, eats one portion of grain a day and tends the village fields for you. Face him and press E to talk; he tells you which characters you can still write. Not an enemy; you can’t strike him.' },
+    '守': { s: 6, kind: 'beast', ink: '#8f2c20', hp: 60, name: '字民', flavor: '字民「守」。《說文》：「守，守官也。从宀从寸。寺府之事者。从寸。寸，法度也。」把偏旁「寸」擺進村裡的一間屋，屋頂底下有了法度，就是守。他住在村裡的屋子，一天吃一份穀；夜裡魄走近村子，他先喊一聲，村裡的屋子他守著，擋魄寬一成。面向他按 E 說話。不是敵人，打不得。', enFlavor: 'Shou (守), a villager. 「守，守官也。从宀从寸。寺府之事者。从寸。寸，法度也。」 — “Shou: to keep to one’s office. From a roof and 寸; the business of a court, hence 寸, and 寸 is the rule.” (Shuowen) Put the radical 寸 into a house in the village, and with the rule under the roof it becomes 守. He lives in his village house and eats one portion of grain a day. At night, when a wraith comes near the village, he calls out first; and he keeps the village houses, so a house there holds wraiths off even a tenth larger. Face him and press E to talk. Not an enemy; you can’t strike him.' },    
     "": { s: 17, kind: 'beast', ink: '#2f6f7a', hp: 200, name: "人", flavor: "", enFlavor: "" },
     '雀': { s: 11, kind: 'beast', ink: INK.beast, hp: 10, flavor: '雀，依人小鳥也（《說文》）。見人則起，捉不住；彈弓打得著，可牠躲得快，瞄準了也只有兩成五打中；打中了驚飛、三十息不落田，兩下就死了。聽雀鳴，心裡舒坦。秀了、熟了的田沒有稻草人看著，牠落下來就啄。寒露二候「雀入大水為蛤」，到立春以前少見，也不啄田。', enFlavor: 'A sparrow. 「雀，依人小鳥也。」 — “Sparrow: a small bird that keeps near people.” (Shuowen) It takes off at the sight of you and can’t be caught. A slingshot can reach it, but it dodges fast: even well aimed, only a quarter of shots hit. A hit scares it off the fields for thirty seconds; two hits kill it. Sparrow song eases the heart. When a field in ear or ripe has no scarecrow to guard it, it lands and pecks. At the second pentad of Cold Dew, 「雀入大水為蛤」 — “sparrows enter the sea and become clams”; until Start of Spring they are rare and leave the fields alone.' },
     '魚': { s: 11, kind: 'beast', ink: INK.water, hp: 10, food: { eat: 15, hurt: 5 }, flavor: '游魚。生食傷身，烤之則美。', enFlavor: 'A fish. Raw it does you harm; grilled, it is delicious.' },
@@ -4471,6 +4474,7 @@ window.XIEYI_SD_BG = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAY
     '錦囊': { s: 16, kind: 'use', flavor: '麻布三棉二織成的錦囊。選中按 V 用掉：囊永久多兩格、具欄多一格。最多八個（已用的加囊裡的湊滿八個就不再織）。', enFlavor: 'A brocade pouch woven from three hemp cloth and two cotton. Select it and press V to use it up: your bag gains two slots for good, and your tool belt one. Up to eight (once those used plus those in your bag make eight, you can’t weave more).' },
     '龜甲': { s: 16, kind: 'use', flavor: '龜甲。選中按 V 灼而卜之：四分之一的機會得吉兆，五日內魄不來；不吉則甲裂無用。', enFlavor: 'A turtle shell. Select it and press V to burn it for divination: a one-in-four chance of a good omen, and no wraiths come for five days; otherwise the shell cracks and is useless.' },
     '子': { s: 3, kind: 'item', flavor: '偏旁「子」。晴夜月亮出來時，從村井的水裡撈起來的：井裡有水，水裡有月，月裡有字。《說文》：「字，乳也。从子在宀下，子亦聲。」拿著它站到村裡（井邊二十格內）的一間屋裡按 F，屋頂底下有了子，就寫成了「字」。', enFlavor: 'The radical 子 (child). Fished from the village well on a clear night when the moon is up: in the well there is water, in the water the moon, in the moon a character. 「字，乳也。从子在宀下，子亦聲。」 — “Zi: to nurture. From a child under a roof; the child also gives the sound.” (Shuowen) Hold it, stand in a house in the village (within twenty tiles of the well) and press F: with a child under the roof, it is written as 字.' },
+    '寸': { s: 3, kind: 'item', flavor: '偏旁「寸」。夜裡從村門的門楣上拓下來的。《說文》：「寸，十分也。人手卻一寸動衇，謂之寸口。从又从一。」守字底下又說：「寸，法度也。」拿著它站到村裡（井邊二十格內）的一間屋裡按 F，屋頂底下有了寸，就寫成了「守」。', enFlavor: 'The radical 寸 (an inch; the rule). Rubbed off the lintel of a village door at night. 「寸，十分也。人手卻一寸動衇，謂之寸口。从又从一。」 — “Cun: ten tenths. An inch back from the hand the pulse moves; that spot is called the cun opening. From a hand and a stroke.” (Shuowen) Under 守 it adds 「寸，法度也」, “寸 is the rule”. Hold it, stand in a house in the village (within twenty tiles of the well) and press F: with 寸 under the roof, it is written as 守.' },    
     "": { s: 31, kind: 'item', flavor: "", enFlavor: "" },
     "": { s: 48, kind: 'item', flavor: "", enFlavor: "" },
     "": { s: 23, kind: 'item', flavor: "", enFlavor: "" },
@@ -4541,7 +4545,7 @@ window.XIEYI_SD_BG = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAY
     '箔': 'silkworm tray', '籬': 'fence', '扉': 'wicker gate', '屏': 'screen', '案': 'long table', '几': 'low table', '盆': 'potted flowers', '阱': 'pit trap', '穽': 'covered pit trap', '偶': 'scarecrow', '櫃': 'chest',
     '窯': 'kiln', '甕': 'storage jar', '缸': 'water vat', '珠': "", '甓': 'fired brick', '舟': 'boat', '碑': 'stele', "": "", "": "", "": "", "": "", "": "", "": "", "": "",
     '包': 'dropped purse', '囊': 'small bag', '墟': 'ruin', '塔': 'tower', '寺': 'temple', '船': 'stranded boat', '泉': 'spring', '墓': 'grave', '洞': 'dragon’s cave', '井': 'well',
-    '字': 'Zi', "": "", '雀': 'sparrow', '魚': 'fish', '鹿': 'deer', '狸': 'wildcat', '虎': 'tiger', '豹': 'leopard', '狼': 'wolf', '蛇': 'snake', '蛛': 'spider', '蟾': 'toad', '魄': 'wraith', '鷹': 'eagle', '龜': 'turtle',
+    '字': 'Zi', '守': 'Shou', "": "", '雀': 'sparrow', '魚': 'fish', '鹿': 'deer', '狸': 'wildcat', '虎': 'tiger', '豹': 'leopard', '狼': 'wolf', '蛇': 'snake', '蛛': 'spider', '蟾': 'toad', '魄': 'wraith', '鷹': 'eagle', '龜': 'turtle',
     '豬': 'wild boar', '牛': 'wild ox', "": "", "": "", "": "", "": "", "": "", "": "", "": "", "": "", "": "", "": "", "": "", "": "", "": "",
   };
   const ITEM_EN = {
@@ -4554,7 +4558,7 @@ window.XIEYI_SD_BG = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAY
     '盆景': 'potted flowers', '陶盆': 'clay planter', '柘葉': 'silkthorn leaves', '蠶': 'silkworms', '繭': 'cocoons', '絲': 'silk', '茶芽': 'tea buds', '茶': 'tea leaves', '茶湯': 'brewed tea', '箔': 'silkworm tray', '琴': 'qin',
     '粽': 'zongzi', '月餅': 'mooncake', '匾': 'plaque', "": "", "": "", '埴': 'clay', '陶釜': 'clay pot', '陶甑': 'clay steamer', '瓦': 'roof tiles',
     '稷粥': 'millet porridge', '豆羹': 'bean stew', '豉': 'fermented beans', '黍酒': 'millet wine', '稻飯': 'steamed rice', '黍糕': 'millet cake', '麥餅': 'wheat cake', '魚羹': 'fish stew',
-    '大鉤': 'great hook', '漁網': 'small net', '中漁網': 'medium net', '大漁網': 'large net', '錦囊': 'brocade pouch', '龜甲': 'turtle shell', '子': 'the radical 子', "": "",
+    '大鉤': 'great hook', '漁網': 'small net', '中漁網': 'medium net', '大漁網': 'large net', '錦囊': 'brocade pouch', '龜甲': 'turtle shell', '子': 'the radical 子', '寸': 'the radical 寸', "": "",
     "": "", "": "", "": "", "": "", '燧石': 'flint', '符紙': 'talisman paper', '火蝕': 'sealed flame', "": "", "": "",
     '油脂': 'fat', '麻布包': 'hemp fat bag', "": "", "": "", "": "", "": "",
     '鐵礦': 'iron ore', '棗': 'dates', "": "", '鎢礦': 'tungsten ore', '精煤': 'refined coal', '鎢鋼': 'tungsten steel', '鎢鋼甲': 'tungsten-steel armour', '鎢鋼盔': 'tungsten-steel helmet', '鎢鋼靴': 'tungsten-steel boots', '鐵': 'iron',
@@ -5095,7 +5099,7 @@ window.XIEYI_SD_BG = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAY
   const DEMO_RECIPES = ['brick', 'door', 'fence', 'gate', 'window', 'bed', 'chest', 'torch', 'candle', 'candle2', 'oilbag', 'lamp', 'stove', 'fan', 'sling', 'grind', 'regrind', 'crush',
     'lining', 'pants', 'vest', 'cap', 'shoes', 'pouch', 'hemp', 'hat', 'scarecrow', 'med', 'bridge', 'raft', 'net', 'rod', 'mendnet', 'plank', 'oar', 'sail', 'ship'];
    
-  const DEMO_NOT = ['鐵', '鐵礦', '鎢礦', '鎢鋼', '精煤', '燧石', '埴', '陶釜', '陶甑', '瓦', '甓', '甕', '缸', '陶盆', '盆景', '玻璃瓶', '海水瓶', '淡水瓶', '果酒', '釜', '甑', '鼎', '丹', '柘葉', '蠶', '繭', '絲', '絲衣', '茶芽', '茶', '茶湯', '琴', '箔', '匾', '符紙', '火蝕', "", "", '棗', '大鉤', '中漁網', '大漁網', "", '虎首骨', '豹首骨', '狼首骨', '稷粥', '豆羹', '豉', '黍酒', '稻飯', '黍糕', '麥餅', '魚羹', '粽', '月餅', '鐵甲', '鐵盔', '鐵靴', '鎢鋼甲', '鎢鋼盔', '鎢鋼靴', '鋼刀', '鋼鎬', '鋼鋤', '鋼劍', '鋼斧', '鋼戈', '鎢鋼刀', '鎢鋼鎬', '鎢鋼鋤', '鎢鋼劍', '鎢鋼斧', '鎢鋼戈', '窯', '屏', '案', '几', '台', '階', '阱', '漁', '罟', '罾', "", "", "", "", "", "", "", "", "", "", "", "", "", ""];    
+  const DEMO_NOT = ['寸', '鐵', '鐵礦', '鎢礦', '鎢鋼', '精煤', '燧石', '埴', '陶釜', '陶甑', '瓦', '甓', '甕', '缸', '陶盆', '盆景', '玻璃瓶', '海水瓶', '淡水瓶', '果酒', '釜', '甑', '鼎', '丹', '柘葉', '蠶', '繭', '絲', '絲衣', '茶芽', '茶', '茶湯', '琴', '箔', '匾', '符紙', '火蝕', "", "", '棗', '大鉤', '中漁網', '大漁網', "", '虎首骨', '豹首骨', '狼首骨', '稷粥', '豆羹', '豉', '黍酒', '稻飯', '黍糕', '麥餅', '魚羹', '粽', '月餅', '鐵甲', '鐵盔', '鐵靴', '鎢鋼甲', '鎢鋼盔', '鎢鋼靴', '鋼刀', '鋼鎬', '鋼鋤', '鋼劍', '鋼斧', '鋼戈', '鎢鋼刀', '鎢鋼鎬', '鎢鋼鋤', '鎢鋼劍', '鎢鋼斧', '鎢鋼戈', '窯', '屏', '案', '几', '台', '階', '阱', '漁', '罟', '罾', "", "", "", "", "", "", "", "", "", "", "", "", "", ""];    
   const demoCache = {};
   function demoIsle(seed) {
     if (demoCache[seed]) return demoCache[seed];
@@ -6263,6 +6267,7 @@ window.XIEYI_SD_BG = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAY
     "洞": "",
     "井": "井戸に水がある。",
     "字": "字民「字」。《説文》：「字は、乳なり。子の宀の下に在るに従ふ、子は亦た声。」偏旁の「子」を村の家に置き、屋根の下に子ができれば、それが字だ。彼は村の家に住み、一日に一つ穀物を食べ、村の田の面倒を見てくれる。向いて E で話すと、ほかにどの字が書けるかを教えてくれる。敵ではなく、打てない。",
+    "守": "字民「守」。《説文》：「守は、官を守るなり。宀に従ひ寸に従ふ。寺府の事なる者なり。寸に従ふ。寸は、法度なり。」偏旁の「寸」を村の家に置き、屋根の下に法度ができれば守になる。村の家に住み、一日に穀物を一人前食べる。夜、魄が村に近づくとまず声をあげて知らせ、村の家を守って、魄を防げる家の広さを一割広げる。向き合って E で話す。敵ではなく、打てない。",
     "": "",
     "雀": "雀は、人に依る小鳥なり（《説文》）。人を見ると飛び立ち、捕まえられない。パチンコなら当たるが、素早くよけるので狙っても二割五分しか当たらない。当たれば驚いて飛び去り三十秒は田に降りず、二発で死ぬ。雀のさえずりを聞くと心が和む。穂が出たり実ったりした田に案山子がいなければ、降りてきてついばむ。寒露の次候「雀大水に入りて蛤と為る」から立春までは少なく、田もついばまない。",
     "魚": "泳ぐ魚。生で食べると体を壊すが、焼けばうまい。",
@@ -6387,6 +6392,7 @@ window.XIEYI_SD_BG = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAY
     "錦囊": "麻布三と綿二で織った錦の袋。選んで V で使う：袋が永久に二マス、道具欄が一マス増える。最大八つ（使ったものと袋にあるものを合わせて八つになれば、もう織れない）。",
     "龜甲": "亀甲。選んで V で焼いて占う：四分の一の確率で吉と出て、五日のあいだ魄が来ない。凶なら甲羅は割れて役に立たない。",
     "子": "偏旁の「子」。晴れた夜に月が出たとき、村の井戸の水からすくい上げたもの：井戸に水あり、水に月あり、月に字あり。《説文》：「字は、乳なり。子の宀の下に在るに従ふ、子は亦た声。」持って村（井戸から二十マス以内）の家の中に立ち F を押せば、屋根の下に子ができて「字」が書ける。",
+    "寸": "偏旁の「寸」。夜、村の門の鴨居から写し取ったもの。《説文》：「寸は、十分なり。人の手の卻くこと一寸にして動衇あり、之を寸口と謂ふ。又に従ひ一に従ふ。」守の字のもとにはまた「寸は、法度なり。」とある。持って村（井戸から二十マス以内）の家の中に立ち F を押せば、屋根の下に寸ができて「守」と書ける。",
     "": "",
     "": "",
     "": "",
@@ -6560,7 +6566,7 @@ window.XIEYI_SD_BG = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAY
   for (const k in G.POT) { const v = T97.pot[G.POT[k].verb]; if (v) G.POT[k].jaVerb = v; }
   for (const k in G.KILN) if (T97.kiln[k]) G.KILN[k].jaNote = T97.kiln[k];
   G.CRAFT_CATS_JA = ["すべて", "住まい", "道具", "", "衣甲", "灯火", "漁と船", "食と薬", "材料"];    
-  Object.assign(G.JA_TEXT, { boss: {"": {"line": "", "trophy": "の牙", "trophyText": "", "enter": ""}, "": {"line": "", "trophy": "の骨", "trophyText": "", "enter": ""}, "": {"line": "", "trophy": "朱い髪ひと房", "trophyText": "", "enter": ""}, "": {"line": "", "trophy": "の羽", "trophyText": "", "enter": ""}}, token: {"": {"look": "", "fail": "", "lost": "鉄もタングステン鋼もみな溶けてしまった", "hard": "溶けてだめになる"}, "": {"look": "", "fail": "", "lost": "精炭も火蝕もみな燃えてしまった", "hard": "燃えてだめになる"}}, writ: {"休": {"sw": "息み止まるなり。人の木に依るに従ふ", "how": "あなた（人）が木にもたれて数秒じっと立っている", "does": "力の戻りが倍になり、愜意も少しずつ戻る", "ask": "人が木にもたれてしばらく立てば「<span data-han>休</span>」、やすむ。"}, "明": {"sw": "照らすなり。月に従ひ囧に従ふ", "note": "《説文》は「朙」の字のもとに収め、また「明は古文の朙、日に従ふ」と言う。囧は《説文》に「窓牖の麗廔として闓明なるなり。象形。」とあり、つまり窓のこと。", "how": "月の出た晴れた夜に、窓のある家にいる", "does": "その夜その家は灯なしとみなされず（近くに魄がいても愜意が減らない）、眠るときの窓の効き目が倍になる", "ask": "月の出た晴れた夜、窓のある家は「<span data-han>明</span>」、あかるくなる。"}, "囷": {"sw": "廩の圜なる者なり。禾の囗中に在るに従ふ。圜なるを之れ囷と謂ひ、方なるを之れ京と謂ふ", "how": "籬で一周囲って屋根をかけず、中に甕を一つ置いて、甕に穀物を入れる", "does": "その甕の穀物は古くならない：新穀はずっと新穀のまま、古米にもならない", "ask": "禾が囗の中にあれば「<span data-han>囷</span>」：籬で一周囲って屋根をかけず、穀物を入れた甕を一つ置く。"}, "字": {"sw": "乳むなり。子の宀の下に在るに従ふ、子は亦た声", "how": "偏旁の「<span data-han>子</span>」を村の家（<span data-han>宀</span>、《説文》に「交覆せる深屋なり。」）に置く", "does": "最初の字民が字典から歩み出る", "ask": ""}} });
+  Object.assign(G.JA_TEXT, { boss: {"": {"line": "", "trophy": "の牙", "trophyText": "", "enter": ""}, "": {"line": "", "trophy": "の骨", "trophyText": "", "enter": ""}, "": {"line": "", "trophy": "朱い髪ひと房", "trophyText": "", "enter": ""}, "": {"line": "", "trophy": "の羽", "trophyText": "", "enter": ""}}, token: {"": {"look": "", "fail": "", "lost": "鉄もタングステン鋼もみな溶けてしまった", "hard": "溶けてだめになる"}, "": {"look": "", "fail": "", "lost": "精炭も火蝕もみな燃えてしまった", "hard": "燃えてだめになる"}}, writ: {"休": {"sw": "息み止まるなり。人の木に依るに従ふ", "how": "あなた（人）が木にもたれて数秒じっと立っている", "does": "力の戻りが倍になり、愜意も少しずつ戻る", "ask": "人が木にもたれてしばらく立てば「<span data-han>休</span>」、やすむ。"}, "明": {"sw": "照らすなり。月に従ひ囧に従ふ", "note": "《説文》は「朙」の字のもとに収め、また「明は古文の朙、日に従ふ」と言う。囧は《説文》に「窓牖の麗廔として闓明なるなり。象形。」とあり、つまり窓のこと。", "how": "月の出た晴れた夜に、窓のある家にいる", "does": "その夜その家は灯なしとみなされず（近くに魄がいても愜意が減らない）、眠るときの窓の効き目が倍になる", "ask": "月の出た晴れた夜、窓のある家は「<span data-han>明</span>」、あかるくなる。"}, "囷": {"sw": "廩の圜なる者なり。禾の囗中に在るに従ふ。圜なるを之れ囷と謂ひ、方なるを之れ京と謂ふ", "how": "籬で一周囲って屋根をかけず、中に甕を一つ置いて、甕に穀物を入れる", "does": "その甕の穀物は古くならない：新穀はずっと新穀のまま、古米にもならない", "ask": "禾が囗の中にあれば「<span data-han>囷</span>」：籬で一周囲って屋根をかけず、穀物を入れた甕を一つ置く。"}, "字": {"sw": "乳むなり。子の宀の下に在るに従ふ、子は亦た声", "how": "偏旁の「<span data-han>子</span>」を村の家（<span data-han>宀</span>、《説文》に「交覆せる深屋なり。」）に置く", "does": "最初の字民が字典から歩み出る", "ask": ""}, "守": {"sw": "官を守るなり。宀に従ひ寸に従ふ。寺府の事なる者なり。寸に従ふ。寸は、法度なり", "how": "偏旁の「<span data-han>寸</span>」を村の家（<span data-han>宀</span>）に置く", "does": "二人目の字民が字典から歩み出る：夜、魄が村に近づくとまず声をあげ、村の家は魄を防げる広さが一割広がる", "ask": "村の門の鴨居に一マス空いたところがある。夜に見に行ってごらん。"}} });
   G.JA_DATA = { DB_JA, ITEM_JA, NOTE_JA };
 })();
 
@@ -8187,7 +8193,7 @@ window.STARS = {"n":5142,"base":5044,"data":"SAZoOQszREI1DhxCmB2bRyeunF8peyh5xpC
       return size;
     }
      
-    sheltered(x, y, type) { const lim = this.roomLimitFor(type); return lim > 0 && this.roomSize(x, y) <= lim; }
+    sheltered(x, y, type) { const lim = this.roomLimitFor(type, x, y); return lim > 0 && this.roomSize(x, y) <= lim; }    
      
     rainLamps() {
       if (this.lampSafe) return;    
@@ -8661,7 +8667,7 @@ window.STARS = {"n":5142,"base":5044,"data":"SAZoOQszREI1DhxCmB2bRyeunF8peyh5xpC
     canStand(type, x, y, night) {
       { const R = G.WORLD_R; if (x < -R || y < -R || x >= R || y >= R) return false; }    
       const ch = this.world.get(x, y), d = DB[ch];
-      if (type === '字') return d.walk > 0 && !d.gate && !d.bog && d.kind !== 'water';    
+      if (type === '字' || type === '守') return d.walk > 0 && !d.gate && !d.bog && d.kind !== 'water';    
       if (this.world.sheltered(x, y, type)) return false;                   
       if (type === '魄') return d.kind !== 'fire';
       if (type === '雀' || type === "" || type === '鷹' || type === "" || type === "") return d.kind !== 'fire';
@@ -9429,7 +9435,7 @@ window.STARS = {"n":5142,"base":5044,"data":"SAZoOQszREI1DhxCmB2bRyeunF8peyh5xpC
             else e.moveT = 0.8 + Math.random();
             if (g.catSettle && w.cropNear(e.x, e.y, 3) && !w.catNear(e.x, e.y)) g.catSettle(e);
           }
-        } else if (e.type === '字') {    
+        } else if (e.type === '字' || e.type === '守') {    
           e.moveT = 1.5 + Math.random() * 2.5;
           const r = w.houseRoom(e.x, e.y);
           if (r && Math.random() < 0.6) { const opts = [[1, 0], [-1, 0], [0, 1], [0, -1]].map(([a, b]) => [e.x + a, e.y + b]).filter(([a, b]) => r.cells.indexOf(U.key(a, b)) >= 0 && !this.at(a, b) && !(a === p.x && b === p.y)); if (opts.length) { const [nx, ny] = opts[Math.floor(Math.random() * opts.length)]; e.x = nx; e.y = ny; } }
@@ -9596,6 +9602,7 @@ window.STARS = {"n":5142,"base":5044,"data":"SAZoOQszREI1DhxCmB2bRyeunF8peyh5xpC
   SFX.fuse = function () { this.play((c, o, t) => { tone(c, o, t, 784, 0.7, 0.18, 'sine'); tone(c, o, t + 0.02, 1175, 0.9, 0.08, 'sine'); tone(c, o, t, 392, 0.5, 0.06, 'triangle'); }); };
   SFX.learn = function () { this.play((c, o, t) => { [523, 659, 784].forEach((f, i) => tone(c, o, t + i * 0.09, f, 0.35, 0.12, 'triangle')); }); };
   SFX.fail = function () { this.play((c, o, t) => { tone(c, o, t, 140, 0.18, 0.2, 'sine', 55); swoosh(c, o, t, 900, 200, 0.15, 0.15); }); };
+  SFX.watch = function () { this.play((c, o, t) => { [0, 0.2, 0.62].forEach((dt) => { tone(c, o, t + dt, 820, 0.09, 0.2, 'square', 610); tone(c, o, t + dt, 410, 0.12, 0.1, 'triangle'); }); }); };    
    
   SFX.weiThud = function () { this.play((c, o, t) => { tone(c, o, t, 72, 1.2, 0.42, 'sine', 30); tone(c, o, t, 118, 0.45, 0.16, 'triangle', 52); swoosh(c, o, t, 420, 90, 0.95, 0.5); swoosh(c, o, t + 0.04, 1700, 320, 0.4, 0.12); }); };
   SFX.weiRope = function (dur) { const d = dur || 2.2; this.play((c, o, t) => { for (let i = 0; i < 8; i++) swoosh(c, o, t + i * d / 8 + Math.random() * 0.07, 800 + Math.random() * 600, 260 + Math.random() * 160, d / 4, 0.08); tone(c, o, t, 92, d, 0.04, 'triangle', 68); }); };
@@ -14049,7 +14056,7 @@ window.HELP_GIST = {
   const newGid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
    
    
-  const GAME_VER = 'v0.9.192';    
+  const GAME_VER = 'v0.9.198';    
    
   const SAVE_V = 6, saveV = (s) => s.v === 5 || s.v === 6;
    
@@ -14135,6 +14142,8 @@ window.HELP_GIST = {
   const ZI_WAIT = 10;    
   const WEI_TOASTS_MAX = 16;    
   const SLIP_MAX = 4, MEET_MS = 6500, MARK_HUD_MS = 500;
+  const EVLOG_MAX = 8, TINY_SIDE = 375;    
+  const MARK_CLASH = 1500, MARK_NARROW = [0.82, 0.68, 0.56], MARK_MIN_W = 200, MARK_TXT = ['#achpops', '#toasts', '#tut'], MARK_MID = ['#tp-btns', '#vitals*', '#wornwrap', '#btn-next', '#toolbar', '#bagbar'], MARK_OVER = ['#tp-stick', '#tp-btns', '#tp-more'], SLIP_OVER_MAX = 5;    
   const MARK_BOX = ['talk', 'warn', 'seaask', 'fogask', 'takeask', 'read', 'namebox', 'bossask', 'toss'];    
   let markBoxObs = null;    
   const TALK_PER_PAGE = 2, TALK_PAGE_W = 170;    
@@ -14207,9 +14216,10 @@ window.HELP_GIST = {
       '<p>Carry a <b>pot</b> (two iron) and a <b>steamer</b> (one iron, two bamboo), and a blazing stove gets an extra column: boil porridge and stew, steam rice and cakes. Each dish of the five grains gives a small <b>meal</b> buff, and you have one meal at a time.</p><p>Eat it with meat, fish, fruit or fermented beans within a double-hour and it counts as <b>harmony</b>: that meal lasts half again as long.</p><p>All of this is in the <b>Almanac</b> at the top right (<kbd>K</kbd>), to look up any time; The Way to Survive has it too.</p>']
   ] };
   const CLAY_P = 0.3, CLAY_BOG_P = 0.5, JAR_SLOTS = 12;
-  const ACH_SCAN = 2, ACH_POP_MS = 5000, ACH_FISH = ['何羅魚', '鰼鰼魚', '冉遺魚', '鯥', '赤鱬', '文鰩魚', '陵魚'];    
+  const ACH_SCAN = 2, ACH_POP_MS = 5000, ACH_WAIT_MS = 10000, ACH_FISH = ['何羅魚', '鰼鰼魚', '冉遺魚', '鯥', '赤鱬', '文鰩魚', '陵魚'];    
    
    
+  const SHOU_ROOM = 1.1, SHOU_EDGE = 8, SHOU_GAP = 60;    
   const CUN_R = 20, XIU_T = 3, XIU_STA = 2, XIU_SAN = 0.1, XIU_TREES = '木林柘', MOON_ALT = 0.05, MOON_ILLUM = 0.2, ZI_LEAVE = 3, ZI_GROW = 0.1, ZI_RAIN = 6, ZI_RAIN_FX = 14, ZI_NEAR = 40;
   const ZI_GRAINS = ['稻', '黍', '稷', '麥', '菽'];
   const WRIT = {    
@@ -14220,7 +14230,9 @@ window.HELP_GIST = {
     '囷': { sw: '廩之圜者。从禾在囗中。圜謂之囷，方謂之京。', how: '籬圍一圈、不加頂，裡面擺一口甕，甕裡裝穀', does: '那甕裡的穀不再變老：新穀一直是新穀，也不會放成陳穀', ask: '禾在囗中是「囷」：籬圍一圈不加頂，擺一口裝穀的甕。',
       enSw: 'A round granary. From grain inside an enclosure. Round ones are called qun, square ones jing.', enHow: 'you ring a storage jar of grain with fence and leave it unroofed', enDoes: 'the grain in that jar no longer ages: new grain stays new and never turns old', enAsk: 'Grain inside an enclosure is <span data-han>囷</span>: ring a storage jar of grain with fence and leave it unroofed.' },
     '字': { sw: '乳也。从子在宀下，子亦聲。', how: '把偏旁「子」擺進村裡的一間屋（宀，《說文》：「交覆深屋也。」）', does: '第一個字民走出字典', ask: '',
-      enSw: 'To nurture. From a child under a roof; the child also gives the sound.', enHow: 'you set the radical <span data-han>子</span> (child) inside a house in the village (<span data-han>宀</span>, a roof; Shuowen: <span data-han>「交覆深屋也。」</span>, “a deep house, roofed over”)', enDoes: 'the first of the Zi folk walks out of the dictionary', enAsk: '' }
+      enSw: 'To nurture. From a child under a roof; the child also gives the sound.', enHow: 'you set the radical <span data-han>子</span> (child) inside a house in the village (<span data-han>宀</span>, a roof; Shuowen: <span data-han>「交覆深屋也。」</span>, “a deep house, roofed over”)', enDoes: 'the first of the Zi folk walks out of the dictionary', enAsk: '' },
+    '守': { sw: '守官也。从宀从寸。寺府之事者。从寸。寸，法度也。', how: '把偏旁「寸」擺進村裡的一間屋（宀）', does: '第二個字民走出字典：夜裡魄走近村子，他先喊一聲；村裡的屋子擋魄寬一成', ask: '村門的門楣上空著一格，夜裡去看看。',    
+      enSw: 'To keep one’s office. From a roof and <span data-han>寸</span>: the roof, for it is the business of courts and offices; <span data-han>寸</span>, for <span data-han>寸</span> is the rule.', enHow: 'you set the radical <span data-han>寸</span> inside a house in the village (<span data-han>宀</span>, a roof)', enDoes: 'the second of the Zi folk walks out of the dictionary: at night he calls out when a wraith comes near the village, and a village house holds wraiths off even a tenth larger', enAsk: 'One space on the village door’s lintel is blank; look at it at night.' }
   };
    
    
@@ -14645,7 +14657,7 @@ window.HELP_GIST = {
       if (G.GEN >= 5) this.ents.seaP = 1.35 / 160;
       if (SERVER.demo) this.ents.seaP = 0;    
       this.world.playerLit = () => this.hasLight();    
-      this.world.roomLimitFor = (type) => type === '魄' ? this.diff.ghostRoom : this.diff.room;    
+      this.world.roomLimitFor = (type, x, y) => type === '魄' ? this.ghostLimit(x, y) : this.diff.room;    
       this.world.rainLampP = this.diff.lampP; this.world.lampSafe = !!this.diff.lampSafe; this.ents.peace = !!this.diff.beastPeace; this.ents.miniSpd = this.diff.miniSpd || 1;    
       this.ents.bigHp = (b) => this.bigHp(b);    
       this.world.oreBlocked = (x, y) => (this.player.x === x && this.player.y === y) || !!this.ents.at(x, y);    
@@ -15072,7 +15084,7 @@ window.HELP_GIST = {
         if (E.list.indexOf(o) < 0) continue;
         if (E.rectDist(o, x, y) > 1 || w.smallHouse(o.x, o.y)) continue;    
         if (o.type === '魄') { E.remove(o); ghosts++; this.fx.push({ type: 'write', x: o.x, y: o.y, ch: '滅', color: G.INK.azure, t: 0, dur: 0.7 }); continue; }
-        if (GODS4.indexOf(o.type) >= 0 || o.type === "" || o.type === "" || o.type === '字') continue;    
+        if (GODS4.indexOf(o.type) >= 0 || o.type === "" || o.type === "" || o.type === '字' || o.type === '守') continue;    
         const tier = Math.min(...E.cellsOf(o).map(([cx, cy]) => boltTier(cx - x, cy - y)).filter(t => t >= 0).concat([2]));    
         const tough = !!o.shade || !!this.bossGlyph(o.type) || MINI_TYPES.indexOf(o.type) >= 0;
         o.hp = U.r4(o.hp - BOLT_DMG * BOLT_TIER[tier]);
@@ -17141,7 +17153,7 @@ window.HELP_GIST = {
     hudRects() {    
       const out = [];
       for (const q of ['#seal', '#vitals', '#wornwrap', '#status', '#mapwrap', '#soulring', '#topright .hudbtns', '#btn-next', '#bottom', '#totemswitch', '#sd-dock', '#sd-save']) for (const e of document.querySelectorAll(q)) {
-        if (!e.getClientRects().length || e.closest('.hidden')) continue; const r = viewRect(e); if (r.width > 0 && r.height > 0) out.push({ l: r.left, t: r.top, r: r.right, b: r.bottom });
+        if (!e.getClientRects().length || e.closest('.hidden')) continue; const r = viewRect(e); if (r.width > 0 && r.height > 0) out.push({ l: r.left, t: r.top, r: r.right, b: r.bottom, sel: q });
       }
       return out;
     }
@@ -18712,7 +18724,7 @@ window.HELP_GIST = {
       if (!this.canAct()) return; const t = this.facing(), e = this.ents.at(t.x, t.y);
       if (!e) { this.message(tr('面前沒有能捉的。面向水裡的魚按 = 捉。', 'Nothing in front of you to catch. Face a fish in the water and press = to catch it.', '正面に捕まえられるものがない。水の中の魚に向いて = で捕まえる。')); return; }
       if (e.type === '魚') { this.catchFish(e); return; }
-      if (e.type === '字') { this.message(tr('他是字民，不是獵物。面向他按 E 說話。', 'He is one of the Zi folk, not prey. Face him and press E to talk.', '彼は字民で、獲物ではない。向いて E で話そう。')); return; }    
+      if (e.type === '字' || e.type === '守') { this.message(tr('他是字民，不是獵物。面向他按 E 說話。', 'He is one of the Zi folk, not prey. Face him and press E to talk.', '彼は字民で、獲物ではない。向いて E で話そう。')); return; }    
       this.message(tr('「' + this.beastName(e) + '」捉不住。' + (e.type === '魄' ? '魄無形，用光。' : '要打按 E。'), EN.cap(tn(this.beastName(e))) + ' can’t be caught. ' + (e.type === '魄' ? 'Wraiths are formless; use light.' : 'Press E to attack.'), '「' + tn(this.beastName(e)) + '」は捕まえられない。' + (e.type === '魄' ? '魄は形がない。光を使おう。' : '戦うなら E。')));
     }
     pressFeed() {     
@@ -18793,6 +18805,8 @@ window.HELP_GIST = {
       if (jx && (!e || e === jx)) { this.talkJiao(jx); return; }
       const zm = this.ents.list.find(o => o.type === '字' && U.cheb(o.x, o.y, p.x, p.y) <= 2);
       if (zm && (e === zm || (!e && this.idleTile(t.x, t.y)))) { this.talkZi(zm); return; }    
+      const sm = this.ents.list.find(o => o.type === '守' && U.cheb(o.x, o.y, p.x, p.y) <= 2);
+      if (sm && (e === sm || (!e && this.idleTile(t.x, t.y)))) { this.talkShou(sm); return; }    
       const xw = this.ents.list.find(o => o.type === "" && U.cheb(o.x, o.y, p.x, p.y) <= 2);
       if (xw && (!e || e === xw)) { this.askTortoise(); return; }    
       if (this.heldTool() === '鎚') {
@@ -18967,7 +18981,7 @@ window.HELP_GIST = {
      
     attack(e, at) {
       if (e.type === "") { this.jiaoHurt(e); return; }    
-      if (e.type === '字') { this.message(tr('那是字民，打不得。', 'That’s one of the Zi folk; you can’t strike him.', 'あれは字民だ。打てない。')); return; }    
+      if (e.type === '字' || e.type === '守') { this.message(tr('那是字民，打不得。', 'That’s one of the Zi folk; you can’t strike him.', 'あれは字民だ。打てない。')); return; }    
       if (e.tame) { this.message(tr('那是你的' + this.beastName(e) + '，下不了手。', 'That’s your ' + tn(this.beastName(e)) + '; you can’t bring yourself to strike it.', 'あれはあなたの' + tn(this.beastName(e)) + 'だ。手が出せない。')); return; }    
       const p = this.player, tool = this.heldTool(), base = U.r4(this.heldDmg() * (tool === '斧' ? AXE_K : 1));
       if (!base) { this.message(tr('徒手打不了「' + this.beastName(e) + '」。石子磨石可成刀、劍，放進具欄。', 'You can’t fight ' + this.theBeast(e) + ' bare-handed. Grind pebbles on stone into a saber or a sword and put it in your tool slots.', '素手では「' + tn(this.beastName(e)) + '」と戦えない。小石で石を研げば刀や剣になる。道具欄に入れよう。')); return; }
@@ -19288,6 +19302,7 @@ window.HELP_GIST = {
       if (ent && ent.type === '鷹' && name === '魚') { this.feedEagle(ent); return; }
       if (ent && ent.type === '狸' && name === '魚') { this.feedCat(ent); return; }    
       if (name === '子') { this.placeZi(); return; }    
+      if (name === '寸') { this.placeShou(); return; }    
       if (it.seed) { this.sow(t, it.seed); return; }    
       if (name === '灰' && (base === '田' || bd.crop)) { this.ashField(t); return; }    
       if (name === '阱') { this.digTrap(t); return; }    
@@ -20246,10 +20261,23 @@ window.HELP_GIST = {
       const p = this.player, w = this.world, c = this.cun();
       const ming = this.mingOn(); if (ming && !this.mingNow) this.ziWrote('明'); this.mingNow = ming;
       if (!(c.wrote && c.wrote['囷'])) { for (const [k] of w.chests) { const [x, y] = U.unkey(k); if (U.cheb(x, y, p.x, p.y) <= 6 && this.qunAt(x, y) && this.qunGrain(x, y)) { this.ziWrote('囷', x, y); break; } } }
-      const m = c.min; if (!m) return;
-      const e = this.ents.list.find(o => o.type === '字');
-      if (e) { m.x = e.x; m.y = e.y; }
-      else if (U.cheb(m.x, m.y, p.x, p.y) <= ZI_NEAR && !(m.x === p.x && m.y === p.y)) this.ents.add('字', m.x, m.y, { moveT: 2 });
+      for (const [type, m] of [['字', c.min], ['守', c.shou]]) {    
+        if (!m) continue;
+        const e = this.ents.list.find(o => o.type === type);
+        if (e) { m.x = e.x; m.y = e.y; }
+        else if (U.cheb(m.x, m.y, p.x, p.y) <= ZI_NEAR && !(m.x === p.x && m.y === p.y)) this.ents.add(type, m.x, m.y, { moveT: 2 });
+      }
+      if (c.shou) this.shouWatch();
+    }
+     
+    shouWatch() {
+      const p = this.player, well = this.cunWell(); if (!well || p.dead || U.dist(p.x, p.y, well.x, well.y) > ZI_NEAR) return;
+      const now = this.world.time; if (this.shouAt !== undefined && now - this.shouAt < SHOU_GAP && now >= this.shouAt) return;
+      const g = this.ents.list.find(o => o.type === '魄' && !o.shade && !o.shouSaw && U.dist(o.x, o.y, well.x, well.y) <= CUN_R + SHOU_EDGE); if (!g) return;
+      g.shouSaw = true; this.shouAt = now;
+      const dir = this.dirName(g.x - well.x, g.y - well.y), gr = this.diff.ghostRoom || 0;
+      try { SFX.watch(); } catch (e) {   }
+      this.toast(tr("", "", ""), tr("" + dir + "" + (gr > 0 ? "" : ""), "" + dir + "" + (gr > 0 ? "" : ""), "" + dir + "" + (gr > 0 ? "" : "")), 6000, { k: 'event', at: { x: g.x, y: g.y } });
     }
      
     cunWellRead() {
@@ -20287,25 +20315,88 @@ window.HELP_GIST = {
     talkZi(e) {
       const c = this.cun(), m = c.min || {}, d = this.day();
       const paras = [tr('「我是字。」他說。「《說文》說我：乳也，从子在宀下。屋頂底下養著一個孩子，就是我。」', '“I am Zi, <span data-han>字</span>,” he says. “The Shuowen says of me: 「乳也，从子在宀下」 — to nurture; a child (<span data-han>子</span>) under a roof (<span data-han>宀</span>). A child raised beneath a roof: that is me.”', '「わたしは字だ」と彼は言う。「《説文》はわたしをこう言う：乳なり、子の宀の下に在るに従ふ。屋根の下で子を育てている、それがわたしだ。」')];
-      if (d - (m.fed !== undefined ? m.fed : d) >= 1) paras.push(tr('他摸摸肚子：「村裡的甕、櫃空了。我一天吃一份穀，連著餓上' + CAL.cn(ZI_LEAVE) + '天，我就回字典去了。」', 'He rubs his belly. “The village jars and chests are empty. I eat one portion of grain a day; if I go hungry ' + ZI_LEAVE + ' days in a row, I go back to the dictionary.”', '彼はおなかをさする：「村の甕も櫃も空っぽだ。一日に穀物を一つ食べる。' + ZI_LEAVE + '日続けて食べられなければ、字典へ帰る。」'));
-      if (d - (m.roof !== undefined ? m.roof : d) >= 1) paras.push(tr('他抬頭看看：「我得有間屋子住，四面圍起來的那種，在村裡。」', 'He looks up. “I need a house to live in, the kind closed in on all four sides, here in the village.”', '彼は見上げる：「住む家が要る。四方を囲った、村の中の家が。」'));
+      paras.push(...this.ziNeeds(m));    
       const todo = ['休', '明', '囷'].filter(k => !(c.wrote && c.wrote[k]));
       paras.push(tr(todo.length ? '「字典裡的字，有些你已經寫得出來。」他說。「' + todo.map(k => WRIT[k].ask).join('') + '」' : '「休、明、囷，你都會寫了。別的字還在字典裡，偏旁散在紙上。」', todo.length ? '“Some of the characters in the dictionary you can already write,” he says. “' + todo.map(k => this.ziAskEn(k)).join(' ') + '”' : '“You can write <span data-han>休</span>, <span data-han>明</span> and <span data-han>囷</span> now. The other characters are still in the dictionary, their radicals scattered over the paper.”', todo.length ? '「字典の字のなかには、もう書けるものもある」と彼は言う。「' + todo.map(k => this.ziAskEn(k)).join('') + '」' : '「<span data-han>休</span>、<span data-han>明</span>、<span data-han>囷</span>、どれも書けるようになったね。ほかの字はまだ字典の中、偏旁は紙のあちこちに散らばっている」'));
       paras.push(tr('<span class="dim">他照看村裡（井邊' + CAL.cn(CUN_R) + '格內）的田：吃得飽的日子，田裡的苗長得快一成（麥照節氣熟，不在此列）。</span>', '<span class="dim">He tends the village fields (within ' + CUN_R + ' tiles of the well): on days he eats his fill, the crops there grow 10% faster (wheat ripens by the solar terms and is not affected).</span>', '<span class="dim">彼は村（井戸から' + CUN_R + 'マス以内）の田の面倒を見る：腹が満ちている日は、田の苗の育ちが一割速い（麦は節気どおりに実るので含まない）。</span>'));
+      if (!c.shou && !this.demo()) paras.push(tr('「村門的門楣上空著一格。夜裡去看看。」', '“One space on the village door’s lintel is blank. Go and look at it at night.”', '「村の門の鴨居に一マス空いたところがある。夜に見に行ってごらん。」'));    
       this.talk(tr('字民「字」', 'Zi of the Zi folk', '字民「字」'), paras, [{ label: tr('好', 'All right', 'わかった') }], { who: e });
     }
     cunDoor(t) {    
       const c = this.cun(), todo = (this.demo() ? ['休', '明'] : ['休', '明', '囷']).filter(k => !(c.wrote && c.wrote[k]));    
       const paras = [this.roadLine(t), tr('門楣上刻著幾行小字：', 'A few lines of small characters are carved on the lintel:', '門の上の横木に、小さな字が数行刻まれている：')];    
       if (!c.min) paras.push(tr('「子在宀下，是為字。井裡有水，水裡有月——晴夜月亮出來時，到井邊看看。」', '“A child (<span data-han>子</span>) under a roof (<span data-han>宀</span>) makes <span data-han>字</span>. In the well there is water, and in the water the moon: on a clear night when the moon is out, go and look into the well.”', '「子、宀の下に在り、是れ字と為す。井戸に水あり、水に月あり——晴れた夜に月が出たら、井戸のほとりへ見に来よ。」'));
-      else paras.push(tr('「字已經在村裡了。別的字還在字典裡。」', '“Zi is already in the village. The other characters are still in the dictionary.”', '「字はもう村にいる。ほかの字はまだ字典の中だ。」'));
+      else if (!c.shou) paras.push(tr('「字已經在村裡了。別的字還在字典裡。」', '“Zi is already in the village. The other characters are still in the dictionary.”', '「字はもう村にいる。ほかの字はまだ字典の中だ。」'));
+      else paras.push(tr('「字、守都在村裡了。別的字還在字典裡。」', '“Zi and Shou are both in the village. The other characters are still in the dictionary.”', '「字も守ももう村にいる。ほかの字はまだ字典の中だ。」'));
+      if (c.min && !c.shou && !this.demo()) paras.push(this.cunDoorCun());    
       if (todo.length) paras.push(tr('「' + todo.map(k => WRIT[k].ask).join('') + '」', '“' + todo.map(k => this.ziAskEn(k)).join(' ') + '”', '「' + todo.map(k => this.ziAskEn(k)).join('') + '」'));
       this.talk(tr('村門', 'Village door', '村の門'), paras, [{ label: tr('知道了', 'Understood', 'わかった') }, { label: tr('拆下這扇門', 'Take down this door', 'この扉を取り外す'), fn: () => this.askTake(t, '門', () => this.confirmed(() => this.pressGather(false))) }], { obj: t });
     }
      
+    cunDoorCun() {
+      const c = this.cun();
+      if (this.count('寸') > 0) return tr("", "", "");
+      if (this.darkness() <= 0.5) return tr("", "", "");
+      if (c.cunNight === this.nightNo()) return tr("", "", "");
+      if (this.addItem('寸', 1) !== 0) return tr("", "", "");
+      c.cun = (c.cun || 0) + 1; c.cunNight = this.nightNo(); try { SFX.learn(); } catch (e) {   }
+      return tr("",
+        "",
+        "");
+    }
+     
+    placeShou() {
+      const p = this.player, w = this.world, c = this.cun();
+      if (c.shou) { this.message(tr("", "", "")); return; }
+      if (!w.houseRoom(p.x, p.y)) { this.message(tr("", "", "")); return; }
+      if (!this.inCun(p.x, p.y)) { this.message(tr("", "", "")); return; }
+      this.removeItem('寸', 1); this.shouBorn(p.x, p.y);
+    }
+    shouBorn(x, y) {
+      const c = this.cun(), w = this.world, p = this.player, r = w.houseRoom(x, y), d = this.day();
+      const cells = (r ? r.cells : []).map(k => U.unkey(k)).filter(([a, b]) => !(a === p.x && b === p.y) && !this.ents.at(a, b));
+      const [sx, sy] = cells.length ? cells[Math.floor(Math.random() * cells.length)] : [x, y];
+      c.shou = { x: sx, y: sy, born: d, fed: d, roof: d, day: d };
+      const e = this.ents.add('守', sx, sy, { moveT: 2 });
+      this.ziWrote('守', sx, sy);
+      this.toast(tr("", "", ""), tr("", "", ""), 9000, { k: 'event', e, seal: '守' });
+    }
+    ziNeeds(m) {    
+      const d = this.day(), out = [];
+      if (d - (m.fed !== undefined ? m.fed : d) >= 1) out.push(tr('他摸摸肚子：「村裡的甕、櫃空了。我一天吃一份穀，連著餓上' + CAL.cn(ZI_LEAVE) + '天，我就回字典去了。」', 'He rubs his belly. “The village jars and chests are empty. I eat one portion of grain a day; if I go hungry ' + ZI_LEAVE + ' days in a row, I go back to the dictionary.”', '彼はおなかをさする：「村の甕も櫃も空っぽだ。一日に穀物を一つ食べる。' + ZI_LEAVE + '日続けて食べられなければ、字典へ帰る。」'));
+      if (d - (m.roof !== undefined ? m.roof : d) >= 1) out.push(tr('他抬頭看看：「我得有間屋子住，四面圍起來的那種，在村裡。」', 'He looks up. “I need a house to live in, the kind closed in on all four sides, here in the village.”', '彼は見上げる：「住む家が要る。四方を囲った、村の中の家が。」'));
+      return out;
+    }
+    talkShou(e) {
+      const c = this.cun(), m = c.shou || {}, gr = this.diff.ghostRoom || 0;
+      const paras = [tr("", "", "")].concat(this.ziNeeds(m));
+      paras.push(gr > 0 ? tr("", "", "")
+        : tr("", "", ""));
+      paras.push(tr("" + CAL.cn(ZI_LEAVE) + "", "" + ZI_LEAVE + "", "" + ZI_LEAVE + ""));
+      this.talk(tr("", "", ""), paras, [{ label: tr('好', "", "") }], { who: e });
+    }
+     
+    ghostLimit(x, y) {
+      const g = this.diff.ghostRoom || 0, c = this.player && this.player.cun;
+      return g > 0 && c && c.shou && x !== undefined && this.cunRoom(x, y, U.r4(g * SHOU_ROOM)) ? U.r4(g * SHOU_ROOM) : g;
+    }
+    cunRoom(x, y, lim) {    
+      if (this.inCun(x, y)) return true;
+      const c = this.cunWell(), w = this.world; if (!c || U.dist(x, y, c.x, c.y) > CUN_R + lim + 1 || !(w.roomSize(x, y) <= lim)) return false;
+      const seen = new Set([U.key(x, y)]), q = [[x, y]];
+      for (let h = 0; h < q.length; h++) { const [cx, cy] = q[h]; if (this.inCun(cx, cy)) return true;
+        for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const nx = cx + dx, ny = cy + dy, k = U.key(nx, ny); if (!seen.has(k) && w.passable(nx, ny)) { seen.add(k); q.push([nx, ny]); } } }
+      return false;
+    }
+     
     cunDay() {
-      const c = this.player.cun; if (!c || !c.min) return;
-      const w = this.world, m = c.min, d = this.day(), well = this.cunWell(); if (!well) return;
+      const c = this.player.cun; if (!c || (!c.min && !c.shou)) return;
+      const well = this.cunWell(); if (!well) return;
+      if (c.min) this.cunFolkDay(c, 'min', well);    
+      if (c.shou) this.cunFolkDay(c, 'shou', well);    
+    }
+    cunFolkDay(c, key, well) {    
+      const w = this.world, m = c[key], d = this.day(), zi = key === 'min', type = zi ? '字' : '守';
       const from = m.day !== undefined ? m.day : d; m.day = d;
       for (let day = Math.max(from + 1, d - 10); day <= d; day++) {
         if (w.houseRoom(m.x, m.y) && this.inCun(m.x, m.y)) m.roof = day;
@@ -20314,13 +20405,16 @@ window.HELP_GIST = {
         for (const [k, box] of w.chests) { const [x, y] = U.unkey(k); if (U.dist(x, y, well.x, well.y) > CUN_R) continue;
           for (const s of box) { if (ZI_GRAINS.indexOf(s.n) < 0 || !(s.c > 0)) continue; const old = s.inf ? Infinity : Math.min(...this.fruitDays(s)); if (!best || old < best.old) best = { box, s, old }; } }
         if (best) { const { box, s } = best; if (!s.inf) { const ds = this.fruitDays(s); ds.sort((a, b) => a - b); if (s.c > 1) { s.c--; ds.shift(); } else box.splice(box.indexOf(s), 1); } ate = true; }
-        if (ate) { m.fed = day; for (const [k, r] of w.crops) { const [x, y] = U.unkey(k); if (U.dist(x, y, well.x, well.y) <= CUN_R) r.t = U.r4(r.t - DAY * ZI_GROW); } }
+        if (ate) { m.fed = day; if (zi) for (const [k, r] of w.crops) { const [x, y] = U.unkey(k); if (U.dist(x, y, well.x, well.y) <= CUN_R) r.t = U.r4(r.t - DAY * ZI_GROW); } }
       }
       if (d - m.fed >= ZI_LEAVE || d - m.roof >= ZI_LEAVE) {
         const why = tr(d - m.fed >= ZI_LEAVE ? '連著' + CAL.cn(ZI_LEAVE) + '天沒得吃' : '連著' + CAL.cn(ZI_LEAVE) + '天沒有屋子住', d - m.fed >= ZI_LEAVE ? EN.pl(ZI_LEAVE, 'day') + ' in a row without food' : EN.pl(ZI_LEAVE, 'day') + ' in a row without a house to live in', d - m.fed >= ZI_LEAVE ? ZI_LEAVE + '日続けて食べられなかった' : ZI_LEAVE + '日続けて住む家がなかった');
-        const e = this.ents.list.find(o => o.type === '字'); if (e) this.ents.remove(e);
-        c.min = null; c.left = (c.left || 0) + 1;
-        this.toast(tr('字回字典去了', 'Zi went back to the dictionary', '字は字典へ帰った'), tr(why + '，字回字典裡去了。晴夜月亮出來時，再到村井撈一回「子」，就能再寫一次。', why + ', so Zi went back into the dictionary. On a clear night with the moon up, scoop another <span data-han>子</span> from the village well and you can write him again.', why + 'ので、字は字典へ帰っていった。晴れた夜に月が出たら、また村の井戸で「子」をすくえば、もう一度書ける。'), 10000);
+        const e = this.ents.list.find(o => o.type === type); if (e) this.ents.remove(e);
+        c[key] = null;
+        if (zi) { c.left = (c.left || 0) + 1;
+          this.toast(tr('字回字典去了', 'Zi went back to the dictionary', '字は字典へ帰った'), tr(why + '，字回字典裡去了。晴夜月亮出來時，再到村井撈一回「子」，就能再寫一次。', why + ', so Zi went back into the dictionary. On a clear night with the moon up, scoop another <span data-han>子</span> from the village well and you can write him again.', why + 'ので、字は字典へ帰っていった。晴れた夜に月が出たら、また村の井戸で「子」をすくえば、もう一度書ける。'), 10000); }
+        else { c.shouLeft = (c.shouLeft || 0) + 1;
+          this.toast(tr('守回字典去了', 'Shou went back to the dictionary', '守は字典へ帰った'), tr(why + '，守回字典裡去了。字還在村裡的話，夜裡再到村門拓一回「寸」，就能再寫一次。', why + ', so Shou went back into the dictionary. While Zi is in the village, take another rubbing of <span data-han>寸</span> from a village door at night and you can write him again.', why + 'ので、守は字典へ帰っていった。字が村にいるなら、夜にまた村の門で「寸」を写し取れば、もう一度書ける。'), 10000); }
       }
     }
      
@@ -20556,7 +20650,8 @@ window.HELP_GIST = {
      
     shelterOf(r) {
       if (!r || !r.cells || !r.cells.length) return null; const w = this.world, [x, y] = U.unkey(r.cells[0]), d = this.diff;
-      return { n: r.cells.length, beast: w.sheltered(x, y, '獸'), ghost: w.sheltered(x, y, '魄'), room: d.room || 0, ghostRoom: d.ghostRoom || 0 };
+      const gl = this.ghostLimit(x, y);    
+      return { n: r.cells.length, beast: w.sheltered(x, y, '獸'), ghost: w.sheltered(x, y, '魄'), room: d.room || 0, ghostRoom: Math.floor(gl), shou: gl > (d.ghostRoom || 0) };
     }
     shelterMark() {    
       const s = this.shelterOf(this.roomHere()); if (!s) return '';
@@ -20572,7 +20667,7 @@ window.HELP_GIST = {
       delete seen[key]; seen[key] = sig; const ks = Object.keys(seen); while (ks.length > 16) delete seen[ks.shift()];
       const n = s.n, rm = s.room, gr = s.ghostRoom, first = !(p.tut || {}).shelt; (p.tut = p.tut || {}).shelt = 1;
       const noGhost = tr('這個難度磚擋不住魄，只有光擋得住。', 'On this difficulty bricks don’t stop wraiths; only light does.', 'この難易度では煉瓦で魄は防げない。防げるのは光だけ。');
-      const body = s.ghost ? tr('這間屋裡 ' + n + ' 格：擋得住獸，也擋得住魄。', 'This house has ' + n + ' tiles inside: it keeps out beasts and wraiths alike.', 'この家の中は ' + n + ' マス：獣も魄も防げる。')
+      const body = s.ghost ? tr('這間屋裡 ' + n + ' 格：擋得住獸，也擋得住魄。', 'This house has ' + n + ' tiles inside: it keeps out beasts and wraiths alike.', 'この家の中は ' + n + ' マス：獣も魄も防げる。') + (s.shou && n > (this.diff.ghostRoom || 0) ? tr('（守在村裡守著，村裡的屋擋魄寬一成。）', ' (Shou keeps the village: a house here holds wraiths off a tenth larger.)', '（守が村を守っていて、村の家は魄を防げる広さが一割広い。）') : '')
         : s.beast ? (gr > 0 ? tr('這間屋裡 ' + n + ' 格：擋得住獸；魄要 ' + gr + ' 格以內才擋得住，這間只能靠燈火。', 'This house has ' + n + ' tiles inside: it keeps out beasts, but wraiths only within ' + gr + ' tiles, so here you need lamps and fire.', 'この家の中は ' + n + ' マス：獣は防げる。魄は ' + gr + ' マス以内でないと防げないので、ここでは灯と火が頼り。')
           : tr('這間屋裡 ' + n + ' 格：擋得住獸。', 'This house has ' + n + ' tiles inside: it keeps out beasts.', 'この家の中は ' + n + ' マス：獣は防げる。') + noGhost)
         : gr === rm ? tr('這間屋裡 ' + n + ' 格，太大了：獸與魄都要 ' + rm + ' 格以內才擋得住。', 'This house has ' + n + ' tiles inside, which is too big: beasts and wraiths are kept out only within ' + rm + ' tiles.', 'この家の中は ' + n + ' マス、広すぎる：獣も魄も ' + rm + ' マス以内でないと防げない。')    
@@ -21170,12 +21265,14 @@ window.HELP_GIST = {
       const xs = Object.keys(XING).filter(k => wr[k]), xl = xs.length ? tr('<p class="small">日常裡寫成的字：</p>', '<p class="small">Characters written in daily life:</p>', '<p class="small">暮らしの中で書けた字：</p>') + '<ul>' + xs.map(k => { const x = XING[k];    
         return tr('<li><b>' + k + '</b>　《說文》：「' + x.sw + '」<br><span class="dim small">第 ' + wr[k] + ' 日寫成：' + x.how + '。</span></li>', '<li><b data-han>' + k + '</b> — Shuowen: <span data-han>「' + x.sw + '」</span> “' + x.enSw + '”<br><span class="dim small">Written on day ' + wr[k] + ': ' + x.enHow + '.</span></li>', '<li><b data-han>' + k + '</b>　《説文》：<span data-han>「' + x.sw + '」</span>——' + x.jaSw + '<br><span class="dim small">' + wr[k] + '日目に書けた：' + x.jaHow + '。</span></li>'); }).join('') + '</ul>' : '';
       if (!Object.keys(WRIT).some(k => wr[k]) && !c.zi && !c.left) return h + tr('<p class="dim">還沒寫成過字。本島的廢村裡沒有人，碑上說人都在字典裡；對著村門問，門會指路。</p>', '<p class="dim">No characters written yet. The ruined village on the home island is empty; the stele says its people are all in the dictionary. Ask the village doors, and they will point the way.</p>', '<p class="dim">まだ字を書きあげたことがない。本島の廃村には人がいない。碑によれば、人はみな字典の中にいるという。村の扉に訊けば、扉が道を教えてくれる。</p>') + xl;
-      h += '<ul>' + Object.keys(WRIT).map(k => { const x = WRIT[k];
+      h += '<ul>' + Object.keys(WRIT).filter(k => !(k === '守' && this.demo() && !wr[k])).map(k => { const x = WRIT[k];    
         return tr(wr[k] ? '<li><b>' + k + '</b>　《說文》：「' + x.sw + '」' + (x.note ? '<span class="dim small">' + x.note + '</span>' : '') + '<br><span class="dim small">第 ' + wr[k] + ' 日寫成。' + x.how + '，就寫成了：' + x.does + '。</span></li>'
           : '<li class="dim">？　' + (x.ask || '偏旁散在紙上。') + '</li>', wr[k] ? '<li><b data-han>' + k + '</b> — Shuowen: <span data-han>「' + x.sw + '」</span> “' + tf(x, 'sw') + '”' + (x.note ? ' <span class="dim small">' + tf(x, 'note') + '</span>' : '') + '<br><span class="dim small">Written on day ' + wr[k] + '. ' + EN.cap(tf(x, 'how')) + ', and it is written: ' + tf(x, 'does') + '.</span></li>'
           : '<li class="dim">? — ' + (tf(x, 'ask') || 'Its radicals are scattered across the paper.') + '</li>', wr[k] ? '<li><b data-han>' + k + '</b>　《説文》：<span data-han>「' + x.sw + '」</span>——' + tf(x, 'sw') + (x.note ? '<span class="dim small">' + tf(x, 'note') + '</span>' : '') + '<br><span class="dim small">' + wr[k] + '日目に書けた。' + tf(x, 'how') + '、こうして書けた：' + tf(x, 'does') + '。</span></li>'
           : '<li class="dim">？　' + (tf(x, 'ask') || '偏旁は紙のあちこちに散らばっている。') + '</li>'); }).join('') + '</ul>' + xl;
       if (c.min) h += tr('<p class="small">字民「字」第 ' + c.min.born + ' 日走出字典，住在村裡；一天吃一份村裡甕櫃中的穀。' + (this.day() - c.min.fed >= 1 ? '<b>這幾天沒得吃。</b>' : '') + '</p>', '<p class="small">Zi (<span data-han>字</span>), of the Zi folk, walked out of the dictionary on day ' + c.min.born + ' and lives in the village, eating one portion of grain a day from the village’s jars and chests.' + (this.day() - c.min.fed >= 1 ? ' <b>He has had nothing to eat these past days.</b>' : '') + '</p>', '<p class="small">字民「<span data-han>字</span>」は ' + c.min.born + '日目に字典から歩み出て、村に住んでいる。一日に一つ、村の甕や櫃の穀物を食べる。' + (this.day() - c.min.fed >= 1 ? '<b>このところ食べるものがない。</b>' : '') + '</p>');
+      if (c.shou) h += tr('<p class="small">字民「守」第 ' + c.shou.born + ' 日走出字典，住在村裡守夜；一天也吃一份村裡甕櫃中的穀。' + (this.day() - c.shou.fed >= 1 ? '<b>這幾天沒得吃。</b>' : '') + '</p>', '<p class="small">Shou (<span data-han>守</span>) walked out of the dictionary on day ' + c.shou.born + ' and keeps the night watch in the village; he too eats one portion of grain a day from the village jars and chests.' + (this.day() - c.shou.fed >= 1 ? ' <b>He has gone hungry these days.</b>' : '') + '</p>', '<p class="small">字民「守」は ' + c.shou.born + ' 日目に字典から歩み出て、村で夜番をしている。村の甕や櫃の穀物を一日に一人前食べる。' + (this.day() - c.shou.fed >= 1 ? '<b>このところ食べていない。</b>' : '') + '</p>');    
+      if (c.shouLeft) h += tr('<p class="dim small">守回過字典 ' + c.shouLeft + ' 回。字在村裡的話，夜裡村門還拓得到「寸」。</p>', '<p class="dim small">Shou has gone back to the dictionary ' + EN.pl(c.shouLeft, 'time') + '. While Zi is in the village, a village door still gives a rubbing of <span data-han>寸</span> at night.</p>', '<p class="dim small">守は ' + c.shouLeft + ' 回字典へ帰った。字が村にいれば、夜に村の門でまた「寸」を写し取れる。</p>');
       if (c.left) h += tr('<p class="dim small">字回過字典 ' + c.left + ' 回。晴夜月亮出來時，村井裡還撈得到「子」。</p>', '<p class="dim small">Zi has gone back to the dictionary ' + EN.pl(c.left, 'time') + '. On a clear night with the moon up, you can still scoop a <span data-han>子</span> from the village well.</p>', '<p class="dim small">字は字典へ ' + c.left + ' 回戻った。晴れた夜に月が出ていれば、村の井戸からまだ「<span data-han>子</span>」をすくえる。</p>');
       return h + tr('<p class="dim small">字民不做買賣、不收錢、不婚嫁，也不會老死——只做他那個字的事。別的字還在字典裡，偏旁散在紙上。</p>', '<p class="dim small">The Zi folk don’t trade, take no money, don’t marry, and never grow old and die: each does only what his character means. The other characters are still in the dictionary, their radicals scattered across the paper.</p>', '<p class="dim small">字民は売り買いをせず、お金を受け取らず、嫁ぎも娶りもせず、老いて死ぬこともない——ただ自分のその字のことだけをする。ほかの字はまだ字典の中、偏旁は紙のあちこちに散らばっている。</p>');
     }
@@ -21651,7 +21748,8 @@ window.HELP_GIST = {
         if ((m = /^ \+(\d+)%$/.exec(x))) return " +" + m[1] + '%';
         if ((m = /^第 (\d+) 日許、第 (\d+) 日還$/.exec(x))) return m[1] + "" + m[2] + '日目にほどいた';
         return esc(tn(x)); }).join(' · ');
-      let h = this.seasonHtml(false) + tr('<p class="dim small">這個節氣的田事、五穀、料理、物候冊，翻右上角的「農書」（<kbd>K</kbd>）。</p>', '<p class="dim small">For this solar term’s fieldwork, the five grains, cooking and the book of seasonal signs, open the Almanac at the top right (<kbd>K</kbd>).</p>', '<p class="dim small">この節気の田仕事、五穀、料理、物候帳は、右上の「農書」（<kbd>K</kbd>）を開こう。</p>');    
+      const evl = p.evLog || [];    
+      let h = (evl.length ? tr('<h3>大事</h3>', '<h3>Events</h3>', '<h3>出来事</h3>') + '<ul class="evlog">' + evl.map(x => '<li><span class="dim small">' + tr('第 ' + x.d + ' 日', 'Day ' + x.d, x.d + '日目') + '</span>　<b>' + x.t + '</b>　' + x.b + '</li>').join('') + '</ul>' : '') + this.seasonHtml(false) + tr('<p class="dim small">這個節氣的田事、五穀、料理、物候冊，翻右上角的「農書」（<kbd>K</kbd>）。</p>', '<p class="dim small">For this solar term’s fieldwork, the five grains, cooking and the book of seasonal signs, open the Almanac at the top right (<kbd>K</kbd>).</p>', '<p class="dim small">この節気の田仕事、五穀、料理、物候帳は、右上の「農書」（<kbd>K</kbd>）を開こう。</p>');    
       { const log = p.fishLog || {}, FISH = this.demo() ? G.FISH.filter(f => !f.zone && f.layer !== 'deep') : G.FISH, kinds = FISH.filter((f, i, a) => f.text && a.findIndex(q => q.n === f.n) === i);    
         const where = (f) => { const es = FISH.filter(q => q.n === f.n); return es.map(e => e.zone ? "之澤的湖" : e.layer === 'deep' ? '深海（要大鉤）' : e.sea ? '離岸兩格外的海' : '湖、川').join('或') + (es.every(e => e.night) ? '，夜裡' : '') + (es.every(e => e.summer) ? '，只在夏天' : ''); };
         const whereEn = (f) => { const es = FISH.filter(q => q.n === f.n); return es.map(e => e.zone ? "" : e.layer === 'deep' ? 'the deep sea (needs a big hook)' : e.sea ? 'the sea more than two tiles from shore' : 'lakes and rivers').join(' or ') + (es.every(e => e.night) ? ', at night' : '') + (es.every(e => e.summer) ? ', only in summer' : ''); };    
@@ -22454,6 +22552,7 @@ window.HELP_GIST = {
       else if (e && e.type === "") s = tr('你的小龍。', 'Your little dragon.', 'あなたの小龍。');
       else if (e && e.type === '狸') s = e.tame ? (e.home ? tr('你的狸（守著田）· 手持魚按 <kbd>F</kbd> 餵，牠就跟你走', 'Your wildcat (guarding the field) · hold a fish and press <kbd>F</kbd> to feed it, and it follows you', 'あなたの山猫（畑を守っている）· 魚を持って <kbd>F</kbd> で餌をやると、ついてくる') : tr('你的狸（跟著你）· 帶到自己種的田邊，牠就留下來守著', 'Your wildcat (following you) · lead it to a field you sowed and it stays to guard it', 'あなたの山猫（ついてきている）· 自分で蒔いた畑のそばへ連れていけば、そこに残って守る')) : tr('狸（見人就躲）', 'Wildcat (shy of people)', '山猫（人を見ると隠れる）') + (hs && hs.n === '魚' ? tr(' · <kbd>F</kbd> 投魚（一半機會跟你走）', ' · <kbd>F</kbd> toss it a fish (even odds it follows you)', ' · <kbd>F</kbd> 魚を投げる（半々の確率でついてくる）') : tr(' · 手持魚按 F 投一條', ' · hold a fish and press F to toss it one', ' · 魚を持って F で一匹投げる'));    
       else if (e && e.type === '字') s = tr('字民「字」 · 村裡的第一個字民。<kbd>E</kbd> 說話', 'Zi (<span data-han>字</span>), the first of the Zi folk in the village · <kbd>E</kbd> talk', '字民「字」 · 村で最初の字民。<kbd>E</kbd> 話す');
+      else if (e && e.type === '守') s = tr('字民「守」 · 夜裡替村子守夜。<kbd>E</kbd> 說話', 'Shou (<span data-han>守</span>), who keeps the night watch for the village · <kbd>E</kbd> talk', '字民「守」 · 村の夜番。<kbd>E</kbd> 話す');    
       else if (e && e.type === "") s = tr("", "", "");
       else if (e && e.type === '魄') s = tr('魄 · 無形。身上的光只逼得退；燈、火、旺灶三格內才煙滅', 'Wraith · formless. Light you carry only drives it back; within 3 tiles of a lamp, fire or blazing stove it burns away', '魄 · 形がない。身に着けた光では退けるだけ。灯、火、強いかまどの三マス以内でなければ消えない');
       else if (e && e.type === '鷹') s = tr('鷹', 'Eagle', '鷹') + (e.tame ? tr('（你的 · 命 ' + Math.round(e.hp) + ' 力 ' + Math.round(e.sta) + '）', ' (yours · HP ' + Math.round(e.hp) + ', stamina ' + Math.round(e.sta) + ')', '（あなたの · 命 ' + Math.round(e.hp) + ' 力 ' + Math.round(e.sta) + '）') : e.angry ? tr('（怒）', ' (angry)', '（怒）') : tr('（半友好）', ' (wary)', '（警戒）')) + (hs && hs.n === '魚' ? ' · <kbd>F</kbd> ' + (e.tame ? tr('餵魚（力 +40）', 'feed it a fish (stamina +40)', '魚をやる（力 +40）') : tr('投魚馴服（' + Math.round(this.tameChance() * 100) + '%）', 'toss a fish to tame it (' + Math.round(this.tameChance() * 100) + '%)', '魚を投げて手なずける（' + Math.round(this.tameChance() * 100) + '%）')) : tr(' · 手持魚按 F ' + (e.tame ? '餵' : '馴'), ' · hold a fish and press F to ' + (e.tame ? 'feed' : 'tame'), ' · 魚を持って F で' + (e.tame ? '餌をやる' : '手なずける'))) + tr(' · <kbd>E</kbd> 攻擊', ' · <kbd>E</kbd> attack', ' · <kbd>E</kbd> 攻撃');
@@ -22557,14 +22656,52 @@ window.HELP_GIST = {
       for (const id of got) this.achQ.push(id); this.achNext();
     }
     achNext() { if (this.achShowing || !this.achQ.length) return; if (ACH.steamOn && ACH.steamOn()) { this.achQ.length = 0; return; }    
+      if (this.achWait(this.achQ[0])) { clearTimeout(this.achWaitT); this.achWaitT = setTimeout(() => this.achNext(), 400); return; }    
       const x = this.achQ.shift(); if (x && x.many) this.achPop(null, x.many); else this.achPop(x); }
-    achPop(id, many) {    
-      const box = $('achpops'); if (!box) return;
+    achEl(id, many) {    
       const a = id && ACH.BY[id], el = document.createElement('div'); el.className = 'achpop';
       if (a) el.innerHTML = ACH.seal(a.id, true, a.ch) + '<span class="ach-text"><small>' + tr('成就', 'Achievement', '実績') + '</small><b>' + esc(ACH.nameOf(a)) + '</b><span>' + esc(ACH.descOf(a)) + '</span></span>';
       else el.innerHTML = '<span class="ach-seal" data-han>記</span><span class="ach-text"><small>' + tr('補記成就 ' + many.length + ' 個', EN.pl(many.length, 'achievement') + ' recorded late', '実績を ' + many.length + ' 件まとめて記録') + '</small><b>' + many.map(k => esc(ACH.nameOf(ACH.BY[k]))).join(tr('、', ', ', '、')) + '</b><span>' + tr('這一局早先做到的，記上了。見聞錄「成就」那一頁看得到全部。', 'Things you did earlier in this game, now recorded. The Achievements page of the journal lists them all.', 'この一局でこれまでに成し遂げたことを記録した。見聞録の「実績」のページですべて見られる。') + '</span></span>';
-      box.appendChild(el); if (a) ACH.paint(el); this.achShowing = true; try { SFX.learn(); } catch (e) {   }
+      return el;
+    }
+    achPop(id, many) {    
+      const box = $('achpops'); if (!box) return;
+      const a = id && ACH.BY[id], el = this.achEl(id, many);
+      box.appendChild(el); if (a) ACH.paint(el); this.achShowing = true; this.achPlace(); try { SFX.learn(); } catch (e) {   }
       setTimeout(() => { el.classList.add('out'); setTimeout(() => { el.remove(); this.achShowing = false; this.achNext(); }, 500); }, a ? ACH_POP_MS : ACH_POP_MS + 2000);
+    }
+    achWait(x) {    
+      const ev = (this.marks || []).filter(m => m.k === 'event' && !m.gone);
+      if (!ev.length) { this.achWaitAt = 0; return false; }
+      const now = performance.now(); if (!this.achWaitAt) this.achWaitAt = now; if (now - this.achWaitAt > ACH_WAIT_MS) { this.achWaitAt = 0; return false; }
+      const tb = $('tp-btns'); if (tb && tb.getClientRects().length && !tb.closest('.hidden')) return true;
+      const r = this.achProbe(x); if (!r) { this.achWaitAt = 0; return false; }    
+      const ov = (m) => m.l === undefined ? 0 : Math.max(0, Math.min(r.right, m.l + m.w) - Math.max(r.left, m.l)) * Math.max(0, Math.min(r.bottom, m.t + m.h) - Math.max(r.top, m.t));
+      if (ev.some(m => ov(m) > 0.05 * Math.min(r.width * r.height, m.w * m.h))) return true;
+      this.achWaitAt = 0; return false;
+    }
+    achProbe(x) {    
+      const box = $('achpops'); if (!box || this.achShowing || !x) return null;
+      let el = null; try { el = this.achEl(x.many ? null : x, x.many); el.style.visibility = 'hidden'; el.style.animation = 'none'; box.appendChild(el); const r = viewRect(el); return r.width > 1 && r.height > 1 ? r : null; } catch (e) { return null; } finally { if (el) el.remove(); }
+    }
+    achPlace() {    
+      const box = $('achpops'); if (!box) return; box.style.transform = ''; if (!box.children.length) return;
+      const a = viewRect(box); if (a.width < 2 || a.height < 2) return;
+      const [W, H] = viewWH(), z = parseFloat(getComputedStyle(box).zoom) || 1, P = 8;
+      const rects = (sel) => [...document.querySelectorAll(sel)].filter(e => e.getClientRects().length && !e.closest('.hidden')).map(e => viewRect(e)).filter(r => r.width > 1 && r.height > 1);
+      const btn = rects('#tp-btns button'); if (!btn.length) return;
+      const hudR = rects('#status, #mapwrap, #jingbeads, #courlabel, #topright .hudbtns, #companions, #debuffs, #hold, #bottom > *, #vitals, #wornwrap, #btn-next, #bars-top, #sd-save, #sd-dock, #tp-stick');
+      const marks = (this.marks || []).filter(m => !m.gone && m.l !== undefined).map(m => ({ left: m.l, top: m.t, right: m.l + m.w, bottom: m.t + m.h }));
+      const ov = (q, r) => Math.max(0, Math.min(q.r, r.right) - Math.max(q.l, r.left)) * Math.max(0, Math.min(q.b, r.bottom) - Math.max(q.t, r.top));
+      const cand = [[0, 0]];
+      { const B = btn.reduce((u, r) => ({ left: Math.min(u.left, r.left), top: Math.min(u.top, r.top), right: Math.max(u.right, r.right), bottom: Math.max(u.bottom, r.bottom) })); cand.push([0, B.top - P - a.bottom], [B.left - P - a.right, 0], [B.left - P - a.right, B.bottom - a.bottom], [B.left - P - a.right, B.top - P - a.bottom]); }
+      let best = null;
+      for (const [dx, dy] of cand) {
+        const q = { l: a.left + dx, t: a.top + dy, r: a.right + dx, b: a.bottom + dy }; if (q.l < 4 || q.t < 4 || q.r > W - 4 || q.b > H - 4) continue;
+        const c = btn.reduce((n, r) => n + ov(q, r) * 3, 0) + marks.reduce((n, r) => n + ov(q, r) * 3, 0) + hudR.reduce((n, r) => n + ov(q, r), 0) + (Math.abs(dx) + Math.abs(dy)) * 2;    
+        if (!best || c < best[0]) best = [c, dx, dy];
+      }
+      if (best && (best[1] || best[2])) { box.style.transform = 'translate(' + (best[1] / z).toFixed(1) + 'px, ' + (best[2] / z).toFixed(1) + 'px)'; this.markHudAt = 0; }    
     }
     toast(title, body, ms, opt) {    
       if (this.cine || (this.weiWant && this.weiOn())) { (this.weiToasts = this.weiToasts || []).push([title, body, ms, this.markKeep(opt)]); return; }    
@@ -22572,6 +22709,7 @@ window.HELP_GIST = {
       if (why === 'wait' && !(opt && opt.waited)) { (this.markWait = this.markWait || []).push([title, body, ms, Object.assign({}, opt || {}, { waited: performance.now() })]); return; }    
       if (this.test && body) body = String(body).replace(/Infinity/g, '∞');
       if (body && window.PAD) body = PAD.glyphs(String(body));    
+      if (k === 'event') this.evLogAdd(title, body);    
       if (!why) return this.markPut(k, title, body, ms, opt || {});
       const el = document.createElement('div'); el.className = 'toast';
       el.innerHTML = '<b>' + title + '</b>' + (body ? '<span>' + body + '</span>' : ''); this.keepPct(el);
@@ -22599,11 +22737,35 @@ window.HELP_GIST = {
       if (typeof o.el === 'string') q.el = o.el;
       return q;
     }
+    tinyScreen() { const [W, H] = viewWH(); return Math.min(W, H) <= TINY_SIDE; }    
+    firstSentence(html) {    
+      const s = String(html || ''); let depth = 0, q = 0;
+      const cut = (j) => { const head = s.slice(0, j), rest = s.slice(j).replace(/<[^>]*>/g, '').trim(); return rest.length > 2 ? head : null; };
+      for (let i = 0; i < s.length; i++) {
+        const ch = s[i];
+        if (ch === '<') { const end = s.indexOf('>', i); if (end < 0) break; const tag = s.slice(i + 1, end), close = tag[0] === '/', name = tag.replace(/^\//, '').split(/[\s/]/)[0].toLowerCase();
+          if (name === 'br' && depth === 0 && q === 0) return cut(i);
+          if (name !== 'br' && !/\/$/.test(tag)) depth = Math.max(0, depth + (close ? -1 : 1)); i = end; continue; }
+        if (depth > 0) continue;
+        if ('「『“（('.indexOf(ch) >= 0) { q++; continue; }
+        if ('」』”）)'.indexOf(ch) >= 0) { q = Math.max(0, q - 1); continue; }
+        if (q > 0) continue;
+        const en = '.!?'.indexOf(ch) >= 0 && (i + 1 >= s.length || /\s|<|”|’/.test(s[i + 1]));
+        if ('。！？'.indexOf(ch) >= 0 || en) { let j = i + 1; while (j < s.length && '」』”’）)'.indexOf(s[j]) >= 0) j++; return cut(j); }
+      }
+      return null;
+    }
+    evLogAdd(title, body) {    
+      const p = this.player; if (!p || !title) return; const L = p.evLog || (p.evLog = []), b = String(body || '');
+      if (L[0] && L[0].t === String(title) && L[0].b === b) return;
+      L.unshift({ d: this.day(), t: String(title), b }); if (L.length > EVLOG_MAX) L.length = EVLOG_MAX;
+    }
     markPut(k, title, body, ms, o) {    
       this.markHooks();
       const box = $('marks'), el = document.createElement('div');    
       el.className = 'toast mk mk-' + k + (o.warn ? ' warn' : '') + (k === 'event' && o.seal ? ' sealed' : '');
-      if (k === 'event') el.innerHTML = '<b class="mk-t">' + title + '</b>' + (body ? '<span class="mk-b">' + body + '</span>' : '') + (o.seal ? '<i class="mk-seal" data-han>' + o.seal + '</i>' : '');
+      if (k === 'event') { const head = body && this.tinyScreen() ? this.firstSentence(body) : null;    
+        el.innerHTML = '<b class="mk-t">' + title + '</b>' + (body ? '<span class="mk-b">' + (head ? head + '<span class="mk-more">' + tr('……全文記在見聞錄「大事」', '… full text in your journal (Events)', '……全文は見聞録の「出来事」に') + '</span>' : body) + '</span>' : '') + (o.seal ? '<i class="mk-seal" data-han>' + o.seal + '</i>' : ''); if (head) el.classList.add('short'); }
       else el.innerHTML = (o.lab ? '<i class="mk-lab">' + o.lab + '</i>' : '') + '<b>' + (o.name || title) + '</b>' + (body ? '<span>' + body + '</span>' : '');
       this.keepPct(el);
       box.appendChild(el);
@@ -22651,9 +22813,12 @@ window.HELP_GIST = {
     }
     markHud(now) {    
       if (!this.markHudAt || now - this.markHudAt > MARK_HUD_MS) {
-        this.markHudAt = now; const out = this.hudRects();
+        this.markHudAt = now; const out = this.hudRects().filter(q => q.sel !== '#bottom');    
+        const bot = $('bottom'); if (bot && bot.getClientRects().length && !bot.closest('.hidden')) for (const k of bot.children) for (const e of (k.classList.contains('rowline') ? [...k.children] : [k])) {    
+          if (!e.getClientRects().length || e.closest('.hidden')) continue; const r = viewRect(e); if (r.width > 1 && r.height > 1) out.push({ l: r.left, t: r.top, r: r.right, b: r.bottom, sel: e.id === 'toolbar' || e.id === 'bagbar' ? '#' + e.id : '#bottom>' });
+        }
         for (const q of ['#tp-stick', '#tp-btns', '#tp-more', '#companions', '#jingbeads', '#courlabel', '#achpops', '#debuffs', '#hold', '#bars-top', '#toasts', '#tut', '#flipbar']) for (const e of document.querySelectorAll(q)) {
-          if (!e.getClientRects().length || e.closest('.hidden')) continue; const r = viewRect(e); if (r.width > 1 && r.height > 1) out.push({ l: r.left, t: r.top, r: r.right, b: r.bottom, sel: q });
+          if (!e.getClientRects().length || e.closest('.hidden')) continue; const r = viewRect(e); if (r.width > 1 && r.height > 1) out.push({ l: r.left, t: r.top, r: r.right, b: r.bottom, sel: q, txt: MARK_TXT.indexOf(q) >= 0 });    
         }
         const v = $('vitals'), vu = v && !v.closest('.hidden') && this.unionRect(v); if (vu) out.push(Object.assign(vu, { sel: '#vitals*' }));    
         for (const id of MARK_BOX) {    
@@ -22663,6 +22828,7 @@ window.HELP_GIST = {
           const h = pn.querySelector(':scope > h2'); if (h && h.getClientRects().length) { const q = viewRect(h); u = { l: Math.min(u.l, q.left), t: Math.min(u.t, q.top), r: Math.max(u.r, q.right), b: Math.max(u.b, q.bottom) }; }
           out.push({ l: u.l - 4, t: u.t - 4, r: u.r + 4, b: u.b + 4, sel: '#' + id, box: true });
         }
+        for (const q of out) if (MARK_MID.indexOf(q.sel) >= 0) q.tap = true;    
         this.markHudList = out;
       }
       return this.markHudList || [];
@@ -22692,11 +22858,18 @@ window.HELP_GIST = {
       for (const l0 of xs) for (const t0 of ys) {    
         const l = cl(l0, M, W - w - M), t = cl(t0, M, H - h - M), moved = Math.abs(l - l0) + Math.abs(t - t0);
         const hits = keep.reduce((n, [x, y, rr, wt]) => n + (x + rr > l && x - rr < l + w && y + rr > t && y - rr < t + h ? wt : 0), 0) * 1000
-          + hud.reduce((n, q) => { const ow = Math.min(q.r, l + w) - Math.max(q.l, l), oh = Math.min(q.b, t + h) - Math.max(q.t, t); return n + (ow > 0 && oh > 0 ? (q.box ? 6000 + ow * oh * 2 : 1500 + ow * oh * 0.5) : 0); }, 0)    
-          + (avoid || []).reduce((n, q) => { const ow = Math.min(q.r, l + w) - Math.max(q.l, l), oh = Math.min(q.b, t + h) - Math.max(q.t, t); return n + (ow > 0 && oh > 0 ? 2000 + ow * oh * 0.5 : 0); }, 0);
+          + ((seen) => hud.reduce((n, q) => { const ow = Math.min(q.r, l + w) - Math.max(q.l, l), oh = Math.min(q.b, t + h) - Math.max(q.t, t); if (!(ow > 0 && oh > 0)) return n; const b0 = seen.has(q.sel) ? 0 : (seen.add(q.sel), 1); return n + (q.box || q.txt ? 6000 * b0 + ow * oh * 2 : q.tap ? 3000 * b0 + ow * oh : 1500 * b0 + ow * oh * 0.5); }, 0))(new Set())    
+          + (avoid || []).reduce((n, q) => { const ow = Math.min(q.r, l + w) - Math.max(q.l, l), oh = Math.min(q.b, t + h) - Math.max(q.t, t); return n + (ow > 0 && oh > 0 ? 3000 + ow * oh * 1.5 : 0); }, 0);    
         const sc = hits + moved + Math.hypot(l + w / 2 - sx, t + h / 2 - sy) * 0.3; if (!best || sc < best[2]) best = [l, t, sc];
       }
-      return [best[0], best[1]];
+      return [best[0], best[1], best[2]];    
+    }
+    markPlaceBest(m, sx, sy, ts, pin, me, hud, avoid) {    
+      const el = m.el, z = this.markZoom(performance.now()); el.style.maxWidth = ''; this.markSize(m);
+      let best = null; const one = () => { const [l, t, sc] = this.markPlace(sx, sy, ts, m.w, m.h, pin, me, hud, avoid); if (!best || sc < best.sc - 1) best = { l, t, sc, mw: el.style.maxWidth }; return sc; };
+      if (one() >= MARK_CLASH) { const w0 = m.w; for (const k of MARK_NARROW) { const w = Math.round(w0 * k); if (w < MARK_MIN_W) break; el.style.maxWidth = (w / z) + 'px'; this.markSize(m); if (one() < MARK_CLASH) break; } }
+      if (el.style.maxWidth !== best.mw) { el.style.maxWidth = best.mw; this.markSize(m); }
+      return [best.l, best.t];
     }
     tickMarks(force, dt) {    
       const sv = $('marks-svg'); if (!sv) return;
@@ -22728,12 +22901,17 @@ window.HELP_GIST = {
             let top = Infinity, bot = -Infinity; pos.forEach(([, t], i) => { top = Math.min(top, t); bot = Math.max(bot, t + own[i].h); });
             const d = top < M ? M - top : bot > H - M ? H - M - bot : 0; if (d && bot - top <= H - 2 * M) for (const q of pos) q[1] += d;
           }
-          pos.forEach(([l, t], i) => {    
-            const m = own[i], a = { l, t, w: m.w, h: m.h }, A = Math.max(1, m.w * m.h); if (l < M || l + m.w > W - M || t < M || t + m.h > H - M) { n += 10; out++; }
-            for (const q of hud) if (hit(a, q)) n += (q.box ? 10 : 3) * Math.min(1, 0.25 + (Math.min(l + m.w, q.r) - Math.max(l, q.l)) * (Math.min(t + m.h, q.b) - Math.max(t, q.t)) / A);    
-            n += was.filter(q => hit(a, q)).length * 3;
-          });
-          const key = side + ',' + dir, sc = n * 100 + (side < 0 ? 1 : 0) + (dir < 0 ? 2 : 0) + (side ? 0 : 4) - (this.slipAt === key ? 50 : 0); if (!best || sc < best[0]) best = [sc, pos, key, out];    
+          for (const k of side ? [0, -1, 1, -2, 2] : [0]) {    
+            const sp = pos.map(([l, t]) => [l, t + k * 24]); let n = 0, out = 0;
+            sp.forEach(([l, t], i) => {    
+              const m = own[i], a = { l, t, w: m.w, h: m.h }, A = Math.max(1, m.w * m.h); if (l < M || l + m.w > W - M || t < M || t + m.h > H - M) { n += 10; out++; }
+              const grp = new Map(); let po = 0; for (const q of hud) if (hit(a, q)) { const o = (Math.min(l + m.w, q.r) - Math.max(l, q.l)) * (Math.min(t + m.h, q.b) - Math.max(t, q.t)); if (MARK_OVER.indexOf(q.sel) >= 0) { po += o; continue; } const gq = grp.get(q.sel); if (gq) gq.o += o; else grp.set(q.sel, { w: q.box ? 10 : q.txt ? 8 : q.tap ? 5 : 3, o }); }    
+              for (const gq of grp.values()) n += gq.w * Math.min(1, 0.25 + gq.o / A);
+              if (po > 0) n += Math.min(SLIP_OVER_MAX, 0.5 + 30 * po / A);    
+              for (const q of was) if (hit(a, q)) { const o = (Math.min(l + m.w, q.r) - Math.max(l, q.l)) * (Math.min(t + m.h, q.b) - Math.max(t, q.t)); n += 8 * Math.min(1, 0.25 + o / Math.max(1, Math.min(A, (q.r - q.l) * (q.b - q.t)))); }    
+            });
+            const sd = side + ',' + dir, key = sd + ',' + k, sc = n * 100 + Math.abs(k) * 15 + (side < 0 ? 1 : 0) + (dir < 0 ? 2 : 0) + (side ? 0 : 4) - (this.slipAt === key ? 50 + Math.abs(k) * 15 : this.slipAt && this.slipAt.startsWith(sd + ',') ? 30 : 0); if (!best || sc < best[0]) best = [sc, sp, key, out];    
+          }
         }
         this.slipAt = best[2]; own.forEach((m, i) => { put(m, best[1][i][0], best[1][i][1]); ownB.push(box(m)); });
         const live = own.filter(m => !m.gone); if (best[3] && live.length > 1 && live.length === own.length) this.unmark(live[0], true);    
@@ -22785,8 +22963,12 @@ window.HELP_GIST = {
         }
         const lift = ts * 0.55 + 20; let l = cl(sx - m.w / 2, M, W - M - m.w), t = sy - lift - m.h, up = true;
         if (!free(l, t)) {    
-          let best = null; const cost = (ll, tt) => { const b = { l: ll, t: tt, w: m.w, h: m.h }; return (ll < M || tt < M || ll + m.w > W - M || tt + m.h > H - M ? 50 : 0) + (hit(b, meBox) ? 40 : 0) + (hud.filter(q => hit(b, q)).length + tags.filter(q => hit(b, q)).length + oth.filter(q => hit(b, q)).length) * 3; };
-          for (const k of [0, 1, 2, 3, 4]) for (const dir of [1, -1]) for (const dx of [0, -0.5, 0.5, -0.9, 0.9]) {
+          let best = null; const A = Math.max(1, m.w * m.h), ovr = (b, q) => Math.max(0, Math.min(b.l + b.w, q.r) - Math.max(b.l, q.l)) * Math.max(0, Math.min(b.t + b.h, q.b) - Math.max(b.t, q.t));
+          const cost = (ll, tt) => { const b = { l: ll, t: tt, w: m.w, h: m.h }; let c = (ll < M || tt < M || ll + m.w > W - M || tt + m.h > H - M ? 50 : 0) + (hit(b, meBox) ? 40 : 0);    
+            const sd = new Set(); for (const q of hud) if (hit(b, q)) { const f = ovr(b, q) / A, b0 = sd.has(q.sel) ? 0 : (sd.add(q.sel), 1); c += q.box || q.txt ? 4 * b0 + 12 * Math.max(f, ovr(b, q) / Math.max(1, (q.r - q.l) * (q.b - q.t))) : q.tap ? 2 * b0 + 8 * f : 1 * b0 + 4 * f; }    
+            for (const q of tags.concat(oth)) if (hit(b, q)) { const a = ovr(b, q); c += 4 + 12 * Math.max(a / A, a / Math.max(1, (q.r - q.l) * (q.b - q.t))); }    
+            return c; };
+          for (const k of [0, 1, 2, 3, 4, 5, 6, 7]) for (const dir of [1, -1]) for (const dx of [0, -0.5, 0.5, -0.9, 0.9]) {    
             const ll = cl(sx - m.w / 2 + dx * m.w, M, W - M - m.w), tt = dir > 0 ? sy - lift - m.h - k * 34 : sy + lift + k * 34, bx = cl(sx, ll + 10, ll + m.w - 10), by = dir > 0 ? tt + m.h : tt;
             let cross = 0; for (let i = 1; i < 8; i++) { const x = bx + (sx - bx) * i / 8, y = by + (sy - by) * i / 8; if (x > meBox.l && x < meBox.r && y > meBox.t && y < meBox.b) cross = 5; }    
             const c = (cost(ll, tt) + cross) * 1000 + k * 34 + Math.abs(dx) * m.w + (dir < 0 ? 20 : 0);
@@ -22809,8 +22991,9 @@ window.HELP_GIST = {
         if (r) { const x = r.left + r.size / 2, y = r.top + r.size / 2; if (x >= 0 && x <= W && y >= 0 && y <= H) { sx = x; sy = y; ts = r.size; pin = true; } }
         let l = m.dx === undefined || m.pin !== pin ? undefined : sx + m.dx, t = l === undefined ? undefined : sy + m.dy;
         const box = l === undefined ? null : { l, t, w: m.w, h: m.h };
-        if (!box || l < M - 2 || t < M - 2 || l + m.w > W - M + 2 || t + m.h > H - M + 2 || (hit(box, meBox) && now - (m.placedAt || 0) > 600)) {
-          [l, t] = this.markPlace(sx, sy, ts, m.w, m.h, pin, me, hud, ownB.concat(placedS, tags, evNow)); m.dx = l - sx; m.dy = t - sy; m.pin = pin; m.placedAt = now;    
+        const under = box && now - (m.placedAt || 0) > 900 ? hud.reduce((n, q) => n + (q.box || q.txt ? Math.max(0, Math.min(q.r, l + m.w) - Math.max(q.l, l)) * Math.max(0, Math.min(q.b, t + m.h) - Math.max(q.t, t)) : 0), 0) : 0;    
+        if (!box || l < M - 2 || t < M - 2 || l + m.w > W - M + 2 || t + m.h > H - M + 2 || (hit(box, meBox) && now - (m.placedAt || 0) > 600) || under > 0.2 * m.w * m.h) {
+          [l, t] = this.markPlaceBest(m, sx, sy, ts, pin, me, hud, ownB.concat(placedS, tags, evNow)); m.dx = l - sx; m.dy = t - sy; m.pin = pin; m.placedAt = now;    
         }
         put(m, l, t); evNow.push({ l, t, r: l + m.w, b: t + m.h });
         if (pin) {
@@ -22840,7 +23023,7 @@ window.HELP_GIST = {
       if (p.fight) { const e = this.bossEnt(); if (e) Object.assign(p.fight, { hp: Math.max(0.0001, U.r4(e.hp)), x: e.x, y: e.y }, e.type === "" ? { mode: e.shiftT > 0 ? e.next : e.mode, modeT: e.shiftT > 0 ? undefined : U.r4(e.modeT || 0) } : {}); p.fight.lockT = U.r4(p.lockT || 0); p.fight.guardT = U.r4(p.guardT || 0); }    
       return { v: SAVE_V, ver: GAME_VER, edited: this.edited ? 1 : undefined, rush: this.rush ? 1 : undefined, shipFix: 1, seed: this.seed, gid: this.gid, played: this.played, clock: this.clock == null ? undefined : U.r4(this.clock), clockNo: this.lhbNo || undefined, lhb: this.lhbRec || undefined, home: slot ? undefined : this.home, mark: slot ? undefined : this.mark || undefined, diff: this.diff.key, demo: this.demo() ? 1 : undefined, test: (this.test || (slot && slot !== this.slot && TEST_SLOTS.indexOf(slot) >= 0)) || undefined, savedAt: Date.now(), brief: this.brief(), world: this.world.serialize(), ents: this.ents.serialize(), chase: this.demoDone ? undefined : this.pursuit(),
           player: { x: p.x, y: p.y, fx: p.fx, fy: p.fy, hp: p.hp, food: p.food, warm: p.warm, sta: p.sta, staMax: p.staMax, san: p.san, cour: p.cour, bag: p.bag, sel: p.sel, home: p.home, readSteles: p.readSteles,
-            places: p.places, isles: p.isles, ashore: p.ashore || undefined, isleNews: p.isleNews, zones: p.zones, zoneNews: p.zoneNews, creatures: p.creatures, raftTaken: p.raftTaken, dragon: p.dragon, azure: p.azure, bai: p.bai, zhu: p.zhu, deathKeep: p.deathKeep, fallCause: p.fallCause || undefined, yu: p.yu || undefined, cun: p.cun || undefined, fight: p.fight, bosses: p.bosses, feats: p.feats, inBoss: p.inBoss, bossOut: p.bossOut, bossDeclined: p.bossDeclined, bossBuff: p.bossBuff, trialTries: p.trialTries, gates: p.gates, gateCredit: p.gateCredit || undefined, masses: p.masses, massOrder: p.massOrder, massNames: p.massNames, gold: p.gold || undefined, hardOnly: !!p.hardOnly, lowDiff: p.lowDiff, gongLost: p.gongLost, trophies: p.trophies, dead: p.dead, deadText: p.deadText, xuan: p.xuan, scrolls: p.scrolls, xuanjia: p.xuanjia, wish: p.wish, redeemed: p.redeemed, key2: p.key2, gongStele: p.gongStele, phos: p.phos, stump: p.stump, crack: p.crack, crackN: p.crackN, wei: p.wei && p.wei.todo && this.weiToasts && this.weiToasts.length ? Object.assign({}, p.wei, { toasts: this.weiToasts.slice(0, WEI_TOASTS_MAX) }) : p.wei, pavilion: p.pavilion, puppet: p.puppet, jingOld: p.jingOld, jingFor: p.jingFor, shade9: p.shade9, jingCour: p.jingCour, testKit: p.testKit, scaleTaken: p.scaleTaken, bed: p.bed, codex: p.codex, finished: p.finished, deaths: p.deaths, burn: p.burn, lastDay: p.lastDay, poisonT: p.poisonT, heatT: p.heatT, poisonPer: p.poisonPer, poisonBy: p.poisonBy || undefined, sailing: p.sailing, tools: p.tools, tool: p.tool, decayAt: p.decayAt, worn: p.worn, hitWin: p.hitWin, totemOff: p.totemOff, pouches: p.pouches, noGhostUntil: p.noGhostUntil, sanBoostUntil: U.r4(p.sanBoostUntil || 0), hpMax: p.hpMax, pillsMade: p.pillsMade, pillsEaten: p.pillsEaten, inFog: p.inFog, ship: p.ship, hold: p.hold || [], nestHints: p.nestHints, swimming: p.swimming, swimT: p.swimT, swimShips: p.swimShips || 0, meal: p.meal || undefined, sideAt: p.sideAt, fishLog: p.fishLog || undefined, mealN: p.mealN || undefined, wuhou: p.wuhou || undefined, visits: p.visits || undefined, firsts: p.firsts || undefined, readRain: p.readRain, readNight: p.readNight, plaqueDay: p.plaqueDay, shelt: p.shelt, granDay: p.granDay, jiao: p.jiao, kun: p.kun, rare: p.rare, regions: p.regions, xiu: p.xiu, zhong: p.zhong, tut: p.tut || undefined, idle: p.idle || undefined, awake: p.awake ? U.r4(p.awake) : undefined, stillT: p.stillT ? U.r4(p.stillT) : undefined, stillX: p.stillT ? p.stillX : undefined, stillY: p.stillT ? p.stillY : undefined, snowT: p.snowT ? U.r4(p.snowT) : undefined, knock: p.knock > 0 ? U.r4(p.knock) : undefined, chokeT: p.chokeT > 0 ? U.r4(p.chokeT) : undefined, chokePer: p.chokeT > 0 ? p.chokePer : undefined, chokeBy: p.chokeT > 0 && p.chokeBy || undefined, fearT: p.fearT > 0 ? U.r4(p.fearT) : undefined, confuseT: p.confuseT > 0 ? U.r4(p.confuseT) : undefined, snuffT: p.snuffT > 0 ? U.r4(p.snuffT) : undefined, craftLog: this.craftLogKeep(), warned: p.warned && typeof p.warned === 'object' && Object.keys(p.warned).length ? p.warned : undefined }, stats: this.stats };    
+            places: p.places, isles: p.isles, ashore: p.ashore || undefined, isleNews: p.isleNews, zones: p.zones, zoneNews: p.zoneNews, creatures: p.creatures, raftTaken: p.raftTaken, dragon: p.dragon, azure: p.azure, bai: p.bai, zhu: p.zhu, deathKeep: p.deathKeep, fallCause: p.fallCause || undefined, yu: p.yu || undefined, cun: p.cun || undefined, evLog: p.evLog && p.evLog.length ? p.evLog : undefined, fight: p.fight, bosses: p.bosses, feats: p.feats, inBoss: p.inBoss, bossOut: p.bossOut, bossDeclined: p.bossDeclined, bossBuff: p.bossBuff, trialTries: p.trialTries, gates: p.gates, gateCredit: p.gateCredit || undefined, masses: p.masses, massOrder: p.massOrder, massNames: p.massNames, gold: p.gold || undefined, hardOnly: !!p.hardOnly, lowDiff: p.lowDiff, gongLost: p.gongLost, trophies: p.trophies, dead: p.dead, deadText: p.deadText, xuan: p.xuan, scrolls: p.scrolls, xuanjia: p.xuanjia, wish: p.wish, redeemed: p.redeemed, key2: p.key2, gongStele: p.gongStele, phos: p.phos, stump: p.stump, crack: p.crack, crackN: p.crackN, wei: p.wei && p.wei.todo && this.weiToasts && this.weiToasts.length ? Object.assign({}, p.wei, { toasts: this.weiToasts.slice(0, WEI_TOASTS_MAX) }) : p.wei, pavilion: p.pavilion, puppet: p.puppet, jingOld: p.jingOld, jingFor: p.jingFor, shade9: p.shade9, jingCour: p.jingCour, testKit: p.testKit, scaleTaken: p.scaleTaken, bed: p.bed, codex: p.codex, finished: p.finished, deaths: p.deaths, burn: p.burn, lastDay: p.lastDay, poisonT: p.poisonT, heatT: p.heatT, poisonPer: p.poisonPer, poisonBy: p.poisonBy || undefined, sailing: p.sailing, tools: p.tools, tool: p.tool, decayAt: p.decayAt, worn: p.worn, hitWin: p.hitWin, totemOff: p.totemOff, pouches: p.pouches, noGhostUntil: p.noGhostUntil, sanBoostUntil: U.r4(p.sanBoostUntil || 0), hpMax: p.hpMax, pillsMade: p.pillsMade, pillsEaten: p.pillsEaten, inFog: p.inFog, ship: p.ship, hold: p.hold || [], nestHints: p.nestHints, swimming: p.swimming, swimT: p.swimT, swimShips: p.swimShips || 0, meal: p.meal || undefined, sideAt: p.sideAt, fishLog: p.fishLog || undefined, mealN: p.mealN || undefined, wuhou: p.wuhou || undefined, visits: p.visits || undefined, firsts: p.firsts || undefined, readRain: p.readRain, readNight: p.readNight, plaqueDay: p.plaqueDay, shelt: p.shelt, granDay: p.granDay, jiao: p.jiao, kun: p.kun, rare: p.rare, regions: p.regions, xiu: p.xiu, zhong: p.zhong, tut: p.tut || undefined, idle: p.idle || undefined, awake: p.awake ? U.r4(p.awake) : undefined, stillT: p.stillT ? U.r4(p.stillT) : undefined, stillX: p.stillT ? p.stillX : undefined, stillY: p.stillT ? p.stillY : undefined, snowT: p.snowT ? U.r4(p.snowT) : undefined, knock: p.knock > 0 ? U.r4(p.knock) : undefined, chokeT: p.chokeT > 0 ? U.r4(p.chokeT) : undefined, chokePer: p.chokeT > 0 ? p.chokePer : undefined, chokeBy: p.chokeT > 0 && p.chokeBy || undefined, fearT: p.fearT > 0 ? U.r4(p.fearT) : undefined, confuseT: p.confuseT > 0 ? U.r4(p.confuseT) : undefined, snuffT: p.snuffT > 0 ? U.r4(p.snuffT) : undefined, craftLog: this.craftLogKeep(), warned: p.warned && typeof p.warned === 'object' && Object.keys(p.warned).length ? p.warned : undefined }, stats: this.stats };    
     }
     ownsSave() {    
       let own = null; try { own = localStorage.getItem(TAB_KEY + '.' + this.slot); } catch (e) { own = null; }
@@ -22969,7 +23152,7 @@ window.HELP_GIST = {
       this.world.restore(s.world || {}, s.brief && s.brief.day);
       this.ents.restore(s.ents);
       const sp = s.player || {};
-      for (const k of ['x', 'y', 'fx', 'fy', 'hp', 'food', 'warm', 'sta', 'staMax', 'san', 'cour', 'bag', 'hold', 'nestHints', 'sel', 'home', 'readSteles', 'places', 'isles', 'ashore', 'isleNews', 'zones', 'zoneNews', 'creatures', 'raftTaken', 'dragon', 'azure', 'bai', 'zhu', 'deathKeep', 'fallCause', 'fight', 'bosses', 'feats', 'inBoss', 'bossOut', 'bossDeclined', 'bossBuff', 'roundPenal', 'bound', 'trialTries', 'gates', 'gateCredit', 'masses', 'massOrder', 'massNames', 'gold', 'hardOnly', 'lowDiff', 'gongLost', 'trophies', 'dead', 'deadText', 'xuan', 'jing', 'scrolls', 'xuanjia', 'wish', 'redeemed', 'key2', 'gongStele', 'phos', 'stump', 'crack', 'crackN', 'wei', 'pavilion', 'puppet', 'jingOld', 'jingFor', 'shade9', 'jingCour', 'testKit', 'scaleTaken', 'bed', 'codex', 'finished', 'deaths', 'burn', 'lastDay', 'poisonT', 'poisonPer', 'poisonBy', 'heatT', 'sailing', 'tools', 'tool', 'decayAt', 'worn', 'hitWin', 'totemOff', 'pouches', 'noGhostUntil', 'sanBoostUntil', 'hpMax', 'pillsMade', 'pillsEaten', 'inFog', 'ship', 'swimming', 'swimT', 'swimShips', 'meal', 'sideAt', 'fishLog', 'mealN', 'wuhou', 'visits', 'firsts', 'readRain', 'readNight', 'plaqueDay', 'shelt', 'granDay', 'jiao', 'kun', 'rare', 'regions', 'xiu', 'zhong', 'tut', 'idle', 'awake', 'stillT', 'stillX', 'stillY', 'snowT', 'knock', 'chokeT', 'chokePer', 'chokeBy', 'fearT', 'confuseT', 'snuffT', 'craftLog', 'warned', 'yu', 'cun']) if (sp[k] !== undefined) p[k] = sp[k];    
+      for (const k of ['x', 'y', 'fx', 'fy', 'hp', 'food', 'warm', 'sta', 'staMax', 'san', 'cour', 'bag', 'hold', 'nestHints', 'sel', 'home', 'readSteles', 'places', 'isles', 'ashore', 'isleNews', 'zones', 'zoneNews', 'creatures', 'raftTaken', 'dragon', 'azure', 'bai', 'zhu', 'deathKeep', 'fallCause', 'fight', 'bosses', 'feats', 'inBoss', 'bossOut', 'bossDeclined', 'bossBuff', 'roundPenal', 'bound', 'trialTries', 'gates', 'gateCredit', 'masses', 'massOrder', 'massNames', 'gold', 'hardOnly', 'lowDiff', 'gongLost', 'trophies', 'dead', 'deadText', 'xuan', 'jing', 'scrolls', 'xuanjia', 'wish', 'redeemed', 'key2', 'gongStele', 'phos', 'stump', 'crack', 'crackN', 'wei', 'pavilion', 'puppet', 'jingOld', 'jingFor', 'shade9', 'jingCour', 'testKit', 'scaleTaken', 'bed', 'codex', 'finished', 'deaths', 'burn', 'lastDay', 'poisonT', 'poisonPer', 'poisonBy', 'heatT', 'sailing', 'tools', 'tool', 'decayAt', 'worn', 'hitWin', 'totemOff', 'pouches', 'noGhostUntil', 'sanBoostUntil', 'hpMax', 'pillsMade', 'pillsEaten', 'inFog', 'ship', 'swimming', 'swimT', 'swimShips', 'meal', 'sideAt', 'fishLog', 'mealN', 'wuhou', 'visits', 'firsts', 'readRain', 'readNight', 'plaqueDay', 'shelt', 'granDay', 'jiao', 'kun', 'rare', 'regions', 'xiu', 'zhong', 'tut', 'idle', 'awake', 'stillT', 'stillX', 'stillY', 'snowT', 'knock', 'chokeT', 'chokePer', 'chokeBy', 'fearT', 'confuseT', 'snuffT', 'craftLog', 'warned', 'yu', 'cun', 'evLog']) if (sp[k] !== undefined) p[k] = sp[k];    
       if (Array.isArray(p.feats)) for (const f of p.feats) if (f && typeof f.text === 'string') f.text = Game.diffRename(f.text);    
       this.fixNums();    
       if (p.regions && typeof p.regions === 'object' && G.REGION_NAMES) {    
@@ -23281,6 +23464,7 @@ window.HELP_GIST = {
         "", "", "", "", "", "", "", "", "", "", "", "", "", "", "",
         "", "", "", "", "", "", "", "", "", "", "", "",
         "",
+        "",    
       ],
       en: [
         "", "", "",
@@ -23290,10 +23474,12 @@ window.HELP_GIST = {
         "", "", "", "", "",
         "", "", "", "", "", "",
         "",
+        "",    
       ],
       ja: [
         "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "",
         "", "", "", "", "", "", "", "", "",
+        "",    
       ],
     },
     a: {    
