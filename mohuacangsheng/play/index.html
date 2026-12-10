@@ -2238,6 +2238,30 @@ html.hud2.hud2-m:not(.layedit) #hud, html.hud2.hud2-w:not(.layedit) #hud { z-ind
 html.hud2:not(.layedit) #status .cal, html.hud2:not(.layedit) #status .st-x { display: none; }
 html.sd #pause-hud2-row { order: 14; }
 
+.bar.warm::before { content: ''; position: absolute; left: -4px; right: -4px; top: 50%; height: 2px; margin-top: -1px; background: rgba(28,26,23,.82); border-radius: 1px; pointer-events: none; z-index: 1; }
+.bar.warm.tcold > div { background: linear-gradient(180deg, #7d9dbf, #3f6286); }
+.bar.warm.thot > div { background: linear-gradient(180deg, #d9543a, #962a18); }
+html.sd .bar.warm.tcold > div { background: linear-gradient(180deg, #6f90b3, #3d5e82); }
+html.sd .bar.warm.thot > div { background: linear-gradient(180deg, #c8442e, #8f2716); }
+html #vitals .bar.warm.heat, html:root #vitals .bar.warm.heat { background: rgba(246,190,118,.62); }
+html #vitals .bar.warm.shu, html:root #vitals .bar.warm.shu { outline: 1.5px dashed rgba(180,57,42,.9); outline-offset: 2px; }
+@media (max-height: 500px) {
+  html:root #vitals .bar.warm::before { left: 50%; right: auto; top: 0; bottom: 0; width: 2px; height: auto; margin: 0 0 0 -1px; background: linear-gradient(rgba(28,26,23,.82) 0 5px, transparent 5px calc(100% - 5px), rgba(28,26,23,.82) calc(100% - 5px)); }
+}
+html.rot #vitals .bar.warm::before { left: 50%; right: auto; top: 0; bottom: 0; width: 2px; height: auto; margin: 0 0 0 -1px; background: linear-gradient(rgba(28,26,23,.82) 0 5px, transparent 5px calc(100% - 5px), rgba(28,26,23,.82) calc(100% - 5px)); }
+@media (pointer: coarse) and (min-height: 501px) and (min-width: 561px) {
+  html:not(.rot) #vitals .bar.warm::before { left: 50%; right: auto; top: 0; bottom: 0; width: 2px; height: auto; margin: 0 0 0 -1px; background: linear-gradient(rgba(28,26,23,.82) 0 5px, transparent 5px calc(100% - 5px), rgba(28,26,23,.82) calc(100% - 5px)); }
+}
+@media (pointer: fine) {
+  html.sd.sd-hbar:not(.rot) #vitals .bar.warm::before { left: 50%; right: auto; top: -3px; bottom: -3px; width: 2px; height: auto; margin: 0 0 0 -1px; }
+  html.sd.sd-hbar:not(.rot) #vitals .bar.warm.heat { background: rgba(246,190,118,.55); }
+  html.sd.sd-ring:not(.rot) #vitals .bar.warm > div { background: conic-gradient(from 180deg, var(--rc, #4a4238) calc(var(--p, 0.3) * 360deg), rgba(28,26,23,.13) 0); }
+  html.sd.sd-ring:not(.rot) #vitals .bar.warm.tcold { --rc: #4f7398; }
+  html.sd.sd-ring:not(.rot) #vitals .bar.warm.thot { --rc: #a8321a; }
+  html.sd.sd-ring:not(.rot) #vitals .bar.warm::before { left: 50%; right: auto; top: -3px; bottom: auto; width: 2px; height: 11px; margin: 0 0 0 -1px; z-index: 2; }
+  html.sd.sd-ring:not(.rot) #vitals .bar.warm.heat { background: rgba(250,212,158,.96); }
+}
+
 </style>
 <canvas id="world"></canvas>
 <div id="sd-vig" aria-hidden="true"></div>
@@ -2250,7 +2274,7 @@ html.sd #pause-hud2-row { order: 14; }
   <div id="vitals">
     <div class="bar hp"><div id="hpfill"></div><span id="hplabel">命</span></div>
     <div class="bar food"><div id="foodfill"></div><span id="foodlabel">飽</span></div>
-    <div class="bar warm"><div id="warmfill"></div><span id="warmlabel">暖</span></div>
+    <div class="bar warm"><div id="warmfill"></div><span id="warmlabel">溫</span></div>
     <div class="bar sta"><div id="stafill"></div><span id="stalabel">力</span></div>
     <div class="bar san"><div id="sanfill"></div><span id="sanlabel">愜</span></div>
   </div>
@@ -2358,17 +2382,16 @@ html.sd #pause-hud2-row { order: 14; }
       <div>
         <h3>活下去</h3>
         <ul>
-          <li><b>五條數值的閃</b>：命、飽、暖、力、愜意不到五成，外框每兩秒閃黃；不到四分之一每秒閃紅並彈窗一次（回到五成以上才再提醒）。宗師只閃。</li>
-          <li><b>命</b>：餓、冷、力盡、毒耗命；衣甲減獸傷。飽暖力愜都過七成五，血才慢慢回；藥療傷解毒。畫面泛紅是掉血。獸的命：鹿三十、蛇蛛蟾九十、豹狼一百六十、虎三百（敵對獸翻倍，撲咬一秒六一下、毒咬兩秒七一口）；石刀一下三十、石劍四十。兩隻虎至少相距十二格。</li>
-          <li><b>難度</b>：一日一律四百八十息，難度改的是消耗（見「日夜」）。<b>逍遙</b>：第十八夜起有魄；飽一日掉十、一夜掉暖二十，雪地水裡冷得慢一半，力回快一半；飽暖力七成就算吃飽穿暖，不夠時愜意每四十息才掉一點；魄蝕心每息 −3、行動慢三成；燈不被雨澆、雹砸；<b>野獸不先動手</b>（惹了才撲，二十息或走出十二格消氣）；死了可以還魂，或存檔回主頁，膽氣、東西、耐久都不掉，站起來三息不受傷、三格內的獸推開，落水的挪到岸上，餓死凍死的飽暖補到六十；不寐不罰、讀檔甩掉追兵不罰。<b>初履</b>：飽一日約四十、一夜掉暖五十，第十五夜起有魄、魄不變快，受傷九成、攻擊加一成。<b>人間</b>：飽一日約五十、一夜掉暖七十，第十二夜起有魄。<b>宗師</b>：飽一日五十五、一夜掉暖一百，第九夜起有魄，受傷加一成、攻擊九成，夜裡狼虎豹蛇一倍半。試玩玩到魄來的頭一夜過完。</li>
+          <li><b>五條數值的閃</b>：命、飽、溫、力、愜意不到五成（溫照離舒適多遠算），外框每兩秒閃黃；不到四分之一每秒閃紅並彈窗一次（回到五成以上才再提醒）。宗師只閃。</li>
+          <li><b>命</b>：餓、冷、熱、力盡、毒耗命；衣甲減獸傷。飽力愜都過七成五、溫在舒適附近，血才慢慢回；藥療傷解毒。畫面泛紅是掉血。獸的命：鹿三十、蛇蛛蟾九十、豹狼一百六十、虎三百（敵對獸翻倍，撲咬一秒六一下、毒咬兩秒七一口）；石刀一下三十、石劍四十。兩隻虎至少相距十二格。</li>
+          <li><b>難度</b>：一日一律四百八十息，難度改的是消耗（見「日夜」）。<b>逍遙</b>：第十八夜起有魄；飽一日掉十、一夜掉溫十，雪地水裡冷得慢一半，力回快一半；飽力七成、溫在舒適上下十五以內就算吃飽穿暖，不夠時愜意每四十息才掉一點；魄蝕心每息 −3、行動慢三成；燈不被雨澆、雹砸；<b>野獸不先動手</b>（惹了才撲，二十息或走出十二格消氣）；死了可以還魂，或存檔回主頁，膽氣、東西、耐久都不掉，站起來三息不受傷、三格內的獸推開，落水的挪到岸上，餓死的飽補到六十、凍死熱死的溫拉回三十、七十；不寐不罰、讀檔甩掉追兵不罰。<b>初履</b>：飽一日約四十、一夜掉溫二十五，第十五夜起有魄、魄不變快，受傷九成、攻擊加一成。<b>人間</b>：飽一日約五十、一夜掉溫三十五，第十二夜起有魄。<b>宗師</b>：飽一日五十五、一夜掉溫五十，第九夜起有魄，受傷加一成、攻擊九成，夜裡狼虎豹蛇一倍半。試玩玩到魄來的頭一夜過完。</li>
           <li><b>灶</b>：面向灶按 <kbd>F</kbd> 開灶（面板開著時遊戲停住）。火最多存九百九十九息。一件燒幾息：煤一百五十、木一百零五、竹六十、棉七十五、麻七十、果四十五、草三十、花二十五、棧九十、舊布衣五十。四格<b>柴架</b>：按柴旁的「存」整疊擺上（每格一種、至多六十四），之後點一格燒一個；拆灶連柴帶走。面前是灶，不管手上拿什麼，按 <kbd>F</kbd> 都先開它。</li>
           <li><b>存檔</b>：存在這個瀏覽器裡。<b>繼續遊戲</b>每十息自動存（切背景、關頁、回主頁也存），下回按它接著玩。「<b>存檔</b>」裡是八格<b>存檔點</b>，只有在暫停面板按「<b>存到</b>」才寫進去；點一格按「讀這格」從那一刻接著玩。「落筆」把新島寫進第一個空格（點過一格就寫那格；沒空格寫上回那格，有存檔要按兩次）；也可以在「存檔」裡按那一格的「在這格落筆」直接開。「繼續遊戲」裡沒存進任何一格的進度，讀別格或落筆會蓋掉，所以也要按兩次。刪格、覆蓋別局都按兩次。暫停面板可換難度（按兩次，日子照舊）。<b>匯出</b>：起始頁每格、暫停面板「匯出這一局」存成檔案（不行就給文字）；「匯入存檔」讀進選著的格。<b>Steam 版</b>跟著 Steam 雲端，沒有匯入：把 .json 放進 import 資料夾（Windows 是 <code>%APPDATA%\xieyi-shanhai\import</code>，「存檔」裡按「打開 import 資料夾」），重開遊戲就讀進第一個空格（檔名加上 .done）。試玩與完整版共用存檔與雲端：試玩這一局帶到完整版，從那個早晨接著玩。同一台電腦上每個 Steam 帳號各一份存檔與成就，Steam 沒開時記在第一個登入的帳號那份。讀不出來的格標「讀不出來」，可「匯出原文」。兩個分頁同時玩，後開的接手，先開的不再存。</li>
           <li><b>飽</b>：野果、烤魚、烤肉；生魚生肉傷身。烤肉另補命 +10、烤蛇 +8。野果每顆各記日子，先吃最陳的；放滿十五夜成醉果：吃了昏迷六十息，醒來飽 +2、愜意 +1、力 −5。</li>
-          <li><b>暖</b>：夜裡冷，雪上水中更冷；夜裡屋外一夜掉暖：逍遙二十、初履五十、人間七十、宗師一百（冬夜長掉得多）。離雪五格內待過五息越來越冷（屋裡、火邊不怕）。灶、火把、棉衣保暖。暖歸零每息掉命三；吃烤的有<b>熱氣</b>（每份九十息、至多一百五十），有熱氣凍不傷命。</li>
           <li><b>海</b>：<b>孤帆</b>一乘二、命一百二十五（料見「船」）。<b>船艙</b>在右下角，船不佔囊，最多三艘；點一下或按 <kbd>B</kbd> 選。<b>放船</b>：正對著水按 <kbd>F</kbd>，面前三乘三都要是水（灘、棧、別的船不算），船頭朝你面前。方圓三十格最多停四艘，多了最早那艘消失。<b>收船</b>：面向停著的船按 <kbd>F</kbd>，或在船上靠岸按 <kbd>F</kbd> 連人帶船收；船身要有一格跟岸共邊，茫茫海上收不回，人在水裡也收不了。漲潮淹的沙洲過得了船；退潮時船漂回最近的水。<b>上下船</b>都要正面走（不能斜跨），或正對著按 <kbd>E</kbd> 上船。<b>在船上</b>：<kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 在船身裡走，<kbd>1</kbd> 左 <kbd>2</kbd> 上 <kbd>3</kbd> 下 <kbd>4</kbd> 右開船，照方向以你那格為軸轉身，兩鍵一起按斜著開。<kbd>C</kbd> 輪著開船的介面（修船）→ 隨身製作 → 回遊戲。<b>修船</b>：孤帆至多四次（木板二／四／五／七），每次回九成（宗師七成五）。試玩的紙到海那邊的近島再往外一點為止，開到紙邊就停。<b>落水</b>：船毀落水，<b>六十息內</b>游上岸否則溺死（木板每塊多撐八息）；按 <kbd>F</kbd> 放下船艙裡的船，撐三／四／五息上船，一回至多三艘；游泳時飽、愜意、力掉快一倍、力不回，兵器少四分之一。</li>
-          <li><b>霧障</b>：第二日起，每日兩次各四分之一機會，附近陸上起一片霧（十八格上下、形狀一直變，最多三十格），一日後散。霧爬山渡海，只進不了四十五格以內的屋子。霧順風慢飄（每息約六分之一格），十格內有燈火、旺灶或你身上的光就躲開。走進去會問要不要用扇子吹散；不用，命、飽、暖、力、愜意各掉當下的一成（不致命）。扇子＝草四木一，一次性；選中按 <kbd>V</kbd> 也吹散三格內的霧。</li>
+          <li><b>霧障</b>：第二日起，每日兩次各四分之一機會，附近陸上起一片霧（十八格上下、形狀一直變，最多三十格），一日後散。霧爬山渡海，只進不了四十五格以內的屋子。霧順風慢飄（每息約六分之一格），十格內有燈火、旺灶或你身上的光就躲開。走進去會問要不要用扇子吹散；不用，命、飽、溫、力、愜意各掉當下的一成（不致命）。扇子＝草四木一，一次性；選中按 <kbd>V</kbd> 也吹散三格內的霧。</li>
           <li><b>雨</b>：一場四分之一到一日，隔一到四日再來。屋外淋雨的燈每盞每息有一點機會被澆壞（初履 1/4500、人間 1/2500、宗師 1/800；逍遙不壞）；四面有磚圍著的屋裡不怕。狀態列寫「雨」。</li>
-          <li><b>雪、雷雨</b>：雨起時有的成<b>雪</b>、有的成<b>雷雨</b>（照節氣，見「曆法」）。<b>雪</b>不澆燈，但屋外站著不動二十息，暖每息多掉二、力反掉 0.4，動一動、進屋、靠火就好。<b>雷雨</b>也澆燈，每三到七息在你十四格內落雷：要落的三乘三先亮一息（有細細的電聲），然後劈下：魄一律煙滅，人與獸挨灼（衣甲不減）——正中人二十獸六十、十字人十二獸三十六、四角人六獸十八；劈死的不留東西。三十八格以內的屋子（磚門窗墟圍著；地標屋舍、洞窟也算）裡打不到。落在水面的雷只有三分之一真落。雲裡偶有悶雷，只是聲音。</li>
+          <li><b>雪、雷雨</b>：雨起時有的成<b>雪</b>、有的成<b>雷雨</b>（照節氣，見「曆法」）。<b>雪</b>不澆燈，但屋外站著不動二十息，溫每息多掉一、力反掉 0.4，動一動、進屋、靠火就好。<b>雷雨</b>也澆燈，每三到七息在你十四格內落雷：要落的三乘三先亮一息（有細細的電聲），然後劈下：魄一律煙滅，人與獸挨灼（衣甲不減）——正中人二十獸六十、十字人十二獸三十六、四角人六獸十八；劈死的不留東西。三十八格以內的屋子（磚門窗墟圍著；地標屋舍、洞窟也算）裡打不到。落在水面的雷只有三分之一真落。雲裡偶有悶雷，只是聲音。</li>
           <li><b>背景聲</b>：照你站的地方響（草原、樹林、海浪、溪川、寺、灶火、屋裡聽雨、洞窟、沼澤、晴夜蟲鳴），交界慢慢淡入；屋外下雨小一半、暫停時小到三成。暫停面板「背景聲」調大小（最左是關），<kbd>N</kbd> 靜音一起關；起始頁右上角的「聲音」也能開關，設定會記住。</li>
           <li><b>和風、狂風</b>：晴天每日一成八起<b>和風</b>：屋外每五息愜意 +2。雨雪雷雨起時百分之六帶<b>狂風</b>：一天一個方向（換日轉向），每息百分之五把你吹一格（船上、水裡兩格），每十息至多兩回，三十八格以內的屋裡吹不著；四十格內的墟每息萬分之二吹倒、稻草人千分之三吹走。最長三日，雨雪停就停。</li>
           <li><b>湧</b>：海上偶爾起浪，彎彎的一長道「湧」順風推，碰岸就碎；常一組兩三道。一組浪只推你坐的船一次（孤帆一格），停著的船不動；有岸、船、獸擋著就停，船靠著岸推不動。湧不傷人。浪往下風走：春東風、夏南風、秋西風、冬北風，一半偏四十五度，狂風時照風向；離岸八格內的湧一律朝陸地拍。</li>
@@ -2376,7 +2399,7 @@ html.sd #pause-hud2-row { order: 14; }
           <li><b>觀天</b>：屋外按 <kbd>T</kbd> 抬頭，再按 <kbd>T</kbd> 或 <kbd>Esc</kbd> 低頭；屋裡、洞裡、水裡、打仗時看不了，挨打會回神；盯上你的獸、身上沒光時的魄逼近到五六格內，或雷要落在身旁，也會自己回過神來、很快低頭，近處有動靜時抬不了頭；危險從哪一邊來，天的那一邊會滲進朱墨（前方在下、身後在上），越近越濃。<kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>、方向鍵或拖曳轉頭，滾輪或 <kbd>+</kbd><kbd>−</kbd> 遠近，<kbd>空白</kbd> 換星官、西洋星座或不連線，滑鼠指著星看名字。星官照通行的中國星圖畫，三垣二十八宿三百多個，二十八宿、三垣與有名的幾個線亮、名字大。星照真的天文（北緯二十五度，台北 101 看出去的天），照時辰轉、照節氣換季；月照曆法圓缺，滿月時銀河看不見；偶有流星；白天只有太陽；陰天雨雪看不見。夜裡晴天看星，每五息愜意 +1。</li>
           <li><b>力</b>：每兩息回一點，取一次、打一下各耗一點，製作另計。力盡則每秒掉兩滴血。睡一覺全回；讀碑上限 +10。</li>
           <li><b>腳程</b>：方圓四格內沒有敵對生靈（魄也算），走路快五成（慢的地上照乘）；船上、水裡、撐竹筏不算。陸上走路整體慢一成。</li>
-          <li><b>愜意</b>：約每十七息掉一點（逍遙四十息）；飽暖力都過九成（逍遙七成）不掉，反而約每十三息回一點（膽氣高回得快）。製作 +8（同一配方六十息內再做只加 4、2、1）、睡床 +20、烤蟾 +10、讀地標 +10；每分鐘聽見鹿、雀、海浪各 +1。歸零神志不清、亂走，畫面泛藍。</li>
+          <li><b>愜意</b>：約每十七息掉一點（逍遙四十息）；飽力都過九成、溫在舒適上下五以內（逍遙七成、十五）不掉，反而約每十三息回一點（膽氣高回得快）。製作 +8（同一配方六十息內再做只加 4、2、1）、睡床 +20、烤蟾 +10、讀地標 +10；每分鐘聽見鹿、雀、海浪各 +1。歸零神志不清、亂走，畫面泛藍。</li>
           <li><b>膽氣</b>：採集、製作、斃獸都長，右上一圈一重，越高血、力、愜意回得越快（十重兩倍）；每重比上一重要得多（20、24.2、28.8……）。死了見「死」。八重造得了孤帆。</li>
           <li><b>毒</b>：蛇毒九秒、每秒一點五；十隻蜘蛛有一隻紅的毒蛛，見人就撲，毒減半；蟾毒五秒；無毒蛛惹了咬一口傷二。連咬不斷（間隔不過六息）滿十五口必死；畫面泛綠。藥解毒；生吃蟾也中毒。</li>
           <li><b>半友好的</b>：無毒蛛、蟾、野鷹、野牛不惹不打；惹了發紅變大衝過來：蛛蟾咬一口傷二，鷹啄十二，野牛頂五。蛛蟾二十息或走出十二格消氣，鷹十二息，野牛三十息或十八格。</li>
@@ -2388,7 +2411,7 @@ html.sd #pause-hud2-row { order: 14; }
           <li><b>沼澤</b>：極少見的濕地：走得慢、力反掉、發冷，力耗光就掉命；獸除了蟾都不進。選中棧面向沼按 <kbd>F</kbd> 搭上就好走。</li>
           <li><b>小屋</b>：磚門窗圍起的小屋裡不生生靈，誰也進不來。多小看難度：初履二十八格擋獸、十八格擋魄；人間十八格獸魄都擋；宗師十格擋獸，魄擋不住。</li>
           <li><b>魄</b>：魄來的頭一夜：逍遙第十八、初履第十五、人間第十二、宗師第九夜（頭十天下雪的夜不出）。魄穿磚（夠小的屋除外：牠進不來，隔著磚也蝕不了心），蝕心：四格內你身上與三格內都無光，愜意每秒 −4（宗師 −5、逍遙 −3）、力 −2。<b>身上的光</b>（火把、蠟燭、燈帽）只逼得退到六格外，每八到十四息最近那隻撲來；兩格內手裡的光每息一成被吹熄（八息點不著），燈帽吹不熄、蠟燭燒三倍。<b>地上的燈、火、旺灶</b>三格內才煙滅（隔磚不算）。夜裡在屋外每煙滅一隻，膽氣長這一重的 1%，燈帽少兩息。燈帽一根蠟燭一千息，身旁三格有別的光就不耗，燒完選中蠟燭按 V 續。數量：兩隻起，每兩夜多一隻，至多八隻（宗師十）；夜長時照夜長打折，冬至前後至多七隻（宗師九）。屋裡沒燈、八格內有魄，愜意每秒也掉約 0.43（逍遙 0.375），擋得住魄的小屋裡只掉三成（約 0.13）。白日藏於林中。</li>
-          <li><b>日夜</b>：一日四百八十息，從半夜算起：前四分之一凌晨黑夜、中間一半白天、後四分之一晚上黑夜。一日消耗照難度：飽一日逍遙十、初履約四十、人間約五十、宗師五十五；夜裡屋外一夜的冷二十、五十、七十、一百；愜意自己掉的，逍遙以外快一成五。燈帽蠟燭（一千息）、火把（一百八十息）、柴、雨澆燈照息算：夜長了，一根蠟燭撐的夜就少些；按日數算的（作物、節令、荷包、魄哪夜來）不變。新島從大清早起。數值算到小數點後四位，畫面一律整數，零頭攢著、過半就多顯示一點。</li>
+          <li><b>日夜</b>：一日四百八十息，從半夜算起：前四分之一凌晨黑夜、中間一半白天、後四分之一晚上黑夜。一日消耗照難度：飽一日逍遙十、初履約四十、人間約五十、宗師五十五；夜裡屋外一夜溫掉十、二十五、三十五、五十；愜意自己掉的，逍遙以外快一成五。燈帽蠟燭（一千息）、火把（一百八十息）、柴、雨澆燈照息算：夜長了，一根蠟燭撐的夜就少些；按日數算的（作物、節令、荷包、魄哪夜來）不變。新島從大清早起。數值算到小數點後四位，畫面一律整數，零頭攢著、過半就多顯示一點。</li>
           <li><b>睡</b>：日落後面向床按 <kbd>R</kbd> 睡到天明；愜意 +20；屋裡窗數÷面積過九分之一、七分之一、五分之一多回 5%、12%、20%，之後一整天愜意回快 5%。附近有魄睡不著，除非床邊三格有燈。</li>
           <li><b>不寐</b>：開局頭三日不算；醒著第四日起「倦」：力回慢一成五、愜意每七十息多掉一點、吃飽穿暖也不回，每六十到九十息打一次盹（一息動不了）。每多一日罰一倍，第八日起五倍封頂。睡一覺全消、死了歸零；逍遙不罰。右下角寫著罰幾倍。</li>
           <li><b>彈弓</b>：木二麻三，放進具欄（<kbd>Y</kbd> 拿出）。按 <kbd>E</kbd> 射面前九格內最近的獸：一下六，零點八息一發，耗石子一、力一、耐久一（共八十）；磚石山灶擋得住。傷輕挑釁重：被打的獸惱二十息（冒「怒」），你一進七格就直撲過來，不管光與晝夜。面前沒獸時 <kbd>E</kbd> 照常取東西。</li>
@@ -2449,17 +2472,16 @@ html.sd #pause-hud2-row { order: 14; }
       <div>
         <h3>Staying Alive</h3>
         <ul>
-          <li><b>Blinking bars</b>: a bar below half blinks yellow every two seconds; below a quarter, red every second, with one pop-up warning (not again until it recovers past half). On Grandmaster bars only blink.</li>
-          <li><b>HP</b>: lost to hunger, cold, exhaustion, poison and beasts (clothes and armour soften blows); a red tinge shows it falling. Medicine heals and cures poison; HP creeps back only while food, warmth, stamina and ease are all 75% or more. Beasts’ HP: deer 30; snake, spider, toad 90; leopard, wolf 160; tiger 300 (hostile ones maul every 1.6 seconds, venomous bites every 2.7). Tigers stay 12+ tiles apart. A stone saber does 30 a hit, a stone sword 40.</li>
-          <li><b>Difficulty</b>: chosen on the start page. <b>A day is 480 seconds on every difficulty</b>; difficulty sets what a day costs. <b>Carefree</b>: wraiths from night 18, 30% slower, gnawing a quarter less (−3 a second), and not at all with a light on you. Food −10 a day, a night outdoors −20 warmth, snow and water chill half as fast, stamina returns half again as fast; food, warmth and stamina at <b>70%</b> count as well kept (elsewhere 90%), and below that ease drops a point every 40 seconds (elsewhere about 17). Ground lamps never break in rain or hail. <b>Wild beasts never strike first</b>: tigers, leopards, wolves, snakes, wild boars and venomous spiders ignore you until struck or hit by a pebble, calming after 20 seconds or 12 tiles. Fall, and after half a second of grey choose “Rise where you fell” (a three-second count) or “Save and go to Main Menu”: nothing is lost; you are unharmed 3 seconds, beasts within 3 tiles are pushed back, you are moved ashore from water, and starving or freezing tops food and warmth up to 60. No sleeplessness penalty; shaking off a pursuer by loading is free. <b>First Steps</b>: food about −40 a day (20% slower), a night −50 warmth, wraiths from night 15 and never faster, damage taken 90%, dealt +10%. <b>Mortal Realm</b>: food about −50, a night −70, wraiths from night 12. <b>Grandmaster</b>: food −55, a night −100, wraiths from night 9, damage taken +10%, dealt 90%, and at night half again as many wolves, tigers, leopards and snakes. The demo runs until the end of the wraiths’ first night.</li>
+          <li><b>Blinking bars</b>: a bar below half (temperature counts by how far it strays from comfortable) blinks yellow every two seconds; below a quarter, red every second, with one pop-up warning (not again until it recovers past half). On Grandmaster bars only blink.</li>
+          <li><b>HP</b>: lost to hunger, cold, heat, exhaustion, poison and beasts (clothes and armour soften blows); a red tinge shows it falling. Medicine heals and cures poison; HP creeps back only while food, stamina and ease are all 75% or more and your temperature is near comfortable. Beasts’ HP: deer 30; snake, spider, toad 90; leopard, wolf 160; tiger 300 (hostile ones maul every 1.6 seconds, venomous bites every 2.7). Tigers stay 12+ tiles apart. A stone saber does 30 a hit, a stone sword 40.</li>
+          <li><b>Difficulty</b>: chosen on the start page. <b>A day is 480 seconds on every difficulty</b>; difficulty sets what a day costs. <b>Carefree</b>: wraiths from night 18, 30% slower, gnawing a quarter less (−3 a second), and not at all with a light on you. Food −10 a day, a night outdoors −10 temperature, snow and water chill half as fast, stamina returns half again as fast; food and stamina at <b>70%</b> with temperature within 15 of comfortable count as well kept (elsewhere 90% and 5), and below that ease drops a point every 40 seconds (elsewhere about 17). Ground lamps never break in rain or hail. <b>Wild beasts never strike first</b>: tigers, leopards, wolves, snakes, wild boars and venomous spiders ignore you until struck or hit by a pebble, calming after 20 seconds or 12 tiles. Fall, and after half a second of grey choose “Rise where you fell” (a three-second count) or “Save and go to Main Menu”: nothing is lost; you are unharmed 3 seconds, beasts within 3 tiles are pushed back, you are moved ashore from water, and starving tops food up to 60, while freezing or overheating brings temperature back to 30 or 70. No sleeplessness penalty; shaking off a pursuer by loading is free. <b>First Steps</b>: food about −40 a day (20% slower), a night −25 temperature, wraiths from night 15 and never faster, damage taken 90%, dealt +10%. <b>Mortal Realm</b>: food about −50, a night −35, wraiths from night 12. <b>Grandmaster</b>: food −55, a night −50, wraiths from night 9, damage taken +10%, dealt 90%, and at night half again as many wolves, tigers, leopards and snakes. The demo runs until the end of the wraiths’ first night.</li>
           <li><b>Stove</b>: <kbd>F</kbd> opens it. The fire holds 999 seconds at most (fuel beyond is refused). Burn times in seconds: coal 150, wood 105, bamboo 60, cotton 75, hemp 70, fruit 45, grass 30, flowers 25, boardwalk 90, old cloth clothes 50. Its four-slot <b>fuel rack</b>: “Store” under Add fuel stacks a fuel there (one kind a slot, up to 64); click a slot to burn one; it travels with the stove. <b>A stove in front of you opens on <kbd>F</kbd> whatever you hold</b>; turn away to do anything else.</li>
           <li><b>Saving</b>: saves live in this browser. <b>Continue</b> (top of the start page) saves itself every 10 seconds and when you switch away, close the page or go to the main menu. “<b>Saves</b>” beside it holds eight <b>save points</b> (island, difficulty, day, courage, deaths, save time), written only by “<b>Save to</b>” in the pause panel. “Load” a selected slot to carry on (it becomes Continue). “Begin” writes a new island to the slot you clicked, else the first empty, else the last played (shown beside it); or press “Begin here” on a slot under “Saves” to start there directly. Two presses are needed to overwrite a save or another game’s slot, to delete, and — while Continue holds progress saved in no slot — to load or Begin. The pause panel changes difficulty (two presses; day and hour kept). <b>Export</b> (on Continue and each slot, or “Export this game” when paused) saves a file (or gives text to copy); “Import save” in “Saves” reads one into the selected slot (two presses to replace). <b>On Steam</b>, saves follow Steam Cloud, without Import: put a web-exported .json in the import folder (Windows <code>%APPDATA%\xieyi-shanhai\import</code>; “Saves” shows where, “Open the import folder” opens it) and restart; it is read into the first empty slot and .done is added to the file’s name. Demo and full game share a save folder and cloud: carry this demo game into the full game and it goes on from that morning. Each Steam account on one computer has its own saves and achievements; with Steam off they go to the first account that signed in there. An unreadable save (damaged or from a newer version) is marked “Unreadable”, not empty: “Export raw” works, and Begin, import and delete there take two presses. In two tabs, the later takes over and the earlier stops saving, saying so.</li>
           <li><b>Food</b>: wild fruit, grilled fish, grilled meat; raw fish and meat harm you. Grilled meat also gives HP +10, grilled snake +8. Each fruit in a stack keeps its picking day: the slot shows how many nights the oldest has kept, and the oldest is eaten first. After 15 nights fruit ferments: eating it knocks you out 60 seconds as the world goes on, then food +2, ease +1, stamina −5.</li>
-          <li><b>Warmth</b>: nights are cold, colder on snow and in water. A night outdoors costs 20 warmth on Carefree, 50 on First Steps, 70 on Mortal Realm, 100 on Grandmaster (longer winter nights cost more). After 5 seconds within 5 tiles of snow, warmth drains ever faster until you leave (safe indoors or by a stove fire). Stoves, torches and cotton clothes help. At zero you lose 3 HP a second. Grilled fish, meat, snake or toad give <b>inner heat</b> (90 seconds a helping, up to 150): cold can’t hurt your HP meanwhile.</li>
           <li><b>The sea</b>: the skiff (1×2 tiles; 125 HP; recipe under “Boats”). <b>The hold</b> (bottom right) keeps up to three boats outside your bag, with HP and repairs; click or <kbd>B</kbd> selects. <b>Launch</b>: face water squarely and press <kbd>F</kbd>; the 3×3 ahead must be water (not tidal flats even flooded, boardwalks or boats); the prow points the way you face. At most four boats within 30 tiles (one more and you are warned the earliest vanishes). <b>Stow</b>: <kbd>F</kbd> at a moored boat (after a question; HP kept), or aboard and alongside to stow you with it; a hull tile must share an edge with shore, and never from the water or open sea. Flooded sandbars let boats pass, not launch; a boat stranded at ebb drifts to the nearest water that fits it. <b>Board</b> by walking straight on or facing it with <kbd>E</kbd>; walk straight ashore to leave (it stays). <b>Aboard</b>: <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> walk the deck; <kbd>1</kbd> left, <kbd>2</kbd> up, <kbd>3</kbd> down, <kbd>4</kbd> right sail, the whole hull on water, turning about your tile (you are told if there’s no room); two keys sail diagonally, the hull lying at random until released. <b>Boat panel</b> (<kbd>C</kbd> aboard; again for crafting, again to return): HP and repairs. <b>Repairs</b> (there, or planks + <kbd>F</kbd> at a moored boat): up to four (2, 4, 5, then 7 planks), each to 90% (75% on Grandmaster). The demo’s paper ends a little beyond the nearby isle; at its edge the boat stops. <b>Wrecked</b>: <b>swim ashore within 60 seconds</b> or drown (red countdown at bottom right; +8 seconds per plank in your bag), or press <kbd>F</kbd> to launch the selected (or first) hold boat and climb aboard over 3/4/5 seconds, three boats per fall at most. Swimming, food, ease and stamina drain twice as fast, stamina doesn’t return, weapons do a quarter less.</li>
-          <li><b>Fog banks</b>: from day 2, twice daily a one-in-four chance of fog nearby on land: about eighteen tiles, ever-changing (a tile over 5% covered counts; thirty at most), gone after a day. It crosses mountains and water; only a house of forty-five tiles or less keeps it out. It drifts on the wind (a sixth of a tile a second), shying from lamps, blazing stoves or carried light within ten tiles, and catches anyone without light. Entering, you are asked whether to fan it away; if not, HP, food, warmth, stamina and ease each lose a tenth of their value (never fatal), once per bank. A fan (4 grass + 1 wood) is used up; select it and press <kbd>V</kbd> to clear fog within three tiles.</li>
+          <li><b>Fog banks</b>: from day 2, twice daily a one-in-four chance of fog nearby on land: about eighteen tiles, ever-changing (a tile over 5% covered counts; thirty at most), gone after a day. It crosses mountains and water; only a house of forty-five tiles or less keeps it out. It drifts on the wind (a sixth of a tile a second), shying from lamps, blazing stoves or carried light within ten tiles, and catches anyone without light. Entering, you are asked whether to fan it away; if not, HP, food, temperature, stamina and ease each lose a tenth of their value (never fatal), once per bank. A fan (4 grass + 1 wood) is used up; select it and press <kbd>V</kbd> to clear fog within three tiles.</li>
           <li><b>Rain</b>: spells last a quarter to a whole day, one to four days apart. A lamp out in the rain has a truly random chance each second of being ruined (1/4500 First Steps, 1/2500 Mortal Realm, 1/800 Grandmaster, never on Carefree); in a house walled with brick on all four sides (doors count) it is safe. The status bar says “rain”.</li>
-          <li><b>Snow and thunderstorms</b>: some spells come as <b>snow</b> or <b>thunderstorms</b>, by season (see “Calendar”; the status bar says which). <b>Snow</b> spares lamps, but standing still outdoors 20 seconds costs 2 more warmth a second and drains 0.4 stamina a second instead of restoring it; move, go in or sit by a fire. <b>Thunderstorms</b> douse lamps like rain, and every 3–7 seconds a bolt falls within 14 tiles: its 3×3 square lights first, with a faint crackle, and it strikes a second later. Wraiths there are snuffed; you and beasts take centre 20/60, sides 12/36, corners 6/18 (burn, unaffected by armour; its kills leave nothing, tamed eagles included). A <b>house of 38 tiles or less</b> (walled by brick, doors, windows or ruins, at most 38 walkable tiles; landmark houses and caves count) keeps you safe and muffles the thunder. A bolt over open water falls only one time in three. Clouds also rumble, without bolts.</li>
+          <li><b>Snow and thunderstorms</b>: some spells come as <b>snow</b> or <b>thunderstorms</b>, by season (see “Calendar”; the status bar says which). <b>Snow</b> spares lamps, but standing still outdoors 20 seconds costs 1 more temperature a second and drains 0.4 stamina a second instead of restoring it; move, go in or sit by a fire. <b>Thunderstorms</b> douse lamps like rain, and every 3–7 seconds a bolt falls within 14 tiles: its 3×3 square lights first, with a faint crackle, and it strikes a second later. Wraiths there are snuffed; you and beasts take centre 20/60, sides 12/36, corners 6/18 (burn, unaffected by armour; its kills leave nothing, tamed eagles included). A <b>house of 38 tiles or less</b> (walled by brick, doors, windows or ruins, at most 38 walkable tiles; landmark houses and caves count) keeps you safe and muffles the thunder. A bolt over open water falls only one time in three. Clouds also rumble, without bolts.</li>
           <li><b>Ambience</b>: sounds follow where you stand — grassland, forest, shore, stream, temple, stove or rain indoors, cave, marsh, insects on clear nights — crossfading as you go; halved outdoors in rain, a third while paused or in a panel. Set it with the pause panel’s Ambience slider (far left is off); <kbd>N</kbd> mutes all, as does the Sound switch at the top right of the start page (the choice is remembered). All synthesised live.</li>
           <li><b>Breezes and gales</b>: a clear day has an 18% chance of a <b>breeze</b> (+2 ease every five seconds outside houses of 38 tiles or less). Rain, snow or thunder has a 6% chance of a <b>gale</b> (status bar “gale (… wind)”), blowing one way each day: every second a 5% chance of pushing you a tile downwind (two on a boat, boat and all, or in water), twice per ten seconds at most, never inside houses of 38 tiles or less. Ruins within 40 tiles fall at 2 in 10,000 a second, scarecrows blow away at 3 in 1,000. It lasts three days at most and stops with the rain or snow.</li>
           <li><b>Swells</b>: now and then curving crests of <span data-han>湧</span> roll downwind across the sea and break on the shore, often in sets of two or three. Each set pushes your boat once (a skiff 1 tile); shore, boats or beasts in the way stop it, swells can’t move a boat touching shore, and moored boats never move. Swells never hurt. Waves follow the season’s wind (spring east, summer south, autumn west, winter north), half the time 45° off, or the gale; within 8 tiles of shore swells always roll landward.</li>
@@ -2467,7 +2489,7 @@ html.sd #pause-hud2-row { order: 14; }
           <li><b>Watching the sky</b>: outdoors, <kbd>T</kbd> looks up, <kbd>T</kbd> or <kbd>Esc</kbd> down; not indoors, in caves, in water or mid-fight, and a blow brings you down (hunger and cold don’t). A beast that has marked you or a wraith when you carry no light closing within five or six tiles, or lightning about to strike beside you, also snaps you out of it and you look down quickly; you can’t look up while something stirs that close. Cinnabar ink seeps in from the side the danger comes from (ahead at the bottom, behind at the top), deeper as it nears. Turn with <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>, arrows or dragging; zoom with the wheel or <kbd>+</kbd><kbd>−</kbd>; <kbd>Space</kbd> cycles Chinese asterisms (all three hundred-odd of the Three Enclosures and twenty-eight lunar mansions, as on the standard Chinese star charts; the mansions, the Enclosures and a few famous asterisms are drawn brighter), Western constellations, no lines; point at a star for name and magnitude. Day shows only the sun. At night the sky is that of latitude 25° north, as seen from Taipei 101 (Pole Star 25° up), turning with hour and season; the moon follows the calendar, full on the fifteenth, hiding the Milky Way; meteors now and then. Clouds hide it in rain or snow. A clear night’s stargazing gives +1 ease every five seconds. The noon sun stands 88° high at the Summer Solstice, 42° at the Winter Solstice.</li>
           <li><b>Stamina</b>: one point back every two seconds; each gather and blow costs one, and crafting has its own cost. At zero you lose 2 HP a second. Sleep restores it all; reading a stele raises its cap by 10.</li>
           <li><b>Pace</b>: with nothing hostile within four tiles (wraiths count), you walk 50% faster, slow ground included. On land you also always walk 10% slower (the 50% multiplies on top). Neither applies on a boat, in water or rafting across water.</li>
-          <li><b>Ease</b>: drops a point about every seventeen seconds (forty on Carefree); with food, warmth and stamina all above 90% (70% on Carefree) it instead rises a point about every thirteen seconds (faster at higher courage). Crafting +8 (the same recipe within sixty seconds: 4, then 2, then 1), sleeping in a bed +20, grilled toad +10, reading a landmark +10; a deer’s call, sparrow song or waves +1 each, once a minute. At zero your mind wanders: you stagger off course and the screen turns blue.</li>
+          <li><b>Ease</b>: drops a point about every seventeen seconds (forty on Carefree); with food and stamina above 90% and temperature within 5 of comfortable (70% and 15 on Carefree) it instead rises a point about every thirteen seconds (faster at higher courage). Crafting +8 (the same recipe within sixty seconds: 4, then 2, then 1), sleeping in a bed +20, grilled toad +10, reading a landmark +10; a deer’s call, sparrow song or waves +1 each, once a minute. At zero your mind wanders: you stagger off course and the screen turns blue.</li>
           <li><b>Courage</b>: grows as you gather, craft and defeat beasts; each ring around the top-right map is a tier, and higher tiers speed the recovery of HP, stamina and ease (twice as fast at tier 10). Tiers cost 20, 24.2, 28.8, 33.8, 39.2… For deaths, see “Death”. Tier 8: you can build a skiff.</li>
           <li><b>Poison</b>: a snake bite poisons for 9 seconds at 1.5 a second. One spider in ten is a red venomous spider that pounces on sight (0.75 a second, 9 seconds); the others bite only when provoked, once, for 2. Toad poison lasts 5 seconds; raw toad poisons too. Bites no more than 6 seconds apart kill at the fifteenth; the screen tinges green. Medicine cures it.</li>
           <li><b>Wary creatures</b>: harmless spiders, toads, wild eagles and wild oxen leave you be unless provoked (a blow or slingshot hit); then they redden, swell and charge: spider or toad one bite for 2 (the red poison toad is venomous), eagle 12 a peck, ox 5 a butt. Spiders and toads calm after 20 seconds or 12 tiles, eagles 12 seconds, oxen 30 seconds or 18 tiles.</li>
@@ -2479,7 +2501,7 @@ html.sd #pause-hud2-row { order: 14; }
           <li><b>Marshes</b>: very rare, in wetland near water. Inside you drag your legs; stamina drains instead of recovering, you grow cold, and with stamina gone you lose HP as from exhaustion. Only toads enter. Lay a boardwalk (select it, face the marsh, <kbd>F</kbd>) for easy going; take it up and it comes back.</li>
           <li><b>Small rooms</b>: a small space closed by bricks, doors and windows: nothing spawns inside and only you get in. How small depends on difficulty: on First Steps, 28 tiles or fewer keeps out beasts (sparrows and eagles included), 18 or fewer wraiths too; on Mortal Realm, 18 for both; on Grandmaster, 10 for beasts, and nothing but light stops wraiths.</li>
           <li><b>Wraiths</b>: they first walk on night 18 on Carefree, 15 on First Steps, 12 on Mortal Realm, 9 on Grandmaster, and every night after (not on snowy nights within a game’s first ten days, any difficulty). They pass through bricks (not into small enough rooms, and can’t gnaw at you through those walls) and gnaw the mind: with one within 4 tiles and no light on or within 3 tiles of you, ease −4 a second (−5 Grandmaster, −3 Carefree) and stamina −2. Carried light (torch or candle in hand, lamp hat) only keeps them beyond 6 tiles, hovering 7–9 off, the nearest lunging every 8–14 seconds; within 2 tiles a light in hand has a 10% chance a second of blowing out for 8 seconds (a lamp hat can’t, but its candle burns triple). Only lamps, fires and blazing stoves on the ground burn them away, within 3 tiles and in sight (not through brick). Outdoors at night each one burned gives courage worth 1% of your tier and costs your lamp hat’s candle 2 seconds. A candle lasts 1000 seconds, idle at night while other light is within 3 tiles; when it burns out, select a candle and press V to refit it. Numbers: two at first, one more every two nights, up to eight (ten on Grandmaster); on nights longer than at the equinoxes the cap is multiplied by half a day ÷ night length, rounded (around the winter solstice seven at most on First Steps and Mortal Realm, nine on Grandmaster); short nights add none. On Carefree they are 30% slower. Indoors with no lamp and a wraith within 8 tiles, about −0.43 ease a second (0.375 on Carefree), only 30% of that (about −0.13) in a room that keeps wraiths out; one lamp inside ends it. By day they hide in the woods.</li>
-          <li><b>Day and night</b>: a day is 480 seconds on every difficulty, from midnight: a quarter of dark before dawn, half daylight (light from 5 to 7 a.m., dusk 5 to 7 p.m.), a quarter of night. Daily costs depend on difficulty (see “Difficulty”, “Warmth”); ease drains on its own 15% faster except on Carefree. Candles (1000 seconds), torches (180), stove fuel and rain’s lamp-ruining chance count in seconds; crops, festivals, purses and the wraiths’ first night in days. A new island starts in early morning. Values run to four decimals but show as whole numbers; repeated figures bank their fractions, never more than half a point off.</li>
+          <li><b>Day and night</b>: a day is 480 seconds on every difficulty, from midnight: a quarter of dark before dawn, half daylight (light from 5 to 7 a.m., dusk 5 to 7 p.m.), a quarter of night. Daily costs depend on difficulty (see “Difficulty”, “Temperature”); ease drains on its own 15% faster except on Carefree. Candles (1000 seconds), torches (180), stove fuel and rain’s lamp-ruining chance count in seconds; crops, festivals, purses and the wraiths’ first night in days. A new island starts in early morning. Values run to four decimals but show as whole numbers; repeated figures bank their fractions, never more than half a point off.</li>
           <li><b>Sleep</b>: after sunset, face a bed and press <kbd>R</kbd> to sleep till morning (not after sunrise): +20 ease. If the room’s windows ÷ its area exceed 1/9, sleep gives 5% more; 1/7, 12%; 1/5, 20%; and ease returns 5% faster all next day. With wraiths near you can’t sleep unless a lamp is within 3 tiles of the bed. Fermented fruit knocks you out briefly while hunger, cold, poison and beasts carry on.</li>
           <li><b>Sleeplessness</b>: a game’s first three days don’t count; after that, three full days awake (your fourth day) make you “Weary”: stamina 15% slower, ease drops one more point about every 70 seconds and won’t return even when fed and warm, and a dozing second every 60–90 seconds (eyelids droop, you can’t move). Each further day adds a step: ×2 on the fifth day awake, ×3 the sixth, ×4 the seventh, ×5 from the eighth (the cap), dozing more often. Sleeping or dying clears it. It applies on First Steps, Mortal Realm and Grandmaster; not on Carefree. The lower right shows your day awake and multiplier.</li>
           <li><b>Slingshot</b>: 2 wood + 3 hemp, in tool slots (<kbd>Y</kbd> or <kbd>P</kbd>). <kbd>E</kbd> looses a pebble at the nearest beast within 9 tiles ahead (crosshair shown): 6 damage, every 0.8 seconds, each costing a pebble, 1 stamina, 1 durability (80 in all). Brick, stone, mountain and stoves block it; water, grass and trees don’t. Little harm, great offence: a tiger, leopard, wolf, snake, spider, poison toad, eagle, wild boar or wild ox hit stays enraged 20 seconds (<span data-han>怒</span> overhead) and leaps at you within 7 tiles, light or dark, day or night (tigers and leopards leave the woods by day). With no beast ahead, <kbd>E</kbd> picks up as usual.</li>
@@ -2540,17 +2562,16 @@ html.sd #pause-hud2-row { order: 14; }
       <div>
         <h3>生きのびる</h3>
         <ul>
-          <li><b>五つの数値の点滅</b>：命、腹、暖、力、愜意が五割を切ると枠が二秒ごとに黄色く、四分の一を切ると一秒ごとに赤く点滅し、一度だけ知らせの窓が出る（五割以上に戻るまで次は出ない）。宗師は点滅だけ。</li>
-          <li><b>命</b>：飢え、寒さ、力尽き、毒、虎・豹・狼で減る（獣の傷は衣甲で減る）。腹・暖・力・愜意がみな七割五分以上でゆっくり戻る。薬で傷が癒え毒が解ける。画面が赤いのは減っているとき。虎どうしは十二マス以上離れている。獣の命：鹿三十、蛇・蜘蛛・蟾蜍九十、豹・狼百六十、虎三百（敵対する獣は倍。飛びかかりは一・六秒、毒の咬みつきは二・七秒に一度）。石の刀は一撃三十、石の剣は四十。</li>
-          <li><b>難易度</b>：タイトル画面で選ぶ。一日はどれも四百八十秒（腹と夜の寒さは「昼と夜」を見よ）。魄は逍遥十八・初履十五・人間十二・宗師九夜目から。<b>逍遥</b>：雪や水の中の冷えは半分、力の戻りは一倍半、腹・暖・力が<b>七割</b>で満ち足り（ほかは九割）、足りないときの愜意の減りは四十秒に一つ（ほかは約十七秒）。魄の蝕心は毎秒 −3、魄は三割遅い。地面の灯は雨でも雹でも壊れない。<b>野の獣は先に手を出さない</b>（怒らせれば襲い、二十秒か十二マス離れれば鎮まる）。死ぬと画面が灰色になり「その場で起き上がる」（三秒後）か「保存してタイトル画面へ」：胆力・持ち物・耐久は減らず、三秒は傷を受けず、三マス以内の獣は押しのけ、水の中ならいちばん近い岸へ、飢えや凍えなら腹と暖を六十まで補う。<b>初履</b>：魄が速くならない（逍遥も）、受ける傷は九割、攻撃は一割増し。<b>宗師</b>：受ける傷は一割増し、攻撃は九割、夜の狼・虎・豹・蛇は一倍半。体験版は魄が来る最初の夜が明けるまで。</li>
+          <li><b>五つの数値の点滅</b>：命、腹、温、力、愜意が五割を切る（温は快適からどれだけ離れたかで数える）と枠が二秒ごとに黄色く、四分の一を切ると一秒ごとに赤く点滅し、一度だけ知らせの窓が出る（五割以上に戻るまで次は出ない）。宗師は点滅だけ。</li>
+          <li><b>命</b>：飢え、寒さ、暑さ、力尽き、毒、虎・豹・狼で減る（獣の傷は衣甲で減る）。腹・力・愜意がみな七割五分以上で温が快適の近くにあれば、ゆっくり戻る。薬で傷が癒え毒が解ける。画面が赤いのは減っているとき。虎どうしは十二マス以上離れている。獣の命：鹿三十、蛇・蜘蛛・蟾蜍九十、豹・狼百六十、虎三百（敵対する獣は倍。飛びかかりは一・六秒、毒の咬みつきは二・七秒に一度）。石の刀は一撃三十、石の剣は四十。</li>
+          <li><b>難易度</b>：タイトル画面で選ぶ。一日はどれも四百八十秒（腹と夜の寒さは「昼と夜」を見よ）。魄は逍遥十八・初履十五・人間十二・宗師九夜目から。<b>逍遥</b>：雪や水の中の冷えは半分、力の戻りは一倍半、腹・力が<b>七割</b>、温が快適から十五以内で満ち足り（ほかは九割と五）、足りないときの愜意の減りは四十秒に一つ（ほかは約十七秒）。魄の蝕心は毎秒 −3、魄は三割遅い。地面の灯は雨でも雹でも壊れない。<b>野の獣は先に手を出さない</b>（怒らせれば襲い、二十秒か十二マス離れれば鎮まる）。死ぬと画面が灰色になり「その場で起き上がる」（三秒後）か「保存してタイトル画面へ」：胆力・持ち物・耐久は減らず、三秒は傷を受けず、三マス以内の獣は押しのけ、水の中ならいちばん近い岸へ、飢えなら腹を六十まで補い、凍えや暑さなら温を三十・七十に戻す。<b>初履</b>：魄が速くならない（逍遥も）、受ける傷は九割、攻撃は一割増し。<b>宗師</b>：受ける傷は一割増し、攻撃は九割、夜の狼・虎・豹・蛇は一倍半。体験版は魄が来る最初の夜が明けるまで。</li>
           <li><b>かまど</b>：向いて <kbd>F</kbd> で開く。火は最大九百九十九秒、超えるならくべられない。燃える秒数：石炭百五十、木百五、竹六十、綿七十五、麻七十、果実四十五、草三十、花二十五、桟九十、古い布の衣五十。四マスの<b>薪棚</b>：「薪」の段の「置く」でひと山載せ（一マス一種、最大六十四）、マスを押せば一つずつ燃やす。かまどを外せば薪ごと袋へ、置きなおしてもそのまま。<b>正面がかまどなら、手に何を持っていても <kbd>F</kbd> はまずそれを開く</b>：着る・移す・置くときは向きを変えること。</li>
           <li><b>セーブ</b>：このブラウザに保存される。タイトル画面のいちばん上の<b>続きから</b>は自動保存（十秒ごと、背後に回したとき、閉じたとき、タイトル画面に戻ったとき）。紙束「<b>セーブ</b>」の八つの<b>セーブポイント</b>（島の番号、難易度、日、胆力の段、死んだ回数、時刻）は、一時停止画面の「<b>ここに保存</b>」で押したときだけ書かれる。選んで「このスロットをロード」でそこから続く（「続きから」もこの一局に替わる）。「書きはじめる」は選んだスロット、なければ最初の空き、それもなければ前回のスロットに書く（わきに出る）。「セーブ」でスロットの「ここで書きはじめる」を押せば、そこからすぐ始まる。中身のあるスロットへの書きはじめ・別の一局の上書き・削除は二回押す。どのスロットにもない進み具合が「続きから」にあるときは、別のロードと書きはじめも二回。難易度は一時停止画面で替えられる（二回押す。日時はそのまま）。<b>書き出す</b>：「続きから」と各スロット、一時停止画面の「この一局を書き出す」でファイルに（できなければ文字列）。「セーブを取り込む」で選んだスロットへ読みこむ。<b>Steam 版</b>はセーブが Steam クラウドについて回り、取り込みボタンはない：書き出した .json を import フォルダ（Windows は <code>%APPDATA%\xieyi-shanhai\import</code>、「import フォルダを開く」で開ける）に入れて開きなおせば最初の空きスロットへ（ファイル名に .done）。体験版と製品版はセーブフォルダもクラウドも同じで、体験版のこの一局は製品版でその朝から続く（届かなければ書き出して import へ）。一台のパソコンでも Steam アカウントごとにセーブと実績は別々。Steam を起動していないときは、そこで最初にサインインしたアカウントの分に記す。壊れたセーブや新しい版のセーブは「読めない」と出て「原文を書き出す」ができる。二つのタブで遊ぶと、あとから開いたほうが引き継ぎ、先のほうは保存をやめる。</li>
           <li><b>腹</b>：野の果実、焼き魚、焼き肉で満ちる。生の魚や肉は体に障る。焼き肉はさらに命 +10、焼き蛇 +8。果実は一つずつ摘んだ日を覚え、古いものから食べる。十五夜で醸れた果実になる：食べると一刻（六十秒）眠りこみ（まわりは動く）、目覚めると腹 +2、愜意 +1、力 −5。</li>
-          <li><b>暖</b>：夜は冷え、雪の上と水の中はもっと冷える。夜に外で過ごすと一夜で暖が逍遥二十、初履五十、人間七十、宗師百減る（冬は夜が長いぶん多い）。雪から五マス以内に五秒いると減りがだんだん速くなる（家の中や火のそばは平気）。かまどのそば、松明、綿の衣で暖まる。零で毎秒命 −3。焼き魚・焼き肉・焼き蛇・焼き蟾蜍で<b>ぬくもり</b>がつき（一つ九十秒、最大百五十）、そのあいだは凍えても命が減らない。</li>
           <li><b>海</b>：<b>孤帆</b>（一×二、命百二十五。作り方は「船」）。船は袋に入らず、右下の<b>船倉</b>に三艘まで（押すか <kbd>B</kbd> で選ぶ）。<b>下ろす</b>：水に正面から（斜め不可）向いて <kbd>F</kbd>、正面の三×三がみな水（浅い水・深い水・湖・川・池。灘——満ち潮でも——・桟・船は不可）なら、船首を正面にして下ろせる。半径三十マスに四艘までで、超えればいちばん早く下ろした船が消える（先に知らせる）。<b>しまう</b>：泊めた船に向いてもう一度 <kbd>F</kbd>（訊いてから）、船の上で岸に着いて <kbd>F</kbd> なら人ごと。船体の一マスが岸と辺で接していること（斜め不可）、水の中からは不可。満ち潮には水につかった砂州を越えられ、潮が引く瞬間に砂州にある船は近くの水へ流れる。<b>乗り降り</b>：横から正面に歩くか向いて <kbd>E</kbd>、降りるのも正面から岸へ。<b>船の上</b>：<kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> で船体の中を歩き、<kbd>1</kbd> 左 <kbd>2</kbd> 上 <kbd>3</kbd> 下 <kbd>4</kbd> 右で船を動かす（船体がみな水であること）。船体は進む向きに長くなり、あなたのマスを軸に回る。<kbd>C</kbd> で船の画面（命、修理）、二度目で製作、三度目でゲームへ。<b>修理</b>（船の画面か、木の板を持って泊めた船に <kbd>F</kbd>）：四回まで（板二／四／五／七）、毎回上限の九割まで（宗師は七割五分）。体験版の紙は近くの島の少し先まで、紙の端で船は止まる。<b>落水</b>：船が壊れたら<b>六十秒のうちに</b>岸へ泳がなければ溺れる（袋の木の板一枚につき八秒のびる）。<kbd>F</kbd> で船倉の船を下ろせば三／四／五秒で乗れる（一度の落水で三艘まで）。泳いでいるあいだ腹・愜意・力の減りは倍、力は戻らず、武器は四分の一弱い。</li>
-          <li><b>霧</b>：二日目から毎日二度、それぞれ四分の一の確率で近くの陸に霧が立つ（十八マス前後、形が変わり、マスの 5% 以上を覆えば霧、最大三十マス、一日で散る）。山も海も越え、四十五マス以下の囲った家にだけ入れない。毎秒六分の一マスほど漂い、十マス以内に灯火・強く燃えるかまど・身の光があれば逃げ、なければ風まかせ。入ると扇子を使うか訊かれ、使わなければ命・腹・暖・力・愜意がいまの一割減る（命取りにはならない、同じ霧では一度だけ）。扇子＝草四・木一、使い切り、選んで <kbd>V</kbd> でも三マス以内を散らせる。</li>
+          <li><b>霧</b>：二日目から毎日二度、それぞれ四分の一の確率で近くの陸に霧が立つ（十八マス前後、形が変わり、マスの 5% 以上を覆えば霧、最大三十マス、一日で散る）。山も海も越え、四十五マス以下の囲った家にだけ入れない。毎秒六分の一マスほど漂い、十マス以内に灯火・強く燃えるかまど・身の光があれば逃げ、なければ風まかせ。入ると扇子を使うか訊かれ、使わなければ命・腹・温・力・愜意がいまの一割減る（命取りにはならない、同じ霧では一度だけ）。扇子＝草四・木一、使い切り、選んで <kbd>V</kbd> でも三マス以内を散らせる。</li>
           <li><b>雨</b>：昼も夜も降り、一度に四分の一日から一日、やんで一〜四日でまた降る。外の灯は一つごとに毎秒ごくわずかな確率（初履 1/4500、人間 1/2500、宗師 1/800、本当の乱数）で壊れてなくなる。四方を煉瓦で囲った家の中（扉も一方と数える）と逍遥の灯は平気。状態欄に「雨」と出る。</li>
-          <li><b>雪と雷雨</b>：雨が降りはじめるとき、あるものは<b>雪</b>、あるものは<b>雷雨</b>になる（状態欄に出る。時期は「暦」を見よ）。<b>雪</b>は灯を壊さないが、外で二十秒じっと立っていると暖が毎秒さらに二減り、力は戻らずかえって毎秒 0.4 減る——歩くか、家に入るか、火のそばへ。<b>雷雨</b>は雨と同じく灯を壊し、三〜七秒ごとに半径十四マス以内に雷が落ちる：落ちる三×三がまず光り（真ん中、十字、四隅の順に明るい）、かすかな電気の音（近いほど大きい）がして、一秒後に落ちる。中の魄は消え、人と獣は真ん中で人二十・獣六十、十字で十二・三十六、四隅で六・十八（灼、衣甲で減らない。雷で死んだものは何も残さず、飼った鷹も同じ）。<b>三十八マス以内の家</b>（四方を煉瓦・扉・窓・墟で囲み、中の歩けるマスが三十八以下。地標の建物や洞窟も）には落ちない。雷が水面を選んだときは三回に一回しか落ちない。雲の中の遠雷は音だけ。</li>
+          <li><b>雪と雷雨</b>：雨が降りはじめるとき、あるものは<b>雪</b>、あるものは<b>雷雨</b>になる（状態欄に出る。時期は「暦」を見よ）。<b>雪</b>は灯を壊さないが、外で二十秒じっと立っていると温が毎秒さらに一減り、力は戻らずかえって毎秒 0.4 減る——歩くか、家に入るか、火のそばへ。<b>雷雨</b>は雨と同じく灯を壊し、三〜七秒ごとに半径十四マス以内に雷が落ちる：落ちる三×三がまず光り（真ん中、十字、四隅の順に明るい）、かすかな電気の音（近いほど大きい）がして、一秒後に落ちる。中の魄は消え、人と獣は真ん中で人二十・獣六十、十字で十二・三十六、四隅で六・十八（灼、衣甲で減らない。雷で死んだものは何も残さず、飼った鷹も同じ）。<b>三十八マス以内の家</b>（四方を煉瓦・扉・窓・墟で囲み、中の歩けるマスが三十八以下。地標の建物や洞窟も）には落ちない。雷が水面を選んだときは三回に一回しか落ちない。雲の中の遠雷は音だけ。</li>
           <li><b>環境音</b>：立っている場所の音が鳴る（草原、森、海辺、谷川、寺、家の中のかまど、家で聞く雨、洞窟、沼、晴れた夜の虫）。境目でゆっくり替わり、屋外の雨では半分、一時停止や画面を開いているときは三割。大きさは一時停止画面の「環境音」で（左いっぱいで消える）、<kbd>N</kbd> の消音でも消える。タイトル画面右上の「音」でも切り替えられ、設定は覚えておく。</li>
           <li><b>そよ風と強風</b>：晴れた日は毎日一割八分で<b>そよ風</b>が吹き、三十八マス以内の家の外にいれば五秒ごとに愜意 +2。雨・雪・雷雨の始まりに六パーセントで<b>強風</b>をともなう：一日一方向（日ごとに替わる）、毎秒五パーセントであなたを風下へ一マス（船ごと、水の中は二マス）、十秒に二回まで。三十八マス以内の家の中は無事。半径四十マスの墟は毎秒一万分の二、案山子は千分の三で倒れる。最長三日、雨雪がやめばやむ。</li>
           <li><b>湧</b>：海にはときどき「湧」の字が弧を描く小波が風下へ寄せ、岸で砕ける。よく二、三本並ぶ。一組は乗っている船を一度だけ押し（孤帆は一マス）、泊めた船は押さない。岸・船・獣の前で止まり、岸に着けた船は動かない。湧は傷つけない。向きは春は東風、夏は南風、秋は西風、冬は北風の風下（半分は四十五度それる）、強風なら風向きどおり。岸から八マス以内の湧はかならず陸へ向かう。</li>
@@ -2558,7 +2579,7 @@ html.sd #pause-hud2-row { order: 14; }
           <li><b>空を見る</b>：外で <kbd>T</kbd> で見上げ、もう一度 <kbd>T</kbd> か <kbd>Esc</kbd> でうつむく。家・洞窟・水の中・戦いの最中は見られず、打たれれば戻る（飢えや凍えは別）。こちらに目をつけた獣、明かりのないときの魄が五、六マスまで迫るか、すぐそばに雷が落ちそうになっても、我に返ってすばやくうつむく。近くに気配があるうちは見上げられない。危険が来る側の空の端から朱の墨がにじみ（前は下、後ろは上）、近いほど濃い。<kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>、方向キー、ドラッグで首を回し、ホイールか <kbd>+</kbd><kbd>−</kbd> で遠近、<kbd>スペース</kbd>で星官（通行の中国星図どおり三垣二十八宿の三百あまり。二十八宿・三垣と名高いいくつかは線を明るく）・西洋の星座・線なし、星にマウスで名と等級。昼は太陽だけ。晴れた夜の星は本当の天文どおり（北緯二十五度、台北101から見た空、時刻と節気で回る）：夏は天の川・織女と牽牛・心宿二、冬は参宿と天狼、南にときどき老人星。月は暦どおり（一日は見えず十五日は満月、満ちれば天の川は消える）。ときどき流れ星、曇りと雨雪は雲。晴れた夜は五秒ごとに愜意 +1。太陽は節気の赤緯どおり（夏至の正午は八十八度、冬至は四十二度）。</li>
           <li><b>力</b>：二秒ごとに一つ戻り、一回取る・一回打つごとに一つ使い、製作は別に数える。力が尽きると毎秒二つ命が減る。ひと眠りで全快。碑を読めば上限 +10。</li>
           <li><b>足どり</b>：半径四マスに敵対する生き物（魄も）がいなければ、歩くのが五割速い（歩きにくい地面でも）。陸の歩みは全体に一割遅く、五割増しはその上に掛ける。船の上、水の中、竹の筏ではどちらもない。</li>
-          <li><b>愜意</b>：約十七秒ごとに一つ減る（逍遥は四十秒）。腹・暖・力がみな九割以上（逍遥は七割）なら減らず、約十三秒ごとに一つ戻る（胆力が高いほど速い）。製作 +8（同じ作り方を六十秒以内にくり返すと 4、2、1）、寝床で眠る +20、焼き蟾蜍 +10、地標を読む +10、鹿の声・雀のさえずり・波の音がそれぞれ一分ごとに +1。零になると正気を失い、ときどきでたらめに歩き、画面が青みがかる。</li>
+          <li><b>愜意</b>：約十七秒ごとに一つ減る（逍遥は四十秒）。腹・力がみな九割以上で温が快適から五以内（逍遥は七割と十五）なら減らず、約十三秒ごとに一つ戻る（胆力が高いほど速い）。製作 +8（同じ作り方を六十秒以内にくり返すと 4、2、1）、寝床で眠る +20、焼き蟾蜍 +10、地標を読む +10、鹿の声・雀のさえずり・波の音がそれぞれ一分ごとに +1。零になると正気を失い、ときどきでたらめに歩き、画面が青みがかる。</li>
           <li><b>胆力</b>：採集・製作・獣を倒すことで伸び、右上の地図の一回りが一段。高いほど命・力・愜意の戻りが速い（十段で倍）。要る量は 20、24.2、28.8、33.8、39.2……と増える。死ねば減る（「死」を見よ）。八段で孤帆が造れる。</li>
           <li><b>毒</b>：蛇の毒は九秒、毎秒一・五。蜘蛛の十匹に一匹は赤い毒蜘蛛で、人を見ると飛びかかり、毒は蛇の半分（毎秒〇・七五、九秒）。蟾蜍の毒は五秒。毒のない蜘蛛は怒らせたときだけ咬む（傷二）。六秒以内の間隔で十五口咬まれれば必ず死ぬ。画面が緑がかる。薬で解け、生の蟾蜍でもあたる。</li>
           <li><b>半ば友好なもの</b>：毒のない蜘蛛、蟾蜍、野の鷹、野牛は、かまわなければ襲わない。打つか撃てば赤く大きくなって突っこむ：蜘蛛と蟾蜍はひと咬み傷二（毒蟾蜍は毒あり）、鷹のつつき十二、野牛の角突き五。蜘蛛と蟾蜍は二十秒か十二マス、鷹は十二秒、野牛は三十秒か十八マスで落ち着く。</li>
@@ -2570,7 +2591,7 @@ html.sd #pause-hud2-row { order: 14; }
           <li><b>沼</b>：ごくまれで、水に近い湿地にある。入れば足が遅く、力は戻らずかえって減り、体が冷える（力が尽きれば命が減る）。蟾蜍のほかの獣は入らない。桟を選んで沼に <kbd>F</kbd> で渡せば歩きやすい。外せば桟は戻る。</li>
           <li><b>小屋</b>：煉瓦・扉・窓で囲った小さな空間には生き物が生まれず、あなたのほかは入れない。大きさは難易度しだい：初履は 28 マス以内で獣（雀、鷹も）、18 マス以内で魄も防ぐ。人間は 18 マスで獣も魄も防ぐ。宗師は 10 マスで獣だけ、魄は光で防ぐしかない。</li>
           <li><b>魄</b>：最初の夜は逍遥十八・初履十五・人間十二・宗師九夜目、はじめは二体（はじめの十日の雪の夜は出ない）。煉瓦をすり抜け（小さな小屋は別：入れず、煉瓦越しに心も蝕めない。「小屋」を見よ）、心を蝕む：四マス以内にいて、あなたにも三マス以内にも光がなければ愜意が毎秒 −4（宗師 −5、逍遥 −3）、力 −2。<b>身の光</b>（手の松明・蠟燭、灯の帽子）は六マスの外へ退けるだけで、魄は七〜九マスをうろつき、八〜十四秒ごとにいちばん近い一体が飛びかかる。二マス以内では手の光が毎秒一割で吹き消され、八秒つかない。灯の帽子は消えないが蠟燭が三倍速く燃える。<b>地面の灯・火・強く燃えるかまど</b>の三マス以内（見えていること、煉瓦越しは不可）で消える。夜に外にいて一体消えるごとに胆力がいまの段の 1%、灯の帽子の蠟燭は二秒減る。灯の帽子は蠟燭一本千秒、夜に三マス以内にほかの光があれば減らない（尽きたら蠟燭を選んで V）。二夜ごとに一体増え、最大八体（宗師十体）。夜が春分・秋分より長ければ上限に「半日 ÷ その夜の長さ」を掛けて四捨五入（冬至のころ人間・初履七体、宗師九体）。逍遥では三割遅い。灯のない家で八マス以内に魄がいれば愜意が毎秒約 0.43（逍遥 0.375）減る（魄を防げる小屋の中なら三割、約 0.13）。昼は林に隠れる。</li>
-          <li><b>昼と夜</b>：一日はどの難易度も四百八十秒、真夜中から：はじめの四分の一が明け方の闇、真ん中の半分が昼、最後の四分の一が夜（季節で変わる、「暦」を見よ）。<b>一日の消耗</b>：腹は人間約五十、逍遥十、初履約四十、宗師五十五。夜に外で過ごせば暖が人間七十、逍遥二十、初履五十、宗師百（昼と夜を半分として）。愜意がひとりでに減るのは逍遥以外さらに一割五分速い。灯の帽子の蠟燭（千秒）、松明（百八十秒）、かまどの薪、雨で灯が壊れる見込みは秒で、作物・節句・巾着・魄の夜は日で数える。新しい島は早朝から。計算は小数点以下四桁、見えるのは整数（くり返す数は端数をためて、見える合計は本当の値と半分以上ずれない）。</li>
+          <li><b>昼と夜</b>：一日はどの難易度も四百八十秒、真夜中から：はじめの四分の一が明け方の闇、真ん中の半分が昼、最後の四分の一が夜（季節で変わる、「暦」を見よ）。<b>一日の消耗</b>：腹は人間約五十、逍遥十、初履約四十、宗師五十五。夜に外で過ごせば温が人間三十五、逍遥十、初履二十五、宗師五十（昼と夜を半分として）。愜意がひとりでに減るのは逍遥以外さらに一割五分速い。灯の帽子の蠟燭（千秒）、松明（百八十秒）、かまどの薪、雨で灯が壊れる見込みは秒で、作物・節句・巾着・魄の夜は日で数える。新しい島は早朝から。計算は小数点以下四桁、見えるのは整数（くり返す数は端数をためて、見える合計は本当の値と半分以上ずれない）。</li>
           <li><b>眠る</b>：日が暮れたら寝床に向いて <kbd>R</kbd>、朝まで眠る（昼は眠れない）。愜意 +20。家の窓の数 ÷ 広さが九分の一、七分の一、五分の一を超えれば 5%、12%、20% 多く戻り、その日一日愜意の戻りが 5% 速い。近くに魄がいると眠れない（寝床の三マス以内に灯があれば眠れる）。醸れた果実の眠りは「腹」を見よ。</li>
           <li><b>不寐</b>：はじめの三日は数えない。そのあと三日続けて起きていれば（四日目から）「倦」：力の戻りが一割五分遅く、愜意が約七十秒ごとに一つ多く減り、満ち足りても戻らず、六十〜九十秒ごとに一秒居眠りする。罰は一日ごとに一倍増し、八日目から五倍で頭打ち（居眠りも頻繁に）。眠るか死んでやりなおせば零。逍遥では罰がない。右下に日数と倍数が出る。</li>
           <li><b>パチンコ</b>：木二・麻三、道具欄に入れる（<kbd>Y</kbd> か <kbd>P</kbd> で持つ）。獣に向いて <kbd>E</kbd>、正面九マス以内のいちばん近い一体へ小石を撃つ（照準が出る）。一撃六、〇・八秒に一発、小石一・力一・耐久一（耐久八十）。煉瓦・石・山・かまどにさえぎられ、水と草木は通る。撃たれた虎・豹・狼・蛇・蜘蛛・毒蟾蜍・鷹・猪・野牛は二十秒怒り（頭に「怒」）、七マス以内に入れば光も昼夜もかまわず飛びかかる（虎と豹は昼でも林を出る）。九マス以内に獣がいなければ <kbd>E</kbd> はふつうに取る。</li>
@@ -4280,10 +4301,10 @@ window.XIEYI_SD_BG = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAY
     '雪': { s: 11, walk: 0.7, kind: 'ground', ink: INK.snow, flavor: '高處積雪，寒。', enFlavor: 'Snow on high ground. Cold.' },
     '路': { s: 13, walk: 1.4, kind: 'ground', ink: INK.sand, flavor: '走的人多了，也便成了路。', enFlavor: 'When enough people walk it, it becomes a path.' },
     '灘': { s: 22, walk: 1.2, kind: 'ground', ink: INK.sand, flavor: '潮退則沙，潮漲則水。', enFlavor: 'Sand at low tide, water at high tide.' },
-    '沼': { s: 8, walk: 0.3, kind: 'ground', bog: true, ink: INK.bog, flavor: '爛泥沼澤，極少見。走進去慢得像拖著腿，力不回反掉（約每息一點五）、身子發冷（每息暖 −0.6）；力耗盡就跟累倒一樣，每息掉命二。獸除了蟾都不進沼。選中棧面向它按 F 搭上棧就好走了（木板不再鋪棧）。', enFlavor: 'A muddy marsh, very rare. Wading in is like dragging your legs: stamina drains instead of recovering (about 1.5 a second) and you chill (warmth −0.6 a second). Run out of stamina and it is like collapsing from exhaustion: HP −2 a second. No beast but the toad will enter a marsh. Select a boardwalk, face the marsh and press F to lay it, and the going is easy (planks won’t do).' },
+    '沼': { s: 8, walk: 0.3, kind: 'ground', bog: true, ink: INK.bog, flavor: '爛泥沼澤，極少見。走進去慢得像拖著腿，力不回反掉（約每息一點五）、身子發冷（每息溫 −0.3）；力耗盡就跟累倒一樣，每息掉命二。獸除了蟾都不進沼。選中棧面向它按 F 搭上棧就好走了（木板不再鋪棧）。', enFlavor: 'A muddy marsh, very rare. Wading in is like dragging your legs: stamina drains instead of recovering (about 1.5 a second) and you chill (temperature −0.3 a second). Run out of stamina and it is like collapsing from exhaustion: HP −2 a second. No beast but the toad will enter a marsh. Select a boardwalk, face the marsh and press F to lay it, and the going is easy (planks won’t do).' },
     '棧': { s: 12, walk: 1.0, kind: 'object', flam: 0.3, ink: INK.brown, yield: { '棧': 1 }, time: 1.0, place: true, onWater: true, flavor: '搭在淺水、淺灘或沼上的木板棧，穩穩當當，走起來跟平地一樣；漲潮退潮都走得過，船身挨著它就上得了船。拆了收回，底下還原。', enFlavor: 'A boardwalk laid over shallow water, a tidal flat or a marsh: steady underfoot and as easy as level ground, passable at high tide and low. If a boat lies alongside, you can board from it. Take it up and the ground beneath is restored.' },    
      
-    '漠': { s: 14, walk: 1.0, kind: 'ground', desert: true, ink: INK.desert, yield: { '沙': 1 }, time: 0.8, flavor: "白天烈日當頭，力不回反掉（每息約 −0.4）；夜裡冷得刺骨（暖每息再 −0.8）。綠洲的池水、椰棗救得了命。", enFlavor: "By day the sun beats down: stamina drains instead of recovering (about −0.4 a second). At night the cold bites (another warmth −0.8 a second). An oasis pool and date palms can save your life." },
+    '漠': { s: 14, walk: 1.0, kind: 'ground', desert: true, ink: INK.desert, yield: { '沙': 1 }, time: 0.8, flavor: "白天烈日當頭，越曬越熱（溫每息 +0.2，穿得厚升得快）；夜裡冷得刺骨（溫每息再 −0.4）。綠洲的池水、椰棗救得了命。", enFlavor: "By day the sun beats down and you grow hotter (temperature +0.2 a second, faster in heavy clothes). At night the cold bites (temperature another −0.4 a second). An oasis pool and date palms can save your life." },
     '丘': { s: 5, walk: 0.6, kind: 'ground', desert: true, ink: INK.desert, yield: { '沙': 2 }, time: 1.2, to: '漠', flavor: '沙丘，一步一陷，走得慢。蛇藏在丘裡。', enFlavor: 'A sand dune: you sink at every step, so the going is slow. Snakes hide in the dunes.' },
     '池': { s: 6, walk: 0, kind: 'water', fresh: true, ink: INK.river, flavor: "", enFlavor: "" },
     '棗': { s: 12, walk: 0.8, kind: 'plant', flam: 0.5, ink: INK.plant, yield: { '棗': 2 }, time: 0.8, to: '漠', regrow: 240, flavor: '綠洲的椰棗樹。摘之得兩顆棗；曬乾的棗放多久都不會醉。', enFlavor: 'An oasis date palm. Pick it for two dates; dried dates never ferment, however long you keep them.' },
@@ -4294,7 +4315,7 @@ window.XIEYI_SD_BG = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAY
     '燧': { s: 17, kind: 'rock', walk: 0.8, ink: INK.black, yield: { '燧石': 1 }, time: 1.5, to: '礫', flavor: "", enFlavor: "no pick needed." },
     '川': { s: 3, walk: 0, kind: 'water', fresh: true, ink: INK.river, flavor: "河。有筏可渡，可搭棧。河裡也有魚。", enFlavor: "A river. A raft can cross it, and you can lay a boardwalk on it. There are fish in rivers too." },
     '湖': { s: 12, walk: 0, kind: 'water', fresh: true, ink: INK.river, flavor: "湖。有筏可渡。", enFlavor: "A lake. A raft can cross it." },
-    '湯': { s: 12, walk: 0.6, kind: 'ground', spring: true, heat: true, ink: INK.spring, flavor: "溫泉（古稱湯泉）。走進去泡著：暖每息 +4、命 +1、愜意 +0.3；旁邊兩格也暖。", enFlavor: "A hot spring. Wade in and soak: warmth +4, HP +1, ease +0.3 a second; you keep warm within two tiles of it too." },
+    '湯': { s: 12, walk: 0.6, kind: 'ground', spring: true, heat: true, ink: INK.spring, flavor: "溫泉（古稱湯泉）。走進去泡著：溫每息 +2（回到舒適為止）、命 +1、愜意 +0.3；旁邊兩格也暖。", enFlavor: "A hot spring. Wade in and soak: temperature +2 (up to comfortable), HP +1, ease +0.3 a second; you keep warm within two tiles of it too." },
     '窟': { s: 13, walk: 1.0, kind: 'ground', cave: true, ink: INK.cave, flavor: "山腹裡的洞窟。走進去白天也黑，要帶光；也比外頭涼。", enFlavor: "A cave in the mountain’s belly. Inside it is dark even by day, so bring a light; it is cooler than outside too." },
      
     '草': { s: 10, walk: 1.0, kind: 'plant', flam: 0.5, ink: INK.plant, yield: { '草': 1 }, time: 0.5, regrow: 30, place: true, flavor: '野草。做磚、搓火把、合藥都要它。除草時偶爾驚出蜘蛛。', enFlavor: 'Wild grass. Needed for bricks, torches and medicine. Clearing it sometimes startles out a spider.' },
@@ -4443,7 +4464,7 @@ window.XIEYI_SD_BG = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAY
      
      
     '何羅魚': { s: 37, kind: 'food', fish: true, food: { eat: 12 }, flavor: '一首而十身，其音如吠犬（〈北山經〉）。湖、川裡下竿釣得到。生吃飽 +12；烤了解毒，一頓之內毒傷少四分之一。', enFlavor: '「一首而十身，其音如吠犬。」 — “One head and ten bodies; it sounds like a barking dog.” (Classic of the Northern Mountains) Caught with a rod in lakes and rivers. Raw: food +12. Grilled, it cures poison, and for one meal poison damage is cut by a quarter.' },
-    '鰼鰼魚': { s: 55, kind: 'food', fish: true, food: { eat: 10 }, flavor: "狀如鵲而十翼，可以禦火（〈北山經〉）。湖、川裡釣得到。生吃飽 +10；烤了一頓之內灼少四分之一。", enFlavor: "「狀如鵲而十翼，可以禦火。」 — “Shaped like a magpie with ten wings; it wards off fire.” (Classic of the Northern Mountains) Caught in lakes and rivers. Raw: food +10." },
+    '鰼鰼魚': { s: 55, kind: 'food', fish: true, food: { eat: 10 }, flavor: "狀如鵲而十翼，可以禦火（〈北山經〉）。湖、川裡釣得到。生吃飽 +10。", enFlavor: "「狀如鵲而十翼，可以禦火。」 — “Shaped like a magpie with ten wings; it wards off fire.” (Classic of the Northern Mountains) Caught in lakes and rivers. Raw: food +10." },
     '冉遺魚': { s: 32, kind: 'food', fish: true, food: { eat: 10 }, flavor: '魚身蛇首六足，食之使人不眯（〈西山經〉）。湖、川裡釣得到。生吃飽 +10；烤了一頓之內心傷、魄的蝕心都少四分之一。', enFlavor: '「魚身蛇首六足，食之使人不眯。」 — “A fish’s body, a snake’s head and six feet; eating it keeps nightmares away.” (Classic of the Western Mountains) Caught in lakes and rivers. Raw: food +10. Grilled, for one meal dread damage and the wraiths’ gnawing at your heart are both cut by a quarter.' },
     '赤鱬': { s: 32, kind: 'food', fish: true, food: { eat: 12 }, flavor: "生吃飽 +12；烤了命 +10，一頓之內回命快四分之一。", enFlavor: "Raw: food +12. Grilled: HP +10, and for one meal HP recovers a quarter faster." },
     '鯥': { s: 19, kind: 'food', fish: true, food: { eat: 14 }, flavor: '其狀如牛，陵居，蛇尾有翼，冬死而夏生（〈南山經〉柢山）。只有夏天（立夏到大暑）在湖、川釣得到。生吃飽 +14；烤了一頓之內震少四分之一。', enFlavor: '「其狀如牛，陵居，蛇尾有翼，冬死而夏生。」 — “Shaped like an ox, it lives on the hills, with a snake’s tail and wings; it dies in winter and lives again in summer.” (Classic of the Southern Mountains, Mount Di) Caught in lakes and rivers only in summer (Start of Summer to Major Heat). Raw: food +14. Grilled, for one meal quake damage is cut by a quarter.' },
@@ -4451,7 +4472,7 @@ window.XIEYI_SD_BG = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAY
     '陵魚': { s: 22, kind: 'food', fish: true, food: { eat: 18 }, flavor: '人面，手足，魚身，在海中（〈海內北經〉）。深海（離陸地、沙洲十八格外的淼）上少見。生吃飽 +18；烤了一頓之內落水撐得久四分之一（這一條是本作加的，原文沒說吃了怎樣）。', enFlavor: '「人面，手足，魚身，在海中。」 — “A human face, hands and feet, a fish’s body; it lives in the sea.” (Classic of the Regions Within the Seas: North) Rare, on the deep sea (deep water more than eighteen tiles from land or sandbars). Raw: food +18. Grilled, for one meal you last a quarter longer in the water (this effect is the game’s own; the original says nothing about eating it).' },
     '大魚': { s: 14, kind: 'food', fish: true, food: { eat: 25 }, flavor: '深海（離陸地、沙洲十八格外的淼）上釣起來的大魚，沒有名目，就是大。生吃飽 +25，烤了飽 +70。', enFlavor: 'A big fish hauled up from the deep sea (deep water more than eighteen tiles from land or sandbars). No name, just big. Raw: food +25; grilled: food +70.' },
     '烤何羅魚': { s: 47, kind: 'food', food: { eat: 35, cure: true, meal: '何羅' }, flavor: '烤何羅魚。飽 +35，解毒；一頓之內毒傷少四分之一（食之已癰）。', enFlavor: 'Grilled Heluo fish. Food +35, and it cures poison; for one meal poison damage is cut by a quarter (「食之已癰」 — “eating it cures boils”).' },
-    '烤鰼鰼魚': { s: 65, kind: 'food', food: { eat: 30, meal: '鰼鰼' }, flavor: "烤鰼鰼魚。飽 +30；一頓之內灼少四分之一（可以禦火，食之不癉）。", enFlavor: "Grilled Xixi fish. Food +30." },
+    '烤鰼鰼魚': { s: 65, kind: 'food', food: { eat: 30, meal: '鰼鰼' }, flavor: "烤鰼鰼魚。飽 +30。", enFlavor: "Grilled Xixi fish. Food +30." },
     '烤冉遺魚': { s: 42, kind: 'food', food: { eat: 30, meal: '冉遺' }, flavor: '烤冉遺魚。飽 +30；一頓之內心傷、魄的蝕心都少四分之一（食之使人不眯，可以禦凶）。', enFlavor: 'Grilled Ranyi fish. Food +30; for one meal dread damage and the wraiths’ gnawing at your heart are both cut by a quarter (「食之使人不眯，可以禦凶」 — “eating it keeps nightmares away and wards off evil”).' },
     '烤赤鱬': { s: 42, kind: 'food', food: { eat: 35, heal: 10, meal: '赤鱬' }, flavor: '烤赤鱬。飽 +35、命 +10；一頓之內回命快四分之一（食之不疥）。', enFlavor: 'Grilled Chiru fish. Food +35, HP +10; for one meal HP recovers a quarter faster (「食之不疥」 — “eating it keeps scabies away”).' },
     '烤鯥': { s: 29, kind: 'food', food: { eat: 40, meal: '鯥' }, flavor: '烤鯥。飽 +40；一頓之內震少四分之一（食之無腫疾）。', enFlavor: 'Grilled Lu fish. Food +40; for one meal quake damage is cut by a quarter (「食之無腫疾」 — “eating it keeps swellings away”).' },
@@ -4509,9 +4530,9 @@ window.XIEYI_SD_BG = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAY
     '陶甑': { s: 28, kind: 'item', dur: 100, flavor: "用一次少一點，一百次就碎了。", enFlavor: "each use wears it a little, and after a hundred uses it breaks." },
     '瓦': { s: 5, kind: 'item', flavor: "", enFlavor: "" },
     '稷粥': { s: 27, kind: 'food', food: { eat: 34, meal: '稷' }, flavor: '稷粥。飽 +34；一頓之內飽掉得慢四分之一。', enFlavor: 'Millet porridge. Food +34; for one meal food drains a quarter slower.' },
-    '豆羹': { s: 26, kind: 'food', food: { eat: 30, meal: '菽' }, flavor: '豆羹。飽 +30；一頓之內暖掉得慢四分之一。', enFlavor: 'Bean stew. Food +30; for one meal warmth drains a quarter slower.' },
+    '豆羹': { s: 26, kind: 'food', food: { eat: 30, meal: '菽' }, flavor: '豆羹。飽 +30；一頓之內溫往冷掉得慢四分之一。', enFlavor: 'Bean stew. Food +30; for one meal you chill a quarter slower.' },
     '豉': { s: 11, kind: 'food', food: { eat: 8, side: true }, flavor: '豆豉：菽煮過、拌了鹽封著發的。飽 +8。不算一頓，配著五穀的菜吃算調和。《釋名·釋飲食》：「豉，嗜也。五味調和，須之而成，乃可甘嗜也。」', enFlavor: 'Fermented beans: beans boiled, salted and sealed to ferment. Food +8. It doesn’t count as a meal, but eaten alongside a grain dish it counts for harmony. 「豉，嗜也。五味調和，須之而成，乃可甘嗜也。」 — “Chi (豉) means relish: the five flavours need it to come together, and only then is food a delight.” (Shiming)' },
-    '黍酒': { s: 22, kind: 'food', food: { eat: 8, san: 15, warm: 12, bottle: true }, flavor: "飽 +8、愜意 +15、暖 +12，不算一頓。《詩·周頌·豐年》：「豐年多黍多稌……為酒為醴。」", enFlavor: "Food +8, ease +15, warmth +12; it doesn’t count as a meal." },
+    '黍酒': { s: 22, kind: 'food', food: { eat: 8, san: 15, warm: 6, bottle: true }, flavor: "飽 +8、愜意 +15、溫 +6，不算一頓。《詩·周頌·豐年》：「豐年多黍多稌……為酒為醴。」", enFlavor: "Food +8, ease +15, temperature +6; it doesn’t count as a meal." },
     '稻飯': { s: 28, kind: 'food', food: { eat: 36, meal: '稻' }, flavor: '稻飯。飽 +36；一頓之內落水撐得久、窒消得快四分之一。', enFlavor: 'Steamed rice. Food +36; for one meal you last a quarter longer in the water and choke wears off a quarter faster.' },
     '黍糕': { s: 28, kind: 'food', food: { eat: 32, meal: '黍' }, flavor: '黍糕。飽 +32；一頓之內心傷少四分之一、懼消得快。', enFlavor: 'Millet cake. Food +32; for one meal dread damage is cut by a quarter and fear wears off faster.' },
     '麥餅': { s: 26, kind: 'food', food: { eat: 36, meal: '麥' }, flavor: '麥餅（蒸的）。飽 +36；一頓之內採、鑿、出手耗的力少四分之一。', enFlavor: 'Wheat cake (steamed). Food +36; for one meal gathering, mining and striking cost a quarter less stamina.' },
@@ -4671,7 +4692,7 @@ window.XIEYI_SD_BG = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAY
    
   const MEALS = {
     '何羅': { dish: '烤何羅魚', text: '毒傷少四分之一', enText: 'poison damage a quarter less' },
-    '鰼鰼': { dish: '烤鰼鰼魚', text: "", enText: "burns a quarter less" },
+    '鰼鰼': { dish: '烤鰼鰼魚', text: "", enText: "burns a quarter less;" },
     '冉遺': { dish: '烤冉遺魚', text: '心傷與魄的蝕心少四分之一', enText: 'dread damage and the wraiths’ gnawing a quarter less' },
     '赤鱬': { dish: '烤赤鱬', text: '回命快四分之一', enText: 'HP recovers a quarter faster' },
     '鯥': { dish: '烤鯥', text: '震少四分之一', enText: 'quake damage a quarter less' },
@@ -4683,7 +4704,7 @@ window.XIEYI_SD_BG = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAY
     '黍': { dish: '黍糕', grain: true, text: '心傷少四分之一、懼消得快', enText: 'dread damage a quarter less; fear wears off faster' },
     '稷': { dish: '稷粥', grain: true, text: '飽掉得慢四分之一', enText: 'food drops a quarter slower' },
     '稻': { dish: '稻飯', grain: true, text: '落水撐得久、窒消得快四分之一', enText: 'last longer overboard and shake off choking faster, by a quarter' },
-    '菽': { dish: '豆羹', grain: true, text: '暖掉得慢四分之一', enText: 'warmth drops a quarter slower' }
+    '菽': { dish: '豆羹', grain: true, text: '溫往冷掉得慢四分之一', enText: 'you chill a quarter slower' }
   };
   const HARMONY_T = 1 / 12, HARMONY_K = 1.5;    
    
@@ -4834,7 +4855,7 @@ window.XIEYI_SD_BG = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAY
     { id: 'luming', name: '鹿鳴', en: 'Deer Cry', seq: [0, 1, 2, 4, 2, 1, 0], src: '《詩·小雅·鹿鳴》：「呦呦鹿鳴，食野之苹。」', enSrc: '「呦呦鹿鳴，食野之苹。」 — “Yoo-yoo cry the deer, cropping the wormwood of the fields.” (Book of Songs, “Deer Cry”)', text: '十二格內惹惱的獸都消了氣；鹿不怕人，往你這邊來', enText: 'Riled beasts within twelve tiles calm down; deer lose their fear and come towards you' },
     { id: 'liushui', name: '流水', en: 'Flowing Water', seq: [4, 3, 2, 1, 2, 3, 4, 5], src: '《列子·湯問》：「伯牙鼓琴，志在登高山……志在流水。」', enSrc: '「伯牙鼓琴，志在登高山……志在流水。」 — “Boya played the qin with his mind on climbing high mountains… with his mind on flowing water.” (Liezi, “The Questions of Tang”)', text: '要在水邊（三格內）彈：四分之一日內垂釣魚上鉤快一倍', enText: 'Play it by the water (within three tiles): for a quarter day, fish bite twice as fast when you angle' },
     { id: 'luoyan', name: '平沙落雁', en: 'Wild Geese Alight on the Sands', seq: [2, 3, 5, 3, 2, 1, 0, 1], src: '明代琴曲（《古音正宗》收）', enSrc: 'A Ming-dynasty qin piece (collected in the Guyin Zhengzong)', text: '一行雁從頭上過，愜意 +12', enText: 'A skein of geese passes overhead: ease +12' },
-    { id: 'meihua', name: '梅花三弄', en: 'Plum Blossom in Three Refrains', seq: [5, 4, 2, 4, 5, 7, 5], src: '相傳出自桓伊吹笛為王徽之「作三調」（《世說新語·任誕》；原是笛曲，後世譜成琴曲）', enSrc: 'Said to come from Huan Yi playing the flute for Wang Huizhi: 「作三調」 — “he played three airs” (A New Account of Tales of the World, “Free and Unrestrained”); first a flute piece, later set for the qin', text: '冬天（立冬到立春）彈：暖 +15，四分之一日內雪裡站著不凍；別的季節愜意 +8', enText: 'Play it in winter (Start of Winter to Start of Spring): warmth +15, and for a quarter day you can stand in the snow without freezing; in other seasons, ease +8' },
+    { id: 'meihua', name: '梅花三弄', en: 'Plum Blossom in Three Refrains', seq: [5, 4, 2, 4, 5, 7, 5], src: '相傳出自桓伊吹笛為王徽之「作三調」（《世說新語·任誕》；原是笛曲，後世譜成琴曲）', enSrc: 'Said to come from Huan Yi playing the flute for Wang Huizhi: 「作三調」 — “he played three airs” (A New Account of Tales of the World, “Free and Unrestrained”); first a flute piece, later set for the qin', text: '冬天（立冬到立春）彈：溫 +8，四分之一日內雪裡站著不凍；別的季節愜意 +8', enText: 'Play it in winter (Start of Winter to Start of Spring): temperature +8, and for a quarter day you can stand in the snow without freezing; in other seasons, ease +8' },
     { id: 'oulu', name: '鷗鷺忘機', en: 'Gulls and Egrets Forget Their Cares', seq: [0, 2, 3, 2, 4, 3, 2, 0], src: '《列子·黃帝》：「海上之人有好漚鳥者。」', enSrc: '「海上之人有好漚鳥者。」 — “There was a man by the sea who loved the gulls.” (Liezi, “The Yellow Emperor”)', text: '三兩隻雀落到身邊，不怕人、不啄田，愜意 +10', enText: 'Two or three sparrows settle beside you, unafraid, and leave the fields alone: ease +10' }
   ];
   const QIN_SAN = 0.5, QIN_SAN_DAY = 15, QIN_SILK = 1.5, QIN_TUNE_SAN = 8;
@@ -6510,9 +6531,9 @@ window.XIEYI_SD_BG = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAY
     "雪": "高みに積もった雪。寒い。",
     "路": "歩く人が多くなれば、それが道になる。",
     "灘": "潮が引けば砂、満ちれば水。",
-    "沼": "ぬかるんだ沼。めったにない。入ると足を引きずるように遅くなり、力は戻らずむしろ減り（毎秒約一・五）、体が冷える（毎秒暖 −0.6）。力が尽きると倒れたのと同じで、毎秒命が二減る。蟾蜍のほかの獣は沼に入らない。桟道を選んで向き F で渡せば歩きやすくなる。",
+    "沼": "ぬかるんだ沼。めったにない。入ると足を引きずるように遅くなり、力は戻らずむしろ減り（毎秒約一・五）、体が冷える（毎秒温 −0.3）。力が尽きると倒れたのと同じで、毎秒命が二減る。蟾蜍のほかの獣は沼に入らない。桟道を選んで向き F で渡せば歩きやすくなる。",
     "棧": "浅い水、浅瀬、沼の上に渡した板の桟道。しっかりしていて平地と同じように歩ける。満ち潮でも引き潮でも通れ、船体が触れていればそこから船に乗れる。外せば戻り、下は元どおり。",
-    "漠": "昼は照りつける日に力が戻らずむしろ減り（毎秒約 −0.4）、夜は骨まで凍える（暖が毎秒さらに −0.8）。オアシスの池の水と棗が命を救う。",
+    "漠": "昼は照りつける日にだんだん暑くなり（温が毎秒 +0.2、厚着ほど速い）、夜は骨まで凍える（温が毎秒さらに −0.4）。オアシスの池の水と棗が命を救う。",
     "丘": "砂丘。一歩ごとに足が沈み、歩みが遅い。蛇が潜んでいる。",
     "池": "オアシスの池の水は真水。",
     "棗": "オアシスの棗椰子。摘めば棗が二つ。干した棗はいくら置いても発酵しない。",
@@ -6523,7 +6544,7 @@ window.XIEYI_SD_BG = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAY
     "燧": "",
     "川": "川。筏で渡れ、桟道も渡せる。川にも魚がいる。",
     "湖": "湖。筏で渡れる。",
-    "湯": "温泉（古くは湯泉と呼んだ）。入ってつかれば暖が毎秒 +4、命 +1、愜意 +0.3。そばの二マスも暖かい。",
+    "湯": "温泉（古くは湯泉と呼んだ）。入ってつかれば温が毎秒 +2（快適まで）、命 +1、愜意 +0.3。そばの二マスも暖かい。",
     "窟": "山の腹の洞窟。入ると昼でも暗く、明かりが要る。外より涼しい。",
     "草": "野の草。煉瓦を作るにも、松明をよるにも、薬を合わせるにも要る。草を刈るとときどき蜘蛛が飛び出す。",
     "花": "草むらにひとしずくの朱。",
@@ -6643,7 +6664,7 @@ window.XIEYI_SD_BG = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAY
     "肉": "生の肉。生で食べると体を壊すが、焼けばうまい。",
     "烤魚": "かまどで焼いた魚。香ばしい。",
     "何羅魚": "一首にして十身、其の音は吠ゆる犬の如し（〈北山経〉）。湖や川で竿を下ろせば釣れる。生で食べると飽 +12。焼けば毒が消え、一食のあいだ毒のダメージが四分の一減る。",
-    "鰼鰼魚": "状は鵲の如くして十翼、以て火を禦ぐべし（〈北山経〉）。湖や川で釣れる。生で食べると飽 +10。焼けば一食のあいだ灼が四分の一減り。",
+    "鰼鰼魚": "状は鵲の如くして十翼、以て火を禦ぐべし（〈北山経〉）。湖や川で釣れる。生で食べると飽 +10。",
     "冉遺魚": "魚身蛇首六足、之を食へば人をして眯せざらしむ（〈西山経〉）。湖や川で釣れる。生で食べると飽 +10。焼けば一食のあいだ心のダメージも魄の蝕心も四分の一減る。",
     "赤鱬": "生で食べると飽 +12。焼けば命 +10、一食のあいだ命の回復が四分の一速い。",
     "鯥": "其の状は牛の如く、陵に居り、蛇尾にして翼有り、冬に死して夏に生く（〈南山経〉柢山）。夏（立夏から大暑）にだけ湖や川で釣れる。生で食べると飽 +14。焼けば一食のあいだ震が四分の一減る。",
@@ -6651,7 +6672,7 @@ window.XIEYI_SD_BG = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAY
     "陵魚": "人面、手足、魚身、海中に在り（〈海内北経〉）。深海（陸や砂州から十八マスより外の淼）でまれに釣れる。生で食べると飽 +18。焼けば一食のあいだ落水しても四分の一長くもつ（この効き目は本作で加えたもので、原文に食べてどうなるかは書かれていない）。",
     "大魚": "深海（陸や砂州から十八マスより外の淼）で釣り上げた大きな魚。名前はなく、ただ大きい。生で食べると飽 +25、焼けば飽 +70。",
     "烤何羅魚": "焼き何羅魚。飽 +35、毒が消える。一食のあいだ毒のダメージが四分の一減る（之を食へば以て癰を已す）。",
-    "烤鰼鰼魚": "焼き鰼鰼魚。飽 +30。一食のあいだ灼が四分の一減り（以て火を禦ぐべし、之を食へば癉せず）。",
+    "烤鰼鰼魚": "焼き鰼鰼魚。飽 +30。",
     "烤冉遺魚": "焼き冉遺魚。飽 +30。一食のあいだ心のダメージも魄の蝕心も四分の一減る（之を食へば人をして眯せざらしむ、以て凶を禦ぐべし）。",
     "烤赤鱬": "焼き赤鱬。飽 +35、命 +10。一食のあいだ命の回復が四分の一速い（之を食へば疥せず）。",
     "烤鯥": "焼き鯥。飽 +40。一食のあいだ震が四分の一減る（之を食へば腫疾無し）。",
@@ -6708,9 +6729,9 @@ window.XIEYI_SD_BG = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAY
     "陶甑": "使うたびに少しずつ減り、百回で砕ける。",
     "瓦": "",
     "稷粥": "粟粥。飽 +34。一食のあいだ腹の減りが四分の一遅い。",
-    "豆羹": "豆の羹。飽 +30。一食のあいだ暖の減りが四分の一遅い。",
+    "豆羹": "豆の羹。飽 +30。一食のあいだ温の下がり方が四分の一遅い。",
     "豉": "豆豉：豆を煮て塩をまぶし、寝かせたもの。飽 +8。一食には数えず、五穀の料理に添えて食べれば調和になる。《釈名・釈飲食》：「豉は、嗜なり。五味調和するに、之を須ちて成り、乃ち甘嗜すべし。」",
-    "黍酒": "飽 +8、愜意 +15、暖 +12、一食には数えない。《詩・周頌・豊年》：「豊年に黍多く稌多し……酒と為し醴と為す。」",
+    "黍酒": "飽 +8、愜意 +15、温 +6、一食には数えない。《詩・周頌・豊年》：「豊年に黍多く稌多し……酒と為し醴と為す。」",
     "稻飯": "米の飯。飽 +36。一食のあいだ落水しても長くもち、窒の消えるのが四分の一速い。",
     "黍糕": "黍餅。飽 +32。一食のあいだ心のダメージが四分の一減り、懼が早く消える。",
     "麥餅": "麦餅（蒸したもの）。飽 +36。一食のあいだ採る、穿つ、手を出すときの力の消費が四分の一減る。",
@@ -6886,7 +6907,7 @@ window.XIEYI_SD_BG = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAY
     jing: {"": ["", "", "", "", ""], "": ["", "", "", "", ""], "": ["", "", "", "", ""], "": ["", "", "", "", ""]},
   };
    
-  const T97 = { meals: {"何羅": "毒のダメージが四分の一減る", "鰼鰼": "灼が四分の一減り、砂漠の昼でも力が減らない", "": "", "冉遺": "心のダメージと魄の蝕心が四分の一減る", "赤鱬": "命の回復が四分の一速い", "鯥": "震が四分の一減る", "文鰩": "乱と懼の消えるのが倍速い", "陵魚": "落水しても四分の一長くもつ", "麥": "採る、穿つ、手を出すときの力の消費が四分の一減る", "黍": "心のダメージが四分の一減り、懼が早く消える", "稷": "腹の減りが四分の一遅い", "稻": "落水しても長くもち、窒の消えるのが四分の一速い", "菽": "暖の減りが四分の一遅い"}, fishSrc: {"何羅魚": "〈北山経〉譙明の山", "鰼鰼魚": "〈北山経〉涿光の山", "冉遺魚": "〈西山経〉英鞮の山", "鯥": "〈南山経〉柢山", "赤鱬": "", "文鰩魚": "〈西山経〉泰器の山", "陵魚": "〈海内北経〉"}, fish: {"何羅魚": "譙水焉に出で、西流して河に注ぐ。其の中に何羅の魚多し、一首にして十身、其の音は吠ゆる犬の如し、之を食へば以て癰を已す。", "鰼鰼魚": "囂水焉に出で、西流して河に注ぐ。其の中に鰼鰼の魚多し、其の状は鵲の如くして十翼、鱗は皆羽の端に在り、其の音は鵲の如し、以て火を禦ぐべし、之を食へば癉せず。", "冉遺魚": "涴水焉に出で、北流して陵羊の沢に注ぐ。是に冉遺の魚多し、魚身蛇首六足、其の目は馬の耳の如し、之を食へば人をして眯せざらしむ、以て凶を禦ぐべし。", "鯥": "水多く、草木無し。魚有り、其の状は牛の如く、陵に居り、蛇尾にして翼有り、其の羽は魼の下に在り、其の音は留牛の如し、其の名を鯥と曰ふ、冬に死して夏に生く、之を食へば腫疾無し。", "赤鱬": "英水焉に出で、南流して即翼の沢に注ぐ。其の中に赤鱬多し、其の状は魚の如くして人面、其の音は鴛鴦の如し、之を食へば疥せず。", "文鰩魚": "観水焉に出で、西流して流沙に注ぐ。是に文鰩魚多し、状は鯉魚の如く、魚身にして鳥翼、蒼き文にして白き首、赤き喙、常に西海を行き、東海に遊び、夜を以て飛ぶ。其の音は鸞鶏の如く、其の味は酸甘、之を食へば以て狂を已す、見るれば則ち天下大いに穣る。", "陵魚": "陵魚は人面、手足、魚身にして、海中に在り。"}, fests: {"shangyuan": ["正月十五日", "上元の灯籠祭り。夜、身のまわり八マス以内に地面の灯を三つ以上ともせば元宵を祝える：愜意 +20。"], "duanwu": ["五月五日", "端午。この日に船に乗ると、海に三本の「標」が浮かぶ。一、二、三の順に漕いで回れば競渡になる（愜意 +20、胆力 +10）。この日に粽を食べれば愜意がさらに +15。"], "qixi": ["七月七日", "七夕。晴れた夜に空を見上げ（T）、織女と牽牛がどちらも空にあれば鵲の橋が見える：愜意 +15。"], "zhongqiu": ["八月十五日", "中秋。晴れた夜に空を見上げ（T）て月を愛でる：愜意 +20。この日に月餅を食べれば愜意がさらに +15。"], "chongyang": ["九月九日", "重陽。高きに登る：台に上がるか、山に囲まれた場所（まわり八マスのうち三マス以上が山）へ行く：愜意 +15、胆力 +5。"], "chuxi": ["十二月三十日", "大晦日。この夜は眠らず、夜明けまで年を守る（愜意が満ちる）。強く燃えるかまどに竹をくべれば、爆竹が鳴って十二マス以内の魄がみな散る。"]}, qin: {"luming": ["《詩・小雅・鹿鳴》：「呦呦と鹿鳴き、野の苹を食む。」", "十二マス以内の怒った獣がみな落ち着く。鹿は人を怖がらず、こちらへ寄ってくる"], "liushui": ["《列子・湯問》：「伯牙琴を鼓す、志は高山に登るに在り……志は流水に在り。」", "水辺（三マス以内）で弾くこと：四分の一日のあいだ、釣りのかかりが倍速い"], "luoyan": ["明代の琴曲（《古音正宗》所収）", "雁の列が頭上を渡る、愜意 +12"], "meihua": ["桓伊が笛で王徽之のために「三調を作る」に出るという（《世説新語・任誕》。もとは笛の曲で、のちに琴曲に譜された）", "冬（立冬から立春）に弾けば暖 +15、四分の一日のあいだ雪の中に立っていても凍えない。ほかの季節は愜意 +8"], "oulu": ["《列子・黄帝》：「海上の人に漚鳥を好む者有り。」", "雀が二、三羽そばに降りてきて、人を怖がらず田もついばまない、愜意 +10"]}, plaq: ["「万物並び作るも、吾以て復るを観る。」（《老子》第十六章）", "「素を見し樸を抱き、私を少なくし欲を寡なくす。」（《老子》第十九章）", "「上善は水の若し。」（《老子》第八章）", "「人を知る者は智、自ら知る者は明……足るを知る者は富む。」（《老子》第三十三章）", "「止まるを知りて而る後に定まる有り、定まりて而る後に能く静かなり。」（《礼記・大学》）", "「苟に日に新たに、日日に新たに、又日に新たなり。」（《礼記・大学》が引く湯の盤銘）", "「隠れたるより見るるは莫く、微かなるより顕かなるは莫し。故に君子は其の独りを慎むなり。」（《礼記・中庸》）", "「中和を致して、天地位し、万物育す。」（《礼記・中庸》）", "「天を楽しみ命を知る、故に憂へず。」（《易・繋辞上》）", "「天行は健なり、君子以て自ら強めて息まず。」（《易・乾・象》）", "「地勢は坤なり、君子以て徳を厚くして物を載す。」（《易・坤・象》）", "「吾日に三たび吾が身を省みる。」（《論語・学而》）", "「君子は器ならず。」（《論語・為政》）", "「徳は孤ならず、必ず隣有り。」（《論語・里仁》）", "「一箪の食、一瓢の飲、陋巷に在り。人は其の憂ひに堪へず、回や其の楽しみを改めず。」（《論語・雍也》）", "「疏食を飯ひ水を飲み、肱を曲げて之を枕とす。楽しみ亦た其の中に在り。」（《論語・述而》）", "「士は以て弘毅ならざるべからず、任重くして道遠し。」（《論語・泰伯》）", "「歳寒くして、然る後に松柏の彫むに後るるを知るなり。」（《論語・子罕》）", "「沂に浴し、舞雩に風し、詠じて帰らん。」（《論語・先進》）", "「我善く吾が浩然の気を養ふ。」（《孟子・公孫丑上》）", "「水を観るに術有り、必ず其の瀾を観る。」（《孟子・尽心上》）", "「心を養ふは欲を寡なくするより善きは莫し。」（《孟子・尽心下》）", "「其の側に彷徨して無為にし、其の下に逍遥して寝臥す。」（《荘子・逍遥遊》）", "「唯だ道は虚に集まる。虚なる者は、心斎なり。」（《荘子・人間世》）", "「彼の闋なる者を瞻よ、虚室に白を生じ、吉祥止まるに止まる。」（《荘子・人間世》）", "「形を離れ知を去り、大通に同ず。此を坐忘と謂ふ。」（《荘子・大宗師》）", "「子は魚に非ず、安んぞ魚の楽しみを知らん。」（《荘子・秋水》）", "「荒を開く南野の際、拙を守りて園田に帰る。」（陶淵明〈園田の居に帰る〉）", "「廬を結んで人境に在り、而も車馬の喧しき無し。」（陶淵明〈飲酒〉）", "「菊を采る東籬の下、悠然として南山を見る。」（陶淵明〈飲酒〉）", "「澹泊に非ざれば以て志を明らかにする無く、寧静に非ざれば以て遠きを致す無し。」（諸葛亮〈子を誡むる書〉）", "「大禹は聖者なるに、乃ち寸陰を惜しむ。衆人に至りては、当に分陰を惜しむべし。」（《晋書・陶侃伝》）", "「斯れは是れ陋室なるも、惟だ吾が徳馨し。」（〈陋室銘〉、劉禹錫の作と伝わる）", "「屈原既に放たれ、三年復た見ゆるを得ず。」（《楚辞・卜居》、屈原の作と伝わる）"], xie: [["行きて水の窮まる処に到り、坐して雲の起こる時を看る。", "王維〈終南別業〉"], ["明月 松間に照り、清泉 石上に流る。", "王維〈山居秋暝〉"], ["空山 新雨の後、天気 晩来 秋なり。", "王維〈山居秋暝〉"], ["人閑かにして桂花落ち、夜静かにして春山空し。", "王維〈鳥鳴澗〉"], ["大漠 孤煙直く、長河 落日円かなり。", "王維〈使して塞上に至る〉"], ["渡頭に落日余り、墟里に孤煙上る。", "王維〈輞川閑居 裴秀才迪に贈る〉"], ["菊を采る東籬の下、悠然として南山を見る。", "陶淵明〈飲酒〉其の五"], ["山気 日夕に佳く、飛鳥 相与に還る。", "陶淵明〈飲酒〉其の五"], ["孤帆の遠影 碧空に尽き、惟だ見る 長江の天際に流るるを。", "李白〈黄鶴楼にて孟浩然の広陵に之くを送る〉"], ["相看て両つながら厭はざるは、只だ敬亭山有るのみ。", "李白〈独り敬亭山に坐す〉"], ["野渡 人無く 舟自ら横たふ。", "韋応物〈滁州西澗〉"], ["春潮 雨を帯びて 晩来急なり。", "韋応物〈滁州西澗〉"], ["千山 鳥飛ぶこと絶え、万径 人蹤滅す。", "柳宗元〈江雪〉"], ["孤舟 蓑笠の翁、独り釣る 寒江の雪。", "柳宗元〈江雪〉"], ["山重なり水複して路無きかと疑ふに、柳暗く花明らかにして又一村。", "陸游〈山西の村に遊ぶ〉"], ["横より看れば嶺と成り側よりは峰と成る、遠近高低 各同じからず。", "蘇軾〈西林の壁に題す〉"], ["竹外の桃花 三両枝、春江 水暖かにして 鴨先づ知る。", "蘇軾〈恵崇の春江晩景〉"], ["海上 明月生じ、天涯 此の時を共にす。", "張九齢〈月を望みて遠きを懐ふ〉"], ["星垂れて平野闊く、月湧いて大江流る。", "杜甫〈旅夜 懐ひを書す〉"], ["会ず当に絶頂を凌いで、一たび衆山の小なるを覧るべし。", "杜甫〈岳を望む〉"], ["鶏声 茅店の月、人跡 板橋の霜。", "温庭筠〈商山早行〉"], ["曲径 幽処に通じ、禅房 花木深し。", "常建〈破山寺の後の禅院に題す〉"], ["白日 山に依りて尽き、黄河 海に入りて流る。", "王之渙〈鸛鵲楼に登る〉（《国秀集》は朱斌の作とする）"], ["落霞と孤鶩と斉しく飛び、秋水 長天と共に一色。", "王勃〈滕王閣序〉"]], stele: ["綿六つと木二つで寝床になる。夜、それに向いて R を押せば朝までぐっすり眠れる、愜意 +20。近くに魄がいると眠れない。", "土二つと草一つで煉瓦、木三つで扉、石四つと木四つで櫃。ぐるりと積んで扉を一つ残せば、獣は入れない。麻布三つと綿二つで錦嚢を織り、使えば袋が大きくなる。麻布二つ、小石二つ、木三つ、草四つで案山子が一つ、四十五日のあいだ獣が寄りつかない。", "小石を砥石で磨き、木を一本足せば、刀、つるはし、鍬、剣、斧になる。山には石炭と鉄があり、鉱石二つと石炭一つを強く燃えるかまどに入れれば鉄が煉れ、鉄で甲冑が打てる。蛇と赤い毒蜘蛛の咬み傷には毒があり、続けて咬まれ（あいだが六秒を超えない）十五回に達すれば必ず死ぬ。薬で毒が解ける。豹と狼はひと飛びで十の血。", "しばらくすると（難易度しだいで九夜目から十八夜目）、魄が夜に出歩き、煉瓦をすり抜ける（難易度しだいで、十分小さな小屋は除く）。体は傷つけないが心を蝕む。松明か蠟燭を手に持つか灯の帽子をかぶれば、魄は六マスの外へ退く。地面の灯、火、強く燃えるかまどの三マス以内でようやく消える（見えていること：煉瓦越しには焼けない）。昼は林の中に隠れている。", ""], places: ["塔からは紙がまるごと見える。わたしはここに「望」という字を書いた。先生は朱筆でそれを丸で囲んで言った：字は望めるのか？　わたしは、望めます、と答えた。", "寺の中はとても静かで、獣は入ってこない。先生は言った、字を静かに書けば心も静まる、と。わたしはここで「静」の字を百回写したが、一つも残らなかった。", "村には人がいない。人はみな字典の中にいる。井戸に水あり、水に月あり、月に——まだ考えていない。扉に向かって訊けば、扉が道を教えてくれる。", "この船はわたしが描いた。先生は船の字はこう書かないと言ったけれど、わたしの見た船はこうだった。船の中に筏が一つある、持っていって。海を渡るなら、大きな船を自分で造らなくては。", "泉は水が石から出てくるもの、字が筆から出てくるように。鹿は夕方になるとみんなやって来る。わたしを怖がらない、わたしも字だから。", "ここにはわたしが書き損じた字が埋まっている。先生は言った、書き損じた字でも煉瓦は積める、捨てるな、と。煉瓦をいくつか積んだ、持っていって。", "", "灯台がいちばん遠い。潮が引かないと歩いて行けない。わたしはここに名前を書いた。でも先生は、名前は紙に書いてはいけない、風に吹き飛ばされる、と言った。それなら、あなたの心に書いておこう。あなたが来たなら、この紙を読み終えたことになる。"], pot: {"煮": "煮る", "蒸": "蒸す", "釀": "醸す", "炒": "炒る", "烹": "淹れる", "繅": "繰る"}, kiln: {"陶釜": "粥や羹を煮る、百回使える", "陶甑": "釜にのせて蒸す、百回使える", "甕": "十二マス、食べ物だけ。穀物の古くなる速さは半分、果実は発酵しない", "缸": "外で雨や雪を受け、真水を六瓶ためる", "瓦": "煉瓦や焼き煉瓦の上に葺いて瓦の軒にする", "燈": "陶の油の灯、一窯で二つ（石の灯と同じ）", "甓": "焼いた煉瓦（青い煉瓦）、ぶつかりに一・五倍強い", "陶盆": "花を二輪植えれば盆景になる"} };
+  const T97 = { meals: {"何羅": "毒のダメージが四分の一減る", "鰼鰼": "灼が四分の一減り、砂漠の昼でも暑くならない", "": "", "冉遺": "心のダメージと魄の蝕心が四分の一減る", "赤鱬": "命の回復が四分の一速い", "鯥": "震が四分の一減る", "文鰩": "乱と懼の消えるのが倍速い", "陵魚": "落水しても四分の一長くもつ", "麥": "採る、穿つ、手を出すときの力の消費が四分の一減る", "黍": "心のダメージが四分の一減り、懼が早く消える", "稷": "腹の減りが四分の一遅い", "稻": "落水しても長くもち、窒の消えるのが四分の一速い", "菽": "温の下がり方が四分の一遅い"}, fishSrc: {"何羅魚": "〈北山経〉譙明の山", "鰼鰼魚": "〈北山経〉涿光の山", "冉遺魚": "〈西山経〉英鞮の山", "鯥": "〈南山経〉柢山", "赤鱬": "", "文鰩魚": "〈西山経〉泰器の山", "陵魚": "〈海内北経〉"}, fish: {"何羅魚": "譙水焉に出で、西流して河に注ぐ。其の中に何羅の魚多し、一首にして十身、其の音は吠ゆる犬の如し、之を食へば以て癰を已す。", "鰼鰼魚": "囂水焉に出で、西流して河に注ぐ。其の中に鰼鰼の魚多し、其の状は鵲の如くして十翼、鱗は皆羽の端に在り、其の音は鵲の如し、以て火を禦ぐべし、之を食へば癉せず。", "冉遺魚": "涴水焉に出で、北流して陵羊の沢に注ぐ。是に冉遺の魚多し、魚身蛇首六足、其の目は馬の耳の如し、之を食へば人をして眯せざらしむ、以て凶を禦ぐべし。", "鯥": "水多く、草木無し。魚有り、其の状は牛の如く、陵に居り、蛇尾にして翼有り、其の羽は魼の下に在り、其の音は留牛の如し、其の名を鯥と曰ふ、冬に死して夏に生く、之を食へば腫疾無し。", "赤鱬": "英水焉に出で、南流して即翼の沢に注ぐ。其の中に赤鱬多し、其の状は魚の如くして人面、其の音は鴛鴦の如し、之を食へば疥せず。", "文鰩魚": "観水焉に出で、西流して流沙に注ぐ。是に文鰩魚多し、状は鯉魚の如く、魚身にして鳥翼、蒼き文にして白き首、赤き喙、常に西海を行き、東海に遊び、夜を以て飛ぶ。其の音は鸞鶏の如く、其の味は酸甘、之を食へば以て狂を已す、見るれば則ち天下大いに穣る。", "陵魚": "陵魚は人面、手足、魚身にして、海中に在り。"}, fests: {"shangyuan": ["正月十五日", "上元の灯籠祭り。夜、身のまわり八マス以内に地面の灯を三つ以上ともせば元宵を祝える：愜意 +20。"], "duanwu": ["五月五日", "端午。この日に船に乗ると、海に三本の「標」が浮かぶ。一、二、三の順に漕いで回れば競渡になる（愜意 +20、胆力 +10）。この日に粽を食べれば愜意がさらに +15。"], "qixi": ["七月七日", "七夕。晴れた夜に空を見上げ（T）、織女と牽牛がどちらも空にあれば鵲の橋が見える：愜意 +15。"], "zhongqiu": ["八月十五日", "中秋。晴れた夜に空を見上げ（T）て月を愛でる：愜意 +20。この日に月餅を食べれば愜意がさらに +15。"], "chongyang": ["九月九日", "重陽。高きに登る：台に上がるか、山に囲まれた場所（まわり八マスのうち三マス以上が山）へ行く：愜意 +15、胆力 +5。"], "chuxi": ["十二月三十日", "大晦日。この夜は眠らず、夜明けまで年を守る（愜意が満ちる）。強く燃えるかまどに竹をくべれば、爆竹が鳴って十二マス以内の魄がみな散る。"]}, qin: {"luming": ["《詩・小雅・鹿鳴》：「呦呦と鹿鳴き、野の苹を食む。」", "十二マス以内の怒った獣がみな落ち着く。鹿は人を怖がらず、こちらへ寄ってくる"], "liushui": ["《列子・湯問》：「伯牙琴を鼓す、志は高山に登るに在り……志は流水に在り。」", "水辺（三マス以内）で弾くこと：四分の一日のあいだ、釣りのかかりが倍速い"], "luoyan": ["明代の琴曲（《古音正宗》所収）", "雁の列が頭上を渡る、愜意 +12"], "meihua": ["桓伊が笛で王徽之のために「三調を作る」に出るという（《世説新語・任誕》。もとは笛の曲で、のちに琴曲に譜された）", "冬（立冬から立春）に弾けば温 +8、四分の一日のあいだ雪の中に立っていても凍えない。ほかの季節は愜意 +8"], "oulu": ["《列子・黄帝》：「海上の人に漚鳥を好む者有り。」", "雀が二、三羽そばに降りてきて、人を怖がらず田もついばまない、愜意 +10"]}, plaq: ["「万物並び作るも、吾以て復るを観る。」（《老子》第十六章）", "「素を見し樸を抱き、私を少なくし欲を寡なくす。」（《老子》第十九章）", "「上善は水の若し。」（《老子》第八章）", "「人を知る者は智、自ら知る者は明……足るを知る者は富む。」（《老子》第三十三章）", "「止まるを知りて而る後に定まる有り、定まりて而る後に能く静かなり。」（《礼記・大学》）", "「苟に日に新たに、日日に新たに、又日に新たなり。」（《礼記・大学》が引く湯の盤銘）", "「隠れたるより見るるは莫く、微かなるより顕かなるは莫し。故に君子は其の独りを慎むなり。」（《礼記・中庸》）", "「中和を致して、天地位し、万物育す。」（《礼記・中庸》）", "「天を楽しみ命を知る、故に憂へず。」（《易・繋辞上》）", "「天行は健なり、君子以て自ら強めて息まず。」（《易・乾・象》）", "「地勢は坤なり、君子以て徳を厚くして物を載す。」（《易・坤・象》）", "「吾日に三たび吾が身を省みる。」（《論語・学而》）", "「君子は器ならず。」（《論語・為政》）", "「徳は孤ならず、必ず隣有り。」（《論語・里仁》）", "「一箪の食、一瓢の飲、陋巷に在り。人は其の憂ひに堪へず、回や其の楽しみを改めず。」（《論語・雍也》）", "「疏食を飯ひ水を飲み、肱を曲げて之を枕とす。楽しみ亦た其の中に在り。」（《論語・述而》）", "「士は以て弘毅ならざるべからず、任重くして道遠し。」（《論語・泰伯》）", "「歳寒くして、然る後に松柏の彫むに後るるを知るなり。」（《論語・子罕》）", "「沂に浴し、舞雩に風し、詠じて帰らん。」（《論語・先進》）", "「我善く吾が浩然の気を養ふ。」（《孟子・公孫丑上》）", "「水を観るに術有り、必ず其の瀾を観る。」（《孟子・尽心上》）", "「心を養ふは欲を寡なくするより善きは莫し。」（《孟子・尽心下》）", "「其の側に彷徨して無為にし、其の下に逍遥して寝臥す。」（《荘子・逍遥遊》）", "「唯だ道は虚に集まる。虚なる者は、心斎なり。」（《荘子・人間世》）", "「彼の闋なる者を瞻よ、虚室に白を生じ、吉祥止まるに止まる。」（《荘子・人間世》）", "「形を離れ知を去り、大通に同ず。此を坐忘と謂ふ。」（《荘子・大宗師》）", "「子は魚に非ず、安んぞ魚の楽しみを知らん。」（《荘子・秋水》）", "「荒を開く南野の際、拙を守りて園田に帰る。」（陶淵明〈園田の居に帰る〉）", "「廬を結んで人境に在り、而も車馬の喧しき無し。」（陶淵明〈飲酒〉）", "「菊を采る東籬の下、悠然として南山を見る。」（陶淵明〈飲酒〉）", "「澹泊に非ざれば以て志を明らかにする無く、寧静に非ざれば以て遠きを致す無し。」（諸葛亮〈子を誡むる書〉）", "「大禹は聖者なるに、乃ち寸陰を惜しむ。衆人に至りては、当に分陰を惜しむべし。」（《晋書・陶侃伝》）", "「斯れは是れ陋室なるも、惟だ吾が徳馨し。」（〈陋室銘〉、劉禹錫の作と伝わる）", "「屈原既に放たれ、三年復た見ゆるを得ず。」（《楚辞・卜居》、屈原の作と伝わる）"], xie: [["行きて水の窮まる処に到り、坐して雲の起こる時を看る。", "王維〈終南別業〉"], ["明月 松間に照り、清泉 石上に流る。", "王維〈山居秋暝〉"], ["空山 新雨の後、天気 晩来 秋なり。", "王維〈山居秋暝〉"], ["人閑かにして桂花落ち、夜静かにして春山空し。", "王維〈鳥鳴澗〉"], ["大漠 孤煙直く、長河 落日円かなり。", "王維〈使して塞上に至る〉"], ["渡頭に落日余り、墟里に孤煙上る。", "王維〈輞川閑居 裴秀才迪に贈る〉"], ["菊を采る東籬の下、悠然として南山を見る。", "陶淵明〈飲酒〉其の五"], ["山気 日夕に佳く、飛鳥 相与に還る。", "陶淵明〈飲酒〉其の五"], ["孤帆の遠影 碧空に尽き、惟だ見る 長江の天際に流るるを。", "李白〈黄鶴楼にて孟浩然の広陵に之くを送る〉"], ["相看て両つながら厭はざるは、只だ敬亭山有るのみ。", "李白〈独り敬亭山に坐す〉"], ["野渡 人無く 舟自ら横たふ。", "韋応物〈滁州西澗〉"], ["春潮 雨を帯びて 晩来急なり。", "韋応物〈滁州西澗〉"], ["千山 鳥飛ぶこと絶え、万径 人蹤滅す。", "柳宗元〈江雪〉"], ["孤舟 蓑笠の翁、独り釣る 寒江の雪。", "柳宗元〈江雪〉"], ["山重なり水複して路無きかと疑ふに、柳暗く花明らかにして又一村。", "陸游〈山西の村に遊ぶ〉"], ["横より看れば嶺と成り側よりは峰と成る、遠近高低 各同じからず。", "蘇軾〈西林の壁に題す〉"], ["竹外の桃花 三両枝、春江 水暖かにして 鴨先づ知る。", "蘇軾〈恵崇の春江晩景〉"], ["海上 明月生じ、天涯 此の時を共にす。", "張九齢〈月を望みて遠きを懐ふ〉"], ["星垂れて平野闊く、月湧いて大江流る。", "杜甫〈旅夜 懐ひを書す〉"], ["会ず当に絶頂を凌いで、一たび衆山の小なるを覧るべし。", "杜甫〈岳を望む〉"], ["鶏声 茅店の月、人跡 板橋の霜。", "温庭筠〈商山早行〉"], ["曲径 幽処に通じ、禅房 花木深し。", "常建〈破山寺の後の禅院に題す〉"], ["白日 山に依りて尽き、黄河 海に入りて流る。", "王之渙〈鸛鵲楼に登る〉（《国秀集》は朱斌の作とする）"], ["落霞と孤鶩と斉しく飛び、秋水 長天と共に一色。", "王勃〈滕王閣序〉"]], stele: ["綿六つと木二つで寝床になる。夜、それに向いて R を押せば朝までぐっすり眠れる、愜意 +20。近くに魄がいると眠れない。", "土二つと草一つで煉瓦、木三つで扉、石四つと木四つで櫃。ぐるりと積んで扉を一つ残せば、獣は入れない。麻布三つと綿二つで錦嚢を織り、使えば袋が大きくなる。麻布二つ、小石二つ、木三つ、草四つで案山子が一つ、四十五日のあいだ獣が寄りつかない。", "小石を砥石で磨き、木を一本足せば、刀、つるはし、鍬、剣、斧になる。山には石炭と鉄があり、鉱石二つと石炭一つを強く燃えるかまどに入れれば鉄が煉れ、鉄で甲冑が打てる。蛇と赤い毒蜘蛛の咬み傷には毒があり、続けて咬まれ（あいだが六秒を超えない）十五回に達すれば必ず死ぬ。薬で毒が解ける。豹と狼はひと飛びで十の血。", "しばらくすると（難易度しだいで九夜目から十八夜目）、魄が夜に出歩き、煉瓦をすり抜ける（難易度しだいで、十分小さな小屋は除く）。体は傷つけないが心を蝕む。松明か蠟燭を手に持つか灯の帽子をかぶれば、魄は六マスの外へ退く。地面の灯、火、強く燃えるかまどの三マス以内でようやく消える（見えていること：煉瓦越しには焼けない）。昼は林の中に隠れている。", ""], places: ["塔からは紙がまるごと見える。わたしはここに「望」という字を書いた。先生は朱筆でそれを丸で囲んで言った：字は望めるのか？　わたしは、望めます、と答えた。", "寺の中はとても静かで、獣は入ってこない。先生は言った、字を静かに書けば心も静まる、と。わたしはここで「静」の字を百回写したが、一つも残らなかった。", "村には人がいない。人はみな字典の中にいる。井戸に水あり、水に月あり、月に——まだ考えていない。扉に向かって訊けば、扉が道を教えてくれる。", "この船はわたしが描いた。先生は船の字はこう書かないと言ったけれど、わたしの見た船はこうだった。船の中に筏が一つある、持っていって。海を渡るなら、大きな船を自分で造らなくては。", "泉は水が石から出てくるもの、字が筆から出てくるように。鹿は夕方になるとみんなやって来る。わたしを怖がらない、わたしも字だから。", "ここにはわたしが書き損じた字が埋まっている。先生は言った、書き損じた字でも煉瓦は積める、捨てるな、と。煉瓦をいくつか積んだ、持っていって。", "", "灯台がいちばん遠い。潮が引かないと歩いて行けない。わたしはここに名前を書いた。でも先生は、名前は紙に書いてはいけない、風に吹き飛ばされる、と言った。それなら、あなたの心に書いておこう。あなたが来たなら、この紙を読み終えたことになる。"], pot: {"煮": "煮る", "蒸": "蒸す", "釀": "醸す", "炒": "炒る", "烹": "淹れる", "繅": "繰る"}, kiln: {"陶釜": "粥や羹を煮る、百回使える", "陶甑": "釜にのせて蒸す、百回使える", "甕": "十二マス、食べ物だけ。穀物の古くなる速さは半分、果実は発酵しない", "缸": "外で雨や雪を受け、真水を六瓶ためる", "瓦": "煉瓦や焼き煉瓦の上に葺いて瓦の軒にする", "燈": "陶の油の灯、一窯で二つ（石の灯と同じ）", "甓": "焼いた煉瓦（青い煉瓦）、ぶつかりに一・五倍強い", "陶盆": "花を二輪植えれば盆景になる"} };
   for (const k in T97.meals) if (G.MEALS[k]) G.MEALS[k].jaText = T97.meals[k];
   for (const f of G.FISH) { if (T97.fishSrc[f.n]) f.jaSrc = T97.fishSrc[f.n]; if (T97.fish[f.n]) f.jaText = T97.fish[f.n]; }
   for (const k in T97.fests) if (G.FESTS[k]) { G.FESTS[k].jaWhen = T97.fests[k][0]; G.FESTS[k].jaText = T97.fests[k][1]; }
@@ -14320,9 +14341,9 @@ window.HELP_GIST = {
   27: ['五十二條，跟著人走、不跟著存檔；見聞錄與起始頁都看得到。',
     'Fifty-two achievements that belong to you, not to a save; see them in the journal or on the start page.',
     '五十二項目、セーブではなく人についてまわる。見聞録とタイトル画面で見られる。'],
-  29: ['餓、冷、力盡、毒會耗命；飽暖力愜都過七成五才慢慢回。',
-    'Hunger, cold, exhaustion and poison drain your HP; it only comes back, slowly, while food, warmth, stamina and ease are all above 75%.',
-    '飢え・寒さ・力尽き・毒で命が減る。腹・暖・力・愜意がみな七割五分以上のときだけゆっくり戻る。'],
+  29: ['餓、冷、熱、力盡、毒會耗命；飽力愜都過七成五、溫在舒適附近才慢慢回。',
+    'Hunger, cold, heat, exhaustion and poison drain your HP; it only comes back, slowly, while food, stamina and ease are all above 75% and your temperature is near comfortable.',
+    '飢え・寒さ・暑さ・力尽き・毒で命が減る。腹・力・愜意がみな七割五分以上で、温が快適の近くにあるときだけゆっくり戻る。'],
   30: ['逍遙最輕（倒下了原地站起來），再來初履、人間，宗師最重；暫停面板裡隨時換。',
     'Carefree is the gentlest (you get back up where you fell), then First Steps and Mortal Realm, with Grandmaster the hardest; change it from the pause panel whenever you like.',
     '逍遥がいちばん軽く（倒れてもその場で起き上がる）、次に初履・人間、宗師がいちばん重い。一時停止画面でいつでも替えられる。'],
@@ -14335,73 +14356,70 @@ window.HELP_GIST = {
   33: ['吃野果、烤魚烤肉；生的傷身，果放十五夜會醉。',
     'Eat wild fruit or grilled fish and meat; raw food harms you, and fruit kept fifteen nights becomes intoxicating.',
     '野の果実、焼き魚、焼き肉を食べる。生は体に障り、果実は十五夜おくと酔う実になる。'],
-  34: ['夜裡、雪上、水中會冷；靠灶火、火把、棉衣，吃烤的東西有熱氣。',
-    'Nights, snow and water are cold; keep warm by stoves, torches and cotton clothes, and grilled food gives you heat.',
-    '夜、雪の上、水の中は冷える。かまどの火、松明、綿の衣で暖をとり、焼いたものを食べればぬくもりがつく。'],
-  36: ['陸上偶起一片霧，怕光；闖進去數值各掉一成，用扇子吹得散。',
+  35: ['陸上偶起一片霧，怕光；闖進去數值各掉一成，用扇子吹得散。',
     'Fog banks drift over the land and shy from light; walking in costs a tenth of each bar, unless you blow the fog away with a fan.',
     '陸にときどき霧が立ち、光を避ける。入れば各数値が一割減る。扇子で吹き散らせる。'],
-  37: ['雨會偶爾澆壞屋外的燈，屋裡不怕。',
+  36: ['雨會偶爾澆壞屋外的燈，屋裡不怕。',
     'Rain now and then ruins a lamp left outdoors; indoors they are safe.',
     '雨はまれに外の灯を壊す。家の中なら大丈夫。'],
-  38: ['冬天下雪（別站著不動）、夏天雷雨會落雷；進三十八格以內的屋子躲。',
+  37: ['冬天下雪（別站著不動）、夏天雷雨會落雷；進三十八格以內的屋子躲。',
     'Winter brings snow (don’t stand still in it); summer thunderstorms bring lightning — shelter in a house of 38 tiles or less.',
     '冬は雪（じっと立っていないこと）、夏の雷雨は雷が落ちる。三十八マス以内の家に入ってしのぐ。'],
-  39: ['照你站的地方響；大小在暫停面板調。',
+  38: ['照你站的地方響；大小在暫停面板調。',
     'Ambient sound follows where you stand; set its volume in the pause panel.',
     '立っている場所の音が鳴る。音量は一時停止画面で。'],
-  40: ['晴天的和風加愜意；狂風把人吹開，屋裡吹不著。',
+  39: ['晴天的和風加愜意；狂風把人吹開，屋裡吹不著。',
     'A breeze on a clear day lifts your ease; a gale pushes you about, but not indoors.',
     '晴れの日のそよ風は愜意が増す。強風は人を吹き飛ばすが、家の中は平気。'],
-  41: ['海上起浪推船；濤是大浪，先聚一息半、打船會傷，看見就躲。',
+  40: ['海上起浪推船；濤是大浪，先聚一息半、打船會傷，看見就躲。',
     'Waves push boats about; a great wave gathers for a second and a half before it rolls and damages your boat, so steer clear when you see one.',
     '海の波は船を押す。濤は大波で、一秒半ためてから押し寄せて船を傷めるので、見えたらよける。'],
-  43: ['屋外按 T 抬頭，星照真的天文；夜裡看星，愜意會回。',
+  42: ['屋外按 T 抬頭，星照真的天文；夜裡看星，愜意會回。',
     'Press T outdoors to look up at a sky drawn from real astronomy; stargazing at night restores ease.',
     '外で T を押して空を見上げる。星は本当の天文どおり。夜に星を見れば愜意が戻る。'],
-  45: ['附近沒有敵人時，走得快五成。',
+  44: ['附近沒有敵人時，走得快五成。',
     'With nothing hostile nearby, you walk 50% faster.',
     '近くに敵がいなければ、五割速く歩ける。'],
-  46: ['會慢慢掉；吃飽穿暖不掉反回，製作、睡床、讀碑都加；歸零就神志不清。',
-    'Ease slowly drains; when you are well fed, warm and rested it rises instead, and crafting, sleeping in a bed and reading steles add to it. At zero your mind wanders.',
-    '愜意はだんだん減る。腹・暖・力が満ちていれば減らずに戻り、製作・寝床で眠る・碑を読むと増える。零になると正気を失う。'],
-  49: ['無毒蛛、蟾、鷹、野牛不惹不打，惹了就衝過來。',
+  45: ['會慢慢掉；吃飽穿暖不掉反回，製作、睡床、讀碑都加；歸零就神志不清。',
+    'Ease slowly drains; when you are well fed, comfortable and rested it rises instead, and crafting, sleeping in a bed and reading steles add to it. At zero your mind wanders.',
+    '愜意はだんだん減る。腹と力が満ち、温が快適なら減らずに戻り、製作・寝床で眠る・碑を読むと増える。零になると正気を失う。'],
+  48: ['無毒蛛、蟾、鷹、野牛不惹不打，惹了就衝過來。',
     'Harmless spiders, toads, eagles and wild oxen leave you alone unless provoked; then they charge.',
     '毒のない蜘蛛・蟾蜍・鷹・野牛は、かまわなければ襲ってこない。怒らせれば突っこんでくる。'],
-  50: ['手持魚面向鷹按 F 投魚可馴，馴了的鷹替你啄敵。',
+  49: ['手持魚面向鷹按 F 投魚可馴，馴了的鷹替你啄敵。',
     'Toss an eagle a fish (F) to try to tame it; a tame eagle pecks at your foes.',
     '魚を持って鷹に向いて F で投げれば飼いならせる。なれた鷹は敵をつつく。'],
-  51: ['東西落成荷包在原點附近，十八日內去取；膽氣剩幾成看難度。',
+  50: ['東西落成荷包在原點附近，十八日內去取；膽氣剩幾成看難度。',
     'Your things fall into a purse near the origin; fetch it within 18 days. How much courage you keep depends on difficulty.',
     '持ち物は原点の近くに巾着になって落ちる。十八日以内に取りに行く。胆力がどれだけ残るかは難易度しだい。'],
-  52: ['水邊不咬人的靈物，殺了不祥；龜甲可卜。',
+  51: ['水邊不咬人的靈物，殺了不祥；龜甲可卜。',
     'Turtles by the water don’t bite and are numinous: killing one is ill-omened, though its shell can be used for divination.',
     '水辺の咬まない霊物で、殺せば不吉。甲羅で占える。'],
-  53: ['野豬見人就衝；野牛佔兩格、惹了會撞屋；斃之偶得油脂。',
+  52: ['野豬見人就衝；野牛佔兩格、惹了會撞屋；斃之偶得油脂。',
     'Wild boars charge on sight; wild oxen take up two tiles and ram your house if provoked. Both sometimes yield fat.',
     '猪は人を見れば突っこむ。野牛は二マスを占め、怒らせれば家に体当たりする。倒せばときどき獣脂。'],
-  54: ['磚擋光也擋眼；窗、門擋獸不擋光。撞剩一半的磚成墟。',
+  53: ['磚擋光也擋眼；窗、門擋獸不擋光。撞剩一半的磚成墟。',
     'Bricks block light and sight; windows and doors stop beasts but let light through. A brick battered half down becomes a ruin.',
     '煉瓦は光も視線も遮る。窓と扉は獣を防ぐが光は通す。半分崩れた煉瓦は墟になる。'],
-  56: ['夠小的屋子裡不生生靈、獸進不來；多小看難度。',
+  55: ['夠小的屋子裡不生生靈、獸進不來；多小看難度。',
     'A small enough walled room spawns nothing and keeps beasts out; how small depends on difficulty.',
     'じゅうぶん小さい部屋には生き物がわかず、獣も入れない。どれだけ小さいかは難易度しだい。'],
-  57: ['第九到十八夜起（看難度）魄夜行：穿磚（夠小的屋除外）蝕心、只怕光，地上的燈三格內燒得死。',
+  56: ['第九到十八夜起（看難度）魄夜行：穿磚（夠小的屋除外）蝕心、只怕光，地上的燈三格內燒得死。',
     'From night 9 to 18 (by difficulty) wraiths walk by night: they pass through brick (not into a small enough room), gnaw at your ease and fear only light — a lamp on the ground burns them within 3 tiles.',
     '九〜十八夜目（難易度しだい）から魄が夜を歩く：煉瓦をすり抜けて（十分小さな小屋は別）愜意を蝕み、光だけを恐れる。地面の灯の三マス以内で焼ける。'],
-  58: ['一日四百八十息：凌晨黑、白天一半、晚上黑；一日的消耗看難度。',
+  57: ['一日四百八十息：凌晨黑、白天一半、晚上黑；一日的消耗看難度。',
     'A day is 480 seconds: dark small hours, daylight for half, then night; how much a day uses up depends on difficulty.',
     '一日は四百八十秒：明け方の闇、半分の昼、夜の闇。一日の消耗は難易度しだい。'],
-  59: ['日落後面向床按 R 睡到天明；附近有魄睡不著，床邊三格內有燈才行。',
+  58: ['日落後面向床按 R 睡到天明；附近有魄睡不著，床邊三格內有燈才行。',
     'After sunset, face a bed and press R to sleep till dawn; with wraiths near you can’t, unless a lamp is within 3 tiles of the bed.',
     '日の入りのあと寝床に向いて R で朝まで眠る。魄が近いと眠れないが、寝床の三マス以内に灯があれば眠れる。'],
-  60: ['三日不睡就倦，越久越重、還會打盹；睡一覺就好。',
+  59: ['三日不睡就倦，越久越重、還會打盹；睡一覺就好。',
     'Go three days without sleep and you grow weary, worse each day, nodding off now and then; one sleep clears it.',
     '三日眠らないと倦み、日ごとに重くなり、うたた寝もする。ひと眠りで治る。'],
-  61: ['木二麻三；E 射九格內最近的獸，傷輕卻會惹惱牠。',
+  60: ['木二麻三；E 射九格內最近的獸，傷輕卻會惹惱牠。',
     '2 wood + 3 hemp; E shoots the nearest beast within 9 tiles — little damage, but it makes them angry.',
     '木二・麻三。E で九マス以内のいちばん近い獣を撃つ。傷は軽いが怒らせる。'],
-  62: ['台要從階上去；站在台上，撲上來的獸撞在台邊。',
+  61: ['台要從階上去；站在台上，撲上來的獸撞在台邊。',
     'A platform is climbed by its steps; beasts that leap up at you there hit its edge.',
     '台には階から上がる。台の上にいれば、飛びかかる獣は台の縁にぶつかる。'],
 };
@@ -14428,7 +14446,7 @@ window.HELP_GIST = {
   const newGid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
    
    
-  const GAME_VER = 'v0.9.206';    
+  const GAME_VER = 'v0.9.207';    
    
   const SAVE_V = 6, saveV = (s) => s.v === 5 || s.v === 6;
    
@@ -14532,8 +14550,8 @@ window.HELP_GIST = {
    
   const XY_ASK = 3000, XY_HEAL = 0.05, XY_HEAL_GONG = 0.03, XY_GRAY = 0.5, XY_COUNT = 3, XY_SAFE = 3, XY_PUSH = 3;
   const CHENG = ['', '一', '兩', '三', '四', '五', '六', '七', '八', '九'], cheng = (x) => CHENG[Math.round(x * 10)] + '成';    
-  const DEATH_WORDS = { '餓': '餓死了', '凍': '凍死了', '傷': '傷重而亡', '毒': '毒發身亡', '累': '力竭而亡', '溺': '沒能游上岸，溺死了' };
-  const DEATH_EN = { '餓': 'starved to death', '凍': 'froze to death', '傷': 'died of your wounds', '毒': 'died of poison', '累': 'died of exhaustion', '溺': 'failed to swim ashore and drowned' };    
+  const DEATH_WORDS = { '餓': '餓死了', '凍': '凍死了', '熱': '中暑而亡', '傷': '傷重而亡', '毒': '毒發身亡', '累': '力竭而亡', '溺': '沒能游上岸，溺死了' };
+  const DEATH_EN = { '餓': 'starved to death', '凍': 'froze to death', '熱': 'died of heatstroke', '傷': 'died of your wounds', '毒': 'died of poison', '累': 'died of exhaustion', '溺': 'failed to swim ashore and drowned' };    
    
    
    
@@ -14682,7 +14700,12 @@ window.HELP_GIST = {
    
    
    
-  const DESERT_STA = 0.4, SHU_K = 0.5, SHADE_TREES = '林木森竹果棗棠', DESERT_COLD = 0.8, LAVA_BURN = 1.5, SPRING_HP = 1, SPRING_SAN = 0.3, CAVE_DARK = 0.88, ISLE_COUR = 10;
+   
+   
+   
+   
+  const TEMP_MID = 50, TEMP_K = 0.5, TEMP_OK = 12.5, DESERT_HEAT = 0.2, TEMP_COLD_WARN = 15, TEMP_HOT_WARN = 85;
+  const SHU_K = 0.5, SHADE_TREES = '林木森竹果棗棠', DESERT_COLD = 0.8, LAVA_BURN = 1.5, SPRING_HP = 1, SPRING_SAN = 0.3, CAVE_DARK = 0.88, ISLE_COUR = 10;
    
   const ZONE_TEXT = {    
     "": ["",
@@ -15079,7 +15102,7 @@ window.HELP_GIST = {
           this.wxLast = here; this.wxRain = W.rainUntil; return;
         }
         this.wxLast = here; this.wxRain = W.rainUntil;
-        if (on) this.toast(tr(kind === 'snow' ? '下雪了' : kind === 'thunder' ? '雷雨' : '下雨了', kind === 'snow' ? 'Snow' : kind === 'thunder' ? 'Thunderstorm' : 'Rain', kind === 'snow' ? '雪が降ってきた' : kind === 'thunder' ? '雷雨' : '雨が降ってきた'), tr((kind === 'snow' ? '雪不澆燈；在屋外站著不動二十息，就開始掉暖、掉力，走動走動就好。' : kind === 'thunder' ? (this.diff.lampSafe ? '' : '雨會澆壞屋外的燈。') + '雷落在屋外：地上先亮一圈，一息後劈下來，三乘三內的生靈都挨得到——看見就躲開；三十八格以內的屋子裡、洞窟裡打不到。' : this.diff.lampSafe ? '逍遙的燈不怕雨，屋外照樣亮著。' : '雨會澆壞屋外的燈，四面有磚的屋裡不怕。') + (W.galeOn() ? '<br>起狂風了（' + W.galeName() + '）：' + GALE_TEXT : ''), (kind === 'snow' ? 'Snow doesn’t douse lamps. Stand still outdoors for 20 seconds and you start losing warmth and stamina; keep moving and you’re fine.' : kind === 'thunder' ? (this.diff.lampSafe ? '' : 'Rain can ruin lamps outdoors. ') + 'Lightning strikes outdoors: a ring lights up on the ground, and a second later it hits every creature in the 3×3 around it — move when you see it. You’re safe inside houses of up to 38 tiles and in caves.' : this.diff.lampSafe ? 'On Carefree, lamps don’t mind the rain; outdoor lamps stay lit.' : 'Rain can ruin lamps outdoors; indoors, behind brick walls, they’re safe.') + (W.galeOn() ? '<br>A gale has risen (' + W.galeName() + '): it blows you downwind (1 tile on land, 2 at sea, at most twice every 10 seconds); ruins may topple and scarecrows may be blown away. Inside houses of up to 38 tiles you’re sheltered.' : ''), (kind === 'snow' ? '雪は灯を消さない。外で二十秒じっと立っていると、暖と力が減りはじめる。歩き回れば大丈夫。' : kind === 'thunder' ? (this.diff.lampSafe ? '' : '雨は外の灯を壊すことがある。') + '雷は外に落ちる：地面がまず丸く光り、一秒後に落ちてきて、三×三の中の生き物はみな打たれる——見えたら避けよう。三十八マス以内の家の中や洞窟なら落ちてこない。' : this.diff.lampSafe ? '逍遥の灯は雨に負けず、外でも灯ったまま。' : '雨は外の灯を壊すことがある。四方を煉瓦で囲った家の中なら大丈夫。') + (W.galeOn() ? '<br>強風が吹きだした（' + W.galeName() + '）：' + '風下へ吹き飛ばされる（陸で一マス、海で二マス、十秒に二回まで）。廃墟が倒れたり、案山子が飛ばされたりする。三十八マス以内の家の中なら吹かれない。' : '')), 9000);
+        if (on) this.toast(tr(kind === 'snow' ? '下雪了' : kind === 'thunder' ? '雷雨' : '下雨了', kind === 'snow' ? 'Snow' : kind === 'thunder' ? 'Thunderstorm' : 'Rain', kind === 'snow' ? '雪が降ってきた' : kind === 'thunder' ? '雷雨' : '雨が降ってきた'), tr((kind === 'snow' ? '雪不澆燈；在屋外站著不動二十息，就開始掉溫、掉力，走動走動就好。' : kind === 'thunder' ? (this.diff.lampSafe ? '' : '雨會澆壞屋外的燈。') + '雷落在屋外：地上先亮一圈，一息後劈下來，三乘三內的生靈都挨得到——看見就躲開；三十八格以內的屋子裡、洞窟裡打不到。' : this.diff.lampSafe ? '逍遙的燈不怕雨，屋外照樣亮著。' : '雨會澆壞屋外的燈，四面有磚的屋裡不怕。') + (W.galeOn() ? '<br>起狂風了（' + W.galeName() + '）：' + GALE_TEXT : ''), (kind === 'snow' ? 'Snow doesn’t douse lamps. Stand still outdoors for 20 seconds and you start losing temperature and stamina; keep moving and you’re fine.' : kind === 'thunder' ? (this.diff.lampSafe ? '' : 'Rain can ruin lamps outdoors. ') + 'Lightning strikes outdoors: a ring lights up on the ground, and a second later it hits every creature in the 3×3 around it — move when you see it. You’re safe inside houses of up to 38 tiles and in caves.' : this.diff.lampSafe ? 'On Carefree, lamps don’t mind the rain; outdoor lamps stay lit.' : 'Rain can ruin lamps outdoors; indoors, behind brick walls, they’re safe.') + (W.galeOn() ? '<br>A gale has risen (' + W.galeName() + '): it blows you downwind (1 tile on land, 2 at sea, at most twice every 10 seconds); ruins may topple and scarecrows may be blown away. Inside houses of up to 38 tiles you’re sheltered.' : ''), (kind === 'snow' ? '雪は灯を消さない。外で二十秒じっと立っていると、温と力が減りはじめる。歩き回れば大丈夫。' : kind === 'thunder' ? (this.diff.lampSafe ? '' : '雨は外の灯を壊すことがある。') + '雷は外に落ちる：地面がまず丸く光り、一秒後に落ちてきて、三×三の中の生き物はみな打たれる——見えたら避けよう。三十八マス以内の家の中や洞窟なら落ちてこない。' : this.diff.lampSafe ? '逍遥の灯は雨に負けず、外でも灯ったまま。' : '雨は外の灯を壊すことがある。四方を煉瓦で囲った家の中なら大丈夫。') + (W.galeOn() ? '<br>強風が吹きだした（' + W.galeName() + '）：' + '風下へ吹き飛ばされる（陸で一マス、海で二マス、十秒に二回まで）。廃墟が倒れたり、案山子が飛ばされたりする。三十八マス以内の家の中なら吹かれない。' : '')), 9000);
         else this.message(tr(kind === 'snow' ? '雪停了。' : kind === 'thunder' ? '雷雨停了。' : '雨停了。', kind === 'snow' ? 'The snow has stopped.' : kind === 'thunder' ? 'The thunderstorm has passed.' : 'The rain has stopped.', kind === 'snow' ? '雪がやんだ。' : kind === 'thunder' ? '雷雨が過ぎた。' : '雨がやんだ。'));
       };
       this.world.onGale = (what, x, y) => {    
@@ -15095,13 +15118,13 @@ window.HELP_GIST = {
       this.world.peckLive = (x, y) => !this.player.dead && U.cheb(x, y, this.player.x, this.player.y) <= PECK_NEAR;    
       this.world.onBreeze = () => this.message(tr('今天有和風：在屋外（三十八格以內的屋子外面）每五息愜意 +' + BREEZE_SAN + '。', 'A breeze today: outdoors (outside houses of up to 38 tiles), ease +' + BREEZE_SAN + ' every 5 seconds.', '今日はそよ風が吹いている：外（三十八マス以内の家の外）にいると五秒ごとに愜意 +' + BREEZE_SAN + '。'));
       this.galePushP = GALE_PUSH_P; this.bolts = []; this.swellP = SWELL_P; this.billowP = SERVER.demo ? 0 : BILLOW_P; this.waves = [];    
-      this.world.onFog = (f) => { const c = this.world.fogCenter(f), p = this.player, dx = c.x - p.x, dy = c.y - p.y; this.toast(tr('起霧了', 'Fog rising', '霧が出た'), tr(this.dirName(dx, dy) + '約 ' + Math.round(Math.hypot(dx, dy)) + ' 步起了一片霧障（' + f.cells.size + ' 格）。走進去，命飽暖力愜意各掉一成；帶著扇子可以吹散。', 'A fog bank (' + f.cells.size + ' tiles) has formed about ' + Math.round(Math.hypot(dx, dy)) + ' steps ' + this.dirName(dx, dy) + '. Walk into it and you lose a tenth of your HP, food, warmth, stamina and ease; carry a fan to blow it away.', this.dirName(dx, dy) + 'へ約 ' + Math.round(Math.hypot(dx, dy)) + ' 歩のところに霧の壁（' + f.cells.size + ' マス）が出た。入ると命・飽・暖・力・愜意がそれぞれ一割減る。扇子があれば吹き払える。')); };
+      this.world.onFog = (f) => { const c = this.world.fogCenter(f), p = this.player, dx = c.x - p.x, dy = c.y - p.y; this.toast(tr('起霧了', 'Fog rising', '霧が出た'), tr(this.dirName(dx, dy) + '約 ' + Math.round(Math.hypot(dx, dy)) + ' 步起了一片霧障（' + f.cells.size + ' 格）。走進去，命飽溫力愜意各掉一成；帶著扇子可以吹散。', 'A fog bank (' + f.cells.size + ' tiles) has formed about ' + Math.round(Math.hypot(dx, dy)) + ' steps ' + this.dirName(dx, dy) + '. Walk into it and you lose a tenth of your HP, food, temperature, stamina and ease; carry a fan to blow it away.', this.dirName(dx, dy) + 'へ約 ' + Math.round(Math.hypot(dx, dy)) + ' 歩のところに霧の壁（' + f.cells.size + ' マス）が出た。入ると命・飽・温・力・愜意がそれぞれ一割減る。扇子があれば吹き払える。')); };
       this.world.onLampRuined = (x, y) => { this.toast(tr('雨澆壞了一盞燈', 'Rain ruined a lamp', '雨で灯が一つ壊れた'), tr('在 (' + x + ', ' + y + ')，燈沒了。屋外的燈淋著雨，每盞每息有 1/' + Math.round(1 / this.world.rainLampP) + ' 的機會淋壞；四面有磚的屋裡不怕。', 'The lamp at (' + x + ', ' + y + ') is gone. Each lamp left out in the rain has a 1/' + Math.round(1 / this.world.rainLampP) + ' chance per second of being ruined; indoors, behind brick walls, they’re safe.', '(' + x + ', ' + y + ') の灯がなくなった。雨に濡れた外の灯は、一つにつき毎秒 1/' + Math.round(1 / this.world.rainLampP) + ' の確率で壊れる。四方を煉瓦で囲った家の中なら大丈夫。')); SFX.fail(); };
       this.renderer = new Renderer($('world'), $('minimap'));
       this.sky = window.Sky && window.STARS ? new window.Sky($('sky')) : null; this.gaze = null; this.gazeCulture = 'cn';    
       this.mapAcc = 0;
       this.player = { x: 0, y: 0, rx: 0, ry: 0, fx: 0, fy: 1, fromX: 0, fromY: 0, moveT: 0, stepDur: 0.2,
-        hp: 100, hpMax: 100, food: 100, warm: 100, sta: 100, staMax: 100, san: 100, cour: 0, pillsMade: 0, pillsEaten: 0,
+        hp: 100, hpMax: 100, food: 100, warm: TEMP_MID, wv: 2, sta: 100, staMax: 100, san: 100, cour: 0, pillsMade: 0, pillsEaten: 0,
         hurtT: 0, atkT: 0, bag: [], sel: 0, tools: [], tool: -1, worn: { '襯': null, '褲': null, '甲': null, '盔': null, '靴': null, '帽': null }, hitWin: { start: -99, n: 0 }, totemOff: false, craftLog: {}, pouches: 0, noGhostUntil: 0, inFog: 0, ship: null, hold: [], holdSel: -1, swimming: false, swimT: 0, home: null, readSteles: [], isles: {}, isleNews: true, zones: {}, zoneNews: true, places: {}, creatures: [], raftTaken: false, dragon: false, azure: false, scaleTaken: false, bed: null, finished: false,
         deaths: 0, dead: false, warned: {}, warnLow: {}, burn: {}, lastDay: 1,
         poisonT: 0, poisonPer: 0, heatT: 0, snowT: 0, snuffT: 0, biteN: 0, biteLast: -99, zeroSan: 0, insane: false, ctrl: true, ctrlT: 0, knock: 0, sailing: false, crossed: false, decayAt: 0 };
@@ -15170,7 +15193,7 @@ window.HELP_GIST = {
       if (!$('testtag')) { const el = document.createElement('div'); el.id = 'testtag'; el.textContent = tr((SERVER.name && SERVER.name !== '正式服' ? SERVER.name : '測試格') + ' · 第' + SLOT_NAMES[this.home] + '格', (SERVER.name && SERVER.name !== '正式服' ? EN.cap(tn(SERVER.name)) : 'Test slot') + ' · slot ' + this.home, (SERVER.name && SERVER.name !== '正式服' ? tn(SERVER.name) : 'テストスロット') + ' · スロット' + this.home); el.title = tr('測試格：不會死、膽氣無窮、採到的東西無數個、做的都是滿級。', 'Test slot: you cannot die, courage is endless, everything you gather is unlimited, and all you make is top grade.', 'テストスロット：死なない、胆力は無限、採ったものは無数、作るものはすべて最高級。'); document.body.appendChild(el); }
     }
     fillTest() {          
-      const p = this.player; p.hp = p.hpMax; p.food = 100; p.warm = 100; p.sta = p.staMax; p.san = 100;
+      const p = this.player; p.hp = p.hpMax; p.food = 100; p.warm = TEMP_MID; p.sta = p.staMax; p.san = 100;
       p.poisonT = 0; p.poisonPer = 0; p.insane = false; p.ctrl = true; p.zeroSan = 0; p.biteN = 0; if (p.swimming) p.swimT = Math.max(p.swimT || 0, SWIM_TIME);
     }
     infOk(n, extra) {     
@@ -15703,7 +15726,7 @@ window.HELP_GIST = {
     shuWord(n) { return n <= 1 ? tr('多一半', "", "") : n === 2 ? tr('多一倍', 'twice', '二倍') : n === 3 ? tr("", "", "") : tr('多兩倍', "", '三倍'); }
     shuWarn(L) {    
       const names = L.map(x => tn(x.n)), n = L.length;
-      this.toast(tr('暑', "", '暑い'), tr("的白天穿著" + names.join('、') + '（' + n + "" + this.shuWord(n) + "", "" + names.join(', ') + ' (' + EN.pl(n, 'heavy piece') + "" + this.shuWord(n) + "", "の昼に" + names.join('・') + "" + n + "" + this.shuWord(n) + ""), 0, { bar: 'sta' });
+      this.toast(tr('暑', "", '暑い'), tr("的白天穿著" + names.join('、') + '（' + n + "" + this.shuWord(n) + "", "" + names.join(', ') + ' (' + EN.pl(n, 'heavy piece') + "" + this.shuWord(n) + "", "の昼に" + names.join('・') + "" + n + "" + this.shuWord(n) + ""), 0, { bar: 'warm' });
     }
     dengEnter(dl) {    
       const p = this.player, D = p.deng || (p.deng = {}); if (D[dl.id]) return;
@@ -16016,7 +16039,7 @@ window.HELP_GIST = {
     }
 
      
-    content() { const p = this.player, at = this.diff.content || CONTENT_AT; return p.food >= at && p.warm >= at && p.sta >= p.staMax * at / 100; }    
+    content() { const p = this.player, at = this.diff.content || CONTENT_AT; return p.food >= at && Math.abs(p.warm - TEMP_MID) <= (100 - at) / 2 && p.sta >= p.staMax * at / 100; }    
     snowDrain() { const p = this.player; return p.snowT > SNOW_GRACE ? Math.min(SNOW_MAX, SNOW_RATE + SNOW_RAMP * (p.snowT - SNOW_GRACE)) : 0; }    
     updateStats(dt) {
       const p = this.player, w = this.world, m = this.mult();
@@ -16031,20 +16054,33 @@ window.HELP_GIST = {
       p.heatT = Math.max(0, (p.heatT || 0) - dt);             
       const snowHere = w.wxAt(p.x, p.y) === 'snow', snowStill = snowHere && (p.stillT || 0) >= SNOW_STILL && !td.shelter && !w.heatNear(p.x, p.y, 2) && !this.indoors() && !this.plumOn();    
       if (!snowHere) p.warned.snowStill = false;
+       
+      const toMid = (rate) => p.warm < TEMP_MID ? Math.min(rate, (TEMP_MID - p.warm) / dt) : p.warm > TEMP_MID ? -Math.min(rate, (p.warm - TEMP_MID) / dt) : 0;
+      const sunHot = desert && dark <= 0.5 && !td.shelter && !this.indoors() && !p.swimming && !this.mealOn('鰼鰼') && !this.dengShade();    
+      const fireNear = w.heatNear(p.x, p.y, 2);
       let dw;
-      if (td.shelter) dw = 5;
-      else if (w.heatNear(p.x, p.y, 2)) dw = 4;
-      else {
-        dw = dark > 0.5 ? -this.nightCold() : 1.5;    
-        if (tile === '雪') dw -= 1.2;
-        if (desert && dark > 0.5) { dw -= DESERT_COLD; if (!p.warned.desertNight) { p.warned.desertNight = true; this.toast(tr("夜寒", "", ""), tr('太陽一落，沙漠冷得刺骨，暖每息再 −' + DESERT_COLD + '。生個火、穿上內襯。', 'Once the sun sets, the desert turns bitterly cold: warmth −' + DESERT_COLD + ' more per second. Light a fire and put on an undershirt.', '日が沈むと、砂漠は骨まで凍える寒さになる：暖が毎秒さらに −' + DESERT_COLD + '。火をおこし、肌着を着よう。'), 0, { bar: 'warm' }); } }
-        if (p.snowT > SNOW_GRACE) { dw -= this.snowDrain(); if (!p.warned.snow) { p.warned.snow = true; this.toast(tr('寒氣逼人', 'Biting cold', '寒気が迫る'), tr('離雪域太近，暖越掉越快。離遠些、生個火；或吃口烤的，熱氣九十息內凍不傷命。', 'Too close to the snowfields: your warmth drains faster and faster. Move away, light a fire, or eat something grilled — for 90 seconds the cold can’t hurt your HP.', '雪原に近すぎて、暖の減りがどんどん速くなる。離れるか、火をおこすか、焼いたものを食べよう——九十秒は寒さで命が削られない。'), 0, { bar: 'warm' }); } }
-        if (td.kind === 'water') dw -= 1.0;
-        if (snowStill) { dw -= SNOW_STILL_WARM; if (!p.warned.snowStill) { p.warned.snowStill = true; this.toast(tr('站著挨凍', 'Standing in the cold', '立ったまま凍える'), tr('雪天在屋外站了二十息不動：暖每息多掉 ' + SNOW_STILL_WARM + '、力不回反掉（每息 −' + SNOW_STILL_STA + '）。走動走動、進屋、靠著火就好。', 'You’ve stood still outdoors in the snow for 20 seconds: warmth drops ' + SNOW_STILL_WARM + ' more per second, and stamina drains instead of recovering (−' + SNOW_STILL_STA + ' per second). Move about, go inside or stand by a fire.', '雪の日に外で二十秒じっと立っていた：暖が毎秒さらに ' + SNOW_STILL_WARM + ' 減り、力は戻らずむしろ減る（毎秒 −' + SNOW_STILL_STA + '）。歩き回るか、家に入るか、火のそばに寄れば大丈夫。'), 0, { bar: 'warm' }); } }
-        if (dw < 0) { if (this.wornWarm()) dw *= 0.5; if (this.torchLit()) dw *= 0.4; dw *= this.mealK('菽') * (this.diff.warmK || 1); }    
+      if (td.shelter) dw = toMid(5 * TEMP_K);
+      else if (sunHot) {    
+        const hot = this.shuWear(); this.shuN = hot.length;
+        dw = DESERT_HEAT * (1 + SHU_K * hot.length);
+        if (hot.length && !p.warned.shu) { p.warned.shu = true; this.shuWarn(hot); }
+        if (!p.warned.desertDay) { p.warned.desertDay = true; this.toast(tr('烈日當頭', 'Blazing sun', '炎天下'), tr("" + DESERT_HEAT + "", "" + DESERT_HEAT + "", "" + DESERT_HEAT + ""), 0, { bar: 'warm' }); }
       }
+      else if (fireNear && p.warm < TEMP_MID) dw = toMid(4 * TEMP_K);    
+      else {
+        let d = dark > 0.5 ? -this.nightCold() : 1.5;    
+        if (tile === '雪') d -= 1.2;
+        if (desert && dark > 0.5) { d -= DESERT_COLD; if (!p.warned.desertNight) { p.warned.desertNight = true; this.toast(tr("夜寒", "", ""), tr('太陽一落，沙漠冷得刺骨，溫每息再 −' + U.r4(DESERT_COLD * TEMP_K) + '。生個火、穿上內襯。', 'Once the sun sets, the desert turns bitterly cold: temperature −' + U.r4(DESERT_COLD * TEMP_K) + ' more per second. Light a fire and put on an undershirt.', '日が沈むと、砂漠は骨まで凍える寒さになる：温が毎秒さらに −' + U.r4(DESERT_COLD * TEMP_K) + '。火をおこし、肌着を着よう。'), 0, { bar: 'warm' }); } }
+        if (p.snowT > SNOW_GRACE) { d -= this.snowDrain(); if (!p.warned.snow) { p.warned.snow = true; this.toast(tr('寒氣逼人', 'Biting cold', '寒気が迫る'), tr('離雪域太近，溫越掉越快。離遠些、生個火；或吃口烤的，熱氣九十息內溫不往下掉、凍不傷命。', 'Too close to the snowfields: your temperature drops faster and faster. Move away, light a fire, or eat something grilled — for 90 seconds your temperature won’t drop and the cold can’t hurt your HP.', '雪原に近すぎて、温の下がり方がどんどん速くなる。離れるか、火をおこすか、焼いたものを食べよう——九十秒は温が下がらず、寒さで命も削られない。'), 0, { bar: 'warm' }); } }
+        if (td.kind === 'water') d -= 1.0;
+        if (snowStill) { d -= SNOW_STILL_WARM; if (!p.warned.snowStill) { p.warned.snowStill = true; this.toast(tr('站著挨凍', 'Standing in the cold', '立ったまま凍える'), tr('雪天在屋外站了二十息不動：溫每息多掉 ' + U.r4(SNOW_STILL_WARM * TEMP_K) + '、力不回反掉（每息 −' + SNOW_STILL_STA + '）。走動走動、進屋、靠著火就好。', 'You’ve stood still outdoors in the snow for 20 seconds: temperature drops ' + U.r4(SNOW_STILL_WARM * TEMP_K) + ' more per second, and stamina drains instead of recovering (−' + SNOW_STILL_STA + ' per second). Move about, go inside or stand by a fire.', '雪の日に外で二十秒じっと立っていた：温が毎秒さらに ' + U.r4(SNOW_STILL_WARM * TEMP_K) + ' 下がり、力は戻らずむしろ減る（毎秒 −' + SNOW_STILL_STA + '）。歩き回るか、家に入るか、火のそばに寄れば大丈夫。'), 0, { bar: 'warm' }); } }
+        if (d < 0) { if (this.wornWarm()) d *= 0.5; if (this.torchLit()) d *= 0.4; d *= this.mealK('菽') * (this.diff.warmK || 1); dw = d * TEMP_K; }    
+        else dw = toMid(d * TEMP_K);
+        if (fireNear && dw < 0) dw = Math.max(dw, -(p.warm - TEMP_MID) / dt);    
+      }
+      if (p.heatT > 0 && dw < 0) dw = Math.max(dw, p.warm > TEMP_MID ? -(p.warm - TEMP_MID) / dt : 0);    
       p.warm = U.clamp(p.warm + dw * dt, 0, 100);
-      if (w.nearChar(p.x, p.y, '泉', 1)) { p.hp = Math.min(p.hpMax, p.hp + 2 * dt); p.warm = Math.min(100, p.warm + 1.5 * dt); }
+      if (w.nearChar(p.x, p.y, '泉', 1)) { p.hp = Math.min(p.hpMax, p.hp + 2 * dt); if (p.warm < TEMP_MID) p.warm = Math.min(TEMP_MID, p.warm + 1.5 * TEMP_K * dt); }    
       if (tile === '湯') {            
         p.hp = Math.min(p.hpMax, p.hp + SPRING_HP * dt); p.san = Math.min(100, p.san + this.sanUp(SPRING_SAN * dt));
         if (!p.warned.spring) { p.warned.spring = true; this.toast(tr('泡溫泉', 'Hot spring', '温泉につかる'), tr('暖烘烘的：命每息 +' + SPRING_HP + '、愜意 +' + SPRING_SAN + '，旁邊兩格也暖。', 'Warm and cosy: HP +' + SPRING_HP + ' and ease +' + SPRING_SAN + ' per second; within two tiles of it you stay warm too.', 'ぽかぽかする：命が毎秒 +' + SPRING_HP + '、愜意 +' + SPRING_SAN + '。そばの二マスも暖かい。'), 0, { bar: 'hp' }); }
@@ -16069,16 +16105,10 @@ window.HELP_GIST = {
         if (hat.fuel <= 0) { this.toast(tr('燈帽暗了', 'Lamp hat out', '灯の帽子が消えた'), tr('蠟燭燒完了。選中蠟燭按 V 續上。', 'The candle burned down. Select a candle and press V to refit it.', '蝋燭が燃え尽きた。蝋燭を選んで V で継ごう。'), 0, { el: this.wornSlot('帽') }); this.barSig = ''; } }
        
       if (p.swimming) p.sta = Math.max(0, p.sta - 0.5 * this.swimK() * dt);        
-      else if (desert && dark <= 0.5 && !this.indoors() && !this.mealOn('鰼鰼') && !this.dengShade()) {    
-        const hot = this.shuWear(); this.shuN = hot.length;    
-        p.sta = Math.max(0, p.sta - DESERT_STA * (1 + SHU_K * hot.length) * dt);
-        if (hot.length && !p.warned.shu) { p.warned.shu = true; this.shuWarn(hot); }
-        if (!p.warned.desertDay) { p.warned.desertDay = true; this.toast(tr('烈日當頭', 'Blazing sun', '炎天下'), tr("" + DESERT_STA + '）。找綠洲、走陰涼的岩丘，或趁夜趕路——夜裡又冷。', "" + DESERT_STA + ' per second). Find an oasis, keep to the shade of rocky dunes, or travel by night — though the nights are cold.', "" + DESERT_STA + '）。オアシスを探すか、岩の砂丘の日陰を歩くか、夜のうちに進もう——夜は夜で寒いが。'), 0, { bar: 'sta' }); }
-      }
       else if (snowStill) p.sta = Math.max(0, p.sta - SNOW_STILL_STA * dt);    
       else p.sta = Math.min(p.staMax, p.sta + 0.5 * m * dt * (1 - WAKE_STA * this.wakeK()) * (this.teaOn() ? G.TEA_STA : 1) * (this.xiuOn ? XIU_STA : 1) * (this.diff.staK || 1));    
       if (!desert) { p.warned.desertDay = false; p.warned.desertNight = false; p.warned.shu = false; }
-      if (!(desert && dark <= 0.5 && !this.indoors() && !this.mealOn('鰼鰼') && !p.swimming && !this.dengShade())) this.shuN = 0;    
+      if (!sunHot) this.shuN = 0;    
       if (this.diff.god.sta && this.hasGod()) p.sta = Math.max(0, p.sta - this.diff.god.sta * dt);    
       if (p.swimming) {
         p.swimT -= dt * (p.azure ? SWIM_AZURE : 1) * (this.jiaoWorn() ? JIAO_SWIM : 1) * this.mealK('陵魚') * this.mealK('稻') * (this.mealOn("") ? 0 : 1);    
@@ -16088,7 +16118,7 @@ window.HELP_GIST = {
       }
       this.tickDun(dt);    
       if (tile === '沼' && !p.sailing) {            
-        p.sta = Math.max(0, p.sta - BOG_STA * dt); p.warm = Math.max(0, p.warm - BOG_WARM * (this.diff.warmK || 1) * dt);
+        p.sta = Math.max(0, p.sta - BOG_STA * dt); if (!(p.heatT > 0 && p.warm <= TEMP_MID)) p.warm = Math.max(p.heatT > 0 ? TEMP_MID : 0, p.warm - BOG_WARM * TEMP_K * (this.diff.warmK || 1) * dt);
         if (!p.warned.bog) { p.warned.bog = true; this.toast(tr('陷進沼澤', 'Stuck in a marsh', '沼にはまった'), tr('一步一拖，力一直掉、身子發冷，力耗光就要掉命。退出去，或選中棧面向沼按 F 搭上棧（木四成棧二）。', 'Every step drags: stamina keeps falling and you grow cold; once stamina runs out you lose HP. Back out, or select boardwalk, face the marsh and press F to lay it (4 wood make 2 lengths of boardwalk).', '一歩ごとに足を取られ、力が減りつづけ体が冷える。力が尽きると命が削られる。引き返すか、桟道を選んで沼に向き F で桟道を渡そう（木四で桟道二）。'), 0, { bar: 'sta' }); }
       } else if (p.warned.bog) p.warned.bog = false;
       const wk = this.wakeK();
@@ -16122,8 +16152,9 @@ window.HELP_GIST = {
       let dh = 0;
       if (p.food <= 0) dh -= 2;
       if (p.warm <= 0 && p.heatT <= 0) dh -= 3;    
+      if (p.warm >= 100) dh -= 3;    
       if (p.sta <= 0) dh -= 2;
-      if (dh === 0 && p.hurtT <= 0 && p.food >= 75 && p.warm >= 75 && p.san >= 75 && p.sta >= 75) dh = 1 * m * (this.mealOn('赤鱬') ? 1 / this.mealCut() : 1);    
+      if (dh === 0 && p.hurtT <= 0 && p.food >= 75 && Math.abs(p.warm - TEMP_MID) <= TEMP_OK && p.san >= 75 && p.sta >= 75) dh = 1 * m * (this.mealOn('赤鱬') ? 1 / this.mealCut() : 1);    
       p.hp = U.clamp(p.hp + dh * dt, 0, p.hpMax);
        
       if (p.san <= 0) {
@@ -16134,8 +16165,10 @@ window.HELP_GIST = {
        
       if (p.food < 25 && !p.warned.food) { p.warned.food = true; this.toast(tr('腹中空空', 'Empty stomach', '腹ぺこだ'), tr('摘野果、捉魚、獵鹿。生食傷身，灶上烤之。', 'Pick wild fruit, catch fish, hunt deer. Raw food is bad for you; grill it on a stove.', '野の果実を摘み、魚を捕り、鹿を狩ろう。生で食べると体を壊す。かまどで焼こう。'), 0, { bar: 'food' }); }
       if (p.food >= 40) p.warned.food = false;
-      if (p.warm < 30 && !p.warned.warm) { p.warned.warm = true; this.toast(tr('寒意侵身', 'The cold sets in', '寒さが身にしみる'), tr('六石成灶，添木取暖；棉可為衣。', 'Six stones make a stove; feed it wood to keep warm. Cotton makes clothes.', '石六つでかまどになり、木をくべれば暖をとれる。綿は衣になる。'), 0, { bar: 'warm' }); }
-      if (p.warm >= 50) p.warned.warm = false;
+      if (p.warm < TEMP_COLD_WARN && !p.warned.warm) { p.warned.warm = true; this.toast(tr('寒意侵身', 'The cold sets in', '寒さが身にしみる'), tr('六石成灶，添木取暖；棉可為衣。', 'Six stones make a stove; feed it wood to keep warm. Cotton makes clothes.', '石六つでかまどになり、木をくべれば暖をとれる。綿は衣になる。'), 0, { bar: 'warm' }); }
+      if (p.warm >= TEMP_COLD_WARN + 10) p.warned.warm = false;
+      if (p.warm > TEMP_HOT_WARN && !p.warned.hot) { p.warned.hot = true; this.toast(tr('熱得發昏', 'Overheating', '暑さでくらくらする'), tr('溫快到頂了，到頂就跟凍到底一樣掉命。進屋、走進樹蔭，或脫下厚的衣甲。', 'You’re close to overheating; at the top it costs HP just like freezing. Go indoors, find shade, or take off heavy clothes and armour.', '温がもうすぐ上限。上限に達すると凍えきったときと同じく命が減る。屋内や木陰に入るか、厚い衣や鎧を脱ごう。'), 0, { bar: 'warm' }); }    
+      if (p.warm <= TEMP_HOT_WARN - 10) p.warned.hot = false;
       if (p.san < 25 && !p.warned.san) { p.warned.san = true; this.toast(tr('鬱鬱寡歡', 'Low spirits', '気がふさぐ'), (this.demo() ? tr('愜意快盡了。做點東西 +8，睡床 +20，看看星星，聽聽鹿呦雀鳴海浪。', 'Your ease is nearly gone. Making something +8, sleeping in a bed +20; watch the stars, listen to the deer, the sparrows, the waves.', '愜意が尽きかけている。何か作れば +8、寝床で眠れば +20。星を見上げ、鹿の声、雀のさえずり、波の音に耳をすまそう。') : tr('愜意快盡了。做點東西 +8，睡床 +20，果酒 +20，聽聽鹿呦雀鳴海浪。', 'Your ease is nearly gone. Making something +8, sleeping in a bed +20, fruit wine +20; listen to the deer, the sparrows, the waves.', '愜意が尽きかけている。何か作れば +8、寝床で眠れば +20、果実酒で +20。鹿の声、雀のさえずり、波の音に耳をすまそう。')), 0, { bar: 'san' }); }
       if (p.san >= 40) p.warned.san = false;
       const nn = this.nightNo();
@@ -16176,7 +16209,7 @@ window.HELP_GIST = {
     }
     deathCause() {       
       const p = this.player, lh = p.lastHit; if (lh && this.world.time - lh.t <= 0.5) return '傷';
-      return p.food <= 0 ? '餓' : p.warm <= 0 ? '凍' : p.sta <= 0 ? '累' : p.poisonT > 0 ? '毒' : '傷';
+      return p.food <= 0 ? '餓' : p.warm <= 0 ? '凍' : p.warm >= 100 ? '熱' : p.sta <= 0 ? '累' : p.poisonT > 0 ? '毒' : '傷';
     }
     die(cause) {
       const p = this.player, w = this.world;
@@ -16217,7 +16250,7 @@ window.HELP_GIST = {
         p.bag = []; p.tools = []; p.tool = -1; p.hold = []; p.holdSel = -1; for (const k of SLOT_ORDER) p.worn[k] = null;
       }
       this.paused = true;
-      p.deadText = tr('第 ' + this.day() + ' 日，你' + DEATH_WORDS[cause] + (big ? '（' + lh.by + '）' : '') + '。<br>' + (!purse ? '' : purse.merged ? '第 ' + purse.was + ' 日死時的荷包還在原點附近（' + purse.x + ', ' + purse.y + '），跟今日（第 ' + purse.today + ' 日）相差不過五日，這回的東西併了進去（有耐久的都折了一半），裡頭現在有 ' + purse.merged + ' 回的遺物、分 ' + purse.merged + ' 檔' + (purse.out ? '；一個荷包最多三回，最早那回的擠出去、沒了' : '') + '。每一回的遺物各自十八日：最早到期的那份在第 ' + purse.first + ' 日過完以前要取，這回的到第 ' + purse.day + ' 日。' : '荷包落在原點附近（' + purse.x + ', ' + purse.y + '），有耐久的東西都折了一半。重生後十八日內（第 ' + purse.day + ' 日過完以前）去取，過了就沒了。') + this.keepText(p.deathKeep, big ? lh.by : '') + (fought ? fought.zone + '回' + fought.place + '去了，養回滿命；這一場算結束了。' : hung ? '跟' + hung.zone + '那一場也算結束了。' : '') + (cancel ? '<br>' + cancel : ''), 'Day ' + this.day() + ': you ' + ({ '餓': 'starved to death', '凍': 'froze to death', '傷': 'died of your wounds', '毒': 'died of poison', '累': 'died of exhaustion', '溺': 'failed to swim ashore and drowned' })[cause] + (big ? ' (' + tn(lh.by) + ')' : '') + '.<br>' + (!purse ? '' : purse.merged ? 'The purse from your death on day ' + purse.was + ' is still near the origin (' + purse.x + ', ' + purse.y + '), no more than five days from today (day ' + purse.today + '), so what you carried this time went into it (everything with durability lost half). It now holds belongings from ' + EN.pl(purse.merged, 'death') + ', in ' + EN.pl(purse.merged, 'tab') + (purse.out ? '; a purse holds at most three deaths’ worth, so the earliest was pushed out and is gone' : '') + '. Each death’s belongings last eighteen days: the earliest must be collected before day ' + purse.first + ' ends, this one’s before day ' + purse.day + ' ends. ' : 'Your purse fell near the origin (' + purse.x + ', ' + purse.y + '); everything with durability lost half. Collect it within eighteen days of reviving (before day ' + purse.day + ' ends), or it’s gone. ') + (p.deathKeep >= 1 ? 'Courage unchanged (At Leisure).' : (big ? 'Since you died at the hands of ' + tn(lh.by) + ', courage drops only ' : 'Courage drops ') + Math.round((1 - p.deathKeep) * 100) + '%.') + (fought ? ' ' + EN.cap(tn(fought.zone)) + ' has gone back to ' + tn(fought.place) + ' to heal fully; this fight is over.' : hung ? ' Your fight with ' + tn(hung.zone) + ' is over too.' : '') + (cancel ? '<br>' + cancel : ''), this.day() + '日目、' + ({ '餓': '飢え死にした', '凍': '凍え死んだ', '傷': '傷がもとで死んだ', '毒': '毒で死んだ', '累': '力尽きて死んだ', '溺': '岸まで泳ぎきれずに溺れ死んだ' })[cause] + (big ? '（' + tn(lh.by) + '）' : '') + '。<br>' + (!purse ? '' : purse.merged ? purse.was + '日目に死んだときの巾着がまだ原点の近く（' + purse.x + ', ' + purse.y + '）にあり、今日（' + purse.today + '日目）と五日も離れていないので、今回の持ち物もそこへまとめられた（耐久のあるものはみな半分になった）。中には今 ' + purse.merged + ' 回分の遺品が ' + purse.merged + ' つに分けて入っている' + (purse.out ? '。巾着には三回分までしか入らないので、いちばん古い回の分は押し出されて消えた' : '') + '。遺品は回ごとに十八日もつ：いちばん早く切れる分は ' + purse.first + '日目が終わる前に、今回の分は ' + purse.day + '日目が終わる前に取りに行くこと。' : '巾着は原点の近く（' + purse.x + ', ' + purse.y + '）に落ちた。耐久のあるものはみな半分になった。生き返ってから十八日のうち（' + purse.day + '日目が終わる前）に取りに行かないと、消えてしまう。') + (p.deathKeep >= 1 ? "" : (big ? tn(lh.by) + 'の手にかかったので、胆力は ' : '胆力は ') + Math.round((1 - p.deathKeep) * 100) + '% 減った。') + (fought ? tn(fought.zone) + 'は' + tn(fought.place) + 'へ戻って命を満たした。この一戦はこれで終わり。' : hung ? tn(hung.zone) + 'との一戦も終わった。' : '') + (cancel ? '<br>' + cancel : ''));
+      p.deadText = tr('第 ' + this.day() + ' 日，你' + DEATH_WORDS[cause] + (big ? '（' + lh.by + '）' : '') + '。<br>' + (!purse ? '' : purse.merged ? '第 ' + purse.was + ' 日死時的荷包還在原點附近（' + purse.x + ', ' + purse.y + '），跟今日（第 ' + purse.today + ' 日）相差不過五日，這回的東西併了進去（有耐久的都折了一半），裡頭現在有 ' + purse.merged + ' 回的遺物、分 ' + purse.merged + ' 檔' + (purse.out ? '；一個荷包最多三回，最早那回的擠出去、沒了' : '') + '。每一回的遺物各自十八日：最早到期的那份在第 ' + purse.first + ' 日過完以前要取，這回的到第 ' + purse.day + ' 日。' : '荷包落在原點附近（' + purse.x + ', ' + purse.y + '），有耐久的東西都折了一半。重生後十八日內（第 ' + purse.day + ' 日過完以前）去取，過了就沒了。') + this.keepText(p.deathKeep, big ? lh.by : '') + (fought ? fought.zone + '回' + fought.place + '去了，養回滿命；這一場算結束了。' : hung ? '跟' + hung.zone + '那一場也算結束了。' : '') + (cancel ? '<br>' + cancel : ''), 'Day ' + this.day() + ': you ' + ({ '餓': 'starved to death', '凍': 'froze to death', '熱': 'died of heatstroke', '傷': 'died of your wounds', '毒': 'died of poison', '累': 'died of exhaustion', '溺': 'failed to swim ashore and drowned' })[cause] + (big ? ' (' + tn(lh.by) + ')' : '') + '.<br>' + (!purse ? '' : purse.merged ? 'The purse from your death on day ' + purse.was + ' is still near the origin (' + purse.x + ', ' + purse.y + '), no more than five days from today (day ' + purse.today + '), so what you carried this time went into it (everything with durability lost half). It now holds belongings from ' + EN.pl(purse.merged, 'death') + ', in ' + EN.pl(purse.merged, 'tab') + (purse.out ? '; a purse holds at most three deaths’ worth, so the earliest was pushed out and is gone' : '') + '. Each death’s belongings last eighteen days: the earliest must be collected before day ' + purse.first + ' ends, this one’s before day ' + purse.day + ' ends. ' : 'Your purse fell near the origin (' + purse.x + ', ' + purse.y + '); everything with durability lost half. Collect it within eighteen days of reviving (before day ' + purse.day + ' ends), or it’s gone. ') + (p.deathKeep >= 1 ? 'Courage unchanged (At Leisure).' : (big ? 'Since you died at the hands of ' + tn(lh.by) + ', courage drops only ' : 'Courage drops ') + Math.round((1 - p.deathKeep) * 100) + '%.') + (fought ? ' ' + EN.cap(tn(fought.zone)) + ' has gone back to ' + tn(fought.place) + ' to heal fully; this fight is over.' : hung ? ' Your fight with ' + tn(hung.zone) + ' is over too.' : '') + (cancel ? '<br>' + cancel : ''), this.day() + '日目、' + ({ '餓': '飢え死にした', '凍': '凍え死んだ', '熱': '熱中症で死んだ', '傷': '傷がもとで死んだ', '毒': '毒で死んだ', '累': '力尽きて死んだ', '溺': '岸まで泳ぎきれずに溺れ死んだ' })[cause] + (big ? '（' + tn(lh.by) + '）' : '') + '。<br>' + (!purse ? '' : purse.merged ? purse.was + '日目に死んだときの巾着がまだ原点の近く（' + purse.x + ', ' + purse.y + '）にあり、今日（' + purse.today + '日目）と五日も離れていないので、今回の持ち物もそこへまとめられた（耐久のあるものはみな半分になった）。中には今 ' + purse.merged + ' 回分の遺品が ' + purse.merged + ' つに分けて入っている' + (purse.out ? '。巾着には三回分までしか入らないので、いちばん古い回の分は押し出されて消えた' : '') + '。遺品は回ごとに十八日もつ：いちばん早く切れる分は ' + purse.first + '日目が終わる前に、今回の分は ' + purse.day + '日目が終わる前に取りに行くこと。' : '巾着は原点の近く（' + purse.x + ', ' + purse.y + '）に落ちた。耐久のあるものはみな半分になった。生き返ってから十八日のうち（' + purse.day + '日目が終わる前）に取りに行かないと、消えてしまう。') + (p.deathKeep >= 1 ? "" : (big ? tn(lh.by) + 'の手にかかったので、胆力は ' : '胆力は ') + Math.round((1 - p.deathKeep) * 100) + '% 減った。') + (fought ? tn(fought.zone) + 'は' + tn(fought.place) + 'へ戻って命を満たした。この一戦はこれで終わり。' : hung ? tn(hung.zone) + 'との一戦も終わった。' : '') + (cancel ? '<br>' + cancel : ''));
       this.showDead();
       this.save();
     }
@@ -16229,7 +16262,7 @@ window.HELP_GIST = {
     fallDown(cause) {
       const p = this.player;
       p.dead = true; p.deaths++; p.knock = 0; $('knock').classList.add('hidden'); p.fallCause = cause; p.deathKeep = 0;
-      p.deadText = tr('第 ' + this.day() + ' 日，你' + DEATH_WORDS[cause] + '。', 'Day ' + this.day() + ': you ' + (DEATH_EN[cause] || 'died') + '.', this.day() + '日目、あなたは' + ({ '餓': '飢え死にした', '凍': '凍え死にした', '傷': '傷で死んだ', '毒': '毒で死んだ', '累': '力尽きて死んだ', '溺': '溺れ死んだ', '灼': '焼け死んだ' }[cause] || '死んだ') + '。');
+      p.deadText = tr('第 ' + this.day() + ' 日，你' + DEATH_WORDS[cause] + '。', 'Day ' + this.day() + ': you ' + (DEATH_EN[cause] || 'died') + '.', this.day() + '日目、あなたは' + ({ '餓': '飢え死にした', '凍': '凍え死にした', '熱': '熱中症で死んだ', '傷': '傷で死んだ', '毒': '毒で死んだ', '累': '力尽きて死んだ', '溺': '溺れ死んだ', '灼': '焼け死んだ' }[cause] || '死んだ') + '。');
       this.paused = true; this.showDead(); this.save();
     }
     showFall() {
@@ -16256,7 +16289,8 @@ window.HELP_GIST = {
       }
       p.hp = Math.max(p.hp, Math.min(p.hpMax, 60)); p.sta = p.staMax; p.san = Math.max(p.san, 50);
       if (cause === '餓') p.food = Math.max(p.food, 60);
-      if (cause === '凍') p.warm = Math.max(p.warm, 60);
+      if (cause === '凍') p.warm = Math.max(p.warm, 30);    
+      if (cause === '熱') p.warm = Math.min(p.warm, 70);
       p.poisonT = 0; p.poisonPer = 0; p.poisonBy = null; p.biteN = 0; p.chokeT = 0; p.chokePer = 0; p.fearT = 0; p.confuseT = 0; p.insane = false; p.ctrl = true; p.zeroSan = 0; p.knock = 0; p.hurtT = 0;
       p.dead = false; p.deadText = ''; p.fallCause = null; p.reviveT = XY_SAFE;    
       const healed = this.fallHeal(); this.fallPush();
@@ -16327,7 +16361,7 @@ window.HELP_GIST = {
       p.rx = p.x; p.ry = p.y;
       if (!ok(p.hpMax) || p.hpMax <= 0) p.hpMax = 100;
       if (!ok(p.staMax) || p.staMax <= 0) p.staMax = 100;
-      for (const [k, d] of [['hp', p.hpMax], ['food', 100], ['warm', 100], ['sta', p.staMax], ['san', 100], ['cour', 0]]) if (!ok(p[k])) p[k] = d;
+      for (const [k, d] of [['hp', p.hpMax], ['food', 100], ['warm', TEMP_MID], ['sta', p.staMax], ['san', 100], ['cour', 0]]) if (!ok(p[k])) p[k] = d;
       if (p.awake !== undefined && (!ok(p.awake) || p.awake < 0)) p.awake = 0;    
       if (p.ship !== undefined && p.ship !== null && (typeof p.ship !== 'object' || Array.isArray(p.ship))) { p.ship = null; p.sailing = false; }    
       if (p.ship) for (const k of ['x0', 'y0']) if (p.ship[k] !== undefined && !Number.isInteger(p.ship[k])) { delete p.ship.x0; delete p.ship.y0; }
@@ -16345,7 +16379,7 @@ window.HELP_GIST = {
       const landOk = (x, y) => w.walkable(x, y) && DB[w.get(x, y)].kind !== 'water';
       if (!landOk(at.x, at.y)) { const t = this.nearestTile(at.x, at.y, landOk, 40); if (t) at = { x: t[0], y: t[1] }; }    
       p.x = p.rx = at.x; p.y = p.ry = at.y; p.moveT = 0;
-      p.hp = Math.min(p.hpMax, 60); p.food = 60; p.warm = 60; p.sta = p.staMax; p.san = Math.max(p.san, 50); p.cour = U.r4(p.cour * (p.deathKeep || this.diff.keep)); p.deathKeep = 0; p.decayAt = 0; p.hitWin = { start: -99, n: 0 };
+      p.hp = Math.min(p.hpMax, 60); p.food = 60; p.warm = 30; p.sta = p.staMax; p.san = Math.max(p.san, 50); p.cour = U.r4(p.cour * (p.deathKeep || this.diff.keep)); p.deathKeep = 0; p.decayAt = 0; p.hitWin = { start: -99, n: 0 };
       p.swimming = false; p.swimT = 0; p.ship = null; p.deploy = null; p.swimShips = 0;
       p.hurtT = 0; p.dead = false; p.deadText = ''; p.warned = {}; p.poisonT = 0; p.poisonPer = 0; p.poisonBy = null; p.biteN = 0; p.chokeT = 0; p.fearT = 0; p.confuseT = 0; p.insane = false; p.ctrl = true; p.zeroSan = 0; p.sailing = false; p.crossed = false;
       p.awake = 0; p.dozeT = 0; p.dozeAt = 0; p.wakeShown = 0;    
@@ -18109,7 +18143,7 @@ window.HELP_GIST = {
     askFog(f) {
       const n = this.count('扇');
       this.fogAsk = f.id; this.paused = true; this.stopWalk(); this.keys.clear(); this.action = null;
-      $('fogask-text').innerHTML = tr('一片霧障，' + f.cells.size + ' 格。不吹散就硬闖，命、飽、暖、力、愜意各掉當前的一成（不會致命）。' + (n ? '<br>囊中有扇子 ' + n + ' 把。' : '<br>你身上沒有扇子（草四木一可紮一把）。'), 'A fog bank, ' + EN.pl(f.cells.size, 'tile') + '. Push through without blowing it away, and HP, food, warmth, stamina and ease each drop by a tenth of what they are now (it can’t kill you).' + (n ? '<br>You have ' + EN.pl(n, 'fan') + ' in your bag.' : '<br>You have no fan (4 grass and 1 wood make one).'), '霧の壁、' + f.cells.size + ' マス。吹き払わずに突っ切ると、命・飽・暖・力・愜意がそれぞれいまの一割減る（命は落とさない）。' + (n ? '<br>袋に扇子が ' + n + ' 本ある。' : '<br>扇子を持っていない（草四つと木一つで一本作れる）。'));
+      $('fogask-text').innerHTML = tr('一片霧障，' + f.cells.size + ' 格。不吹散就硬闖，命、飽、溫、力、愜意各掉當前的一成（不會致命）。' + (n ? '<br>囊中有扇子 ' + n + ' 把。' : '<br>你身上沒有扇子（草四木一可紮一把）。'), 'A fog bank, ' + EN.pl(f.cells.size, 'tile') + '. Push through without blowing it away, and HP, food, temperature, stamina and ease each drop by a tenth of what they are now (it can’t kill you).' + (n ? '<br>You have ' + EN.pl(n, 'fan') + ' in your bag.' : '<br>You have no fan (4 grass and 1 wood make one).'), '霧の壁、' + f.cells.size + ' マス。吹き払わずに突っ切ると、命・飽・温・力・愜意がそれぞれいまの一割減る（命は落とさない）。' + (n ? '<br>袋に扇子が ' + n + ' 本ある。' : '<br>扇子を持っていない（草四つと木一つで一本作れる）。'));
       $('fogask-use').classList.toggle('hidden', !n); $('fogask-use').textContent = tr('用一把扇子吹散（' + n + '）', 'Blow it away with a fan (' + n + ')', '扇子で一本吹き払う（' + n + '）');
       $('fogask-no').textContent = tr(n ? '不用，硬闖' : '穿霧而過', n ? 'No, push through' : 'Walk through the fog', n ? 'いや、突っ切る' : '霧を抜けていく');
       $('fogask').classList.remove('hidden'); this.tagAsk('fogask', { x: this.player.x, y: this.player.y }); this.askPage('fogask');    
@@ -18728,7 +18762,7 @@ window.HELP_GIST = {
       else if (w.stoveLit(t.x, t.y)) { const left = Math.round(w.stoveFuel(t.x, t.y)); if (left !== this.dingLeft) { this.dingLeft = left; $('ding-fire').innerHTML = tr('<i class="fire">火旺，還能燒 ' + left + ' 息</i> <small class="dim">（最多存 ' + w.stoveCap + ' 息）</small>', '<i class="fire">Blazing: ' + left + ' seconds of fire left</i> <small class="dim">(holds up to ' + w.stoveCap + ' seconds)</small>', '<i class="fire">火が強い、あと ' + left + ' 秒燃える</i> <small class="dim">（最大 ' + w.stoveCap + ' 秒ためられる）</small>'); } }
     }
      
-    vitalFracs() { const p = this.player; return [['hp', '命', p.hp / p.hpMax], ['food', '飽', p.food / 100], ['warm', '暖', p.warm / 100], ['sta', '力', p.sta / p.staMax], ['san', '愜意', p.san / 100]]; }
+    vitalFracs() { const p = this.player; return [['hp', '命', p.hp / p.hpMax], ['food', '飽', p.food / 100], ['warm', '溫', 1 - Math.abs(p.warm - TEMP_MID) / TEMP_MID], ['sta', '力', p.sta / p.staMax], ['san', '愜意', p.san / 100]]; }
     checkWarn() {
       const p = this.player; if (p.dead) return;
       if (!p.warnLow) p.warnLow = {};
@@ -18740,10 +18774,14 @@ window.HELP_GIST = {
       if (this.diff.warn && this.warnEnabled) this.showWarn(low);
     }
     showWarn(low) {
-      const ADVICE = { hp: tr('別打了：吃藥療傷，找有磚圍著的地方歇著。飽、暖、力、愜意都在七成五以上，命才慢慢回。', 'Stop fighting; take medicine and rest inside brick walls. HP returns only when food, warmth, stamina and ease all reach 75%.', '戦うのはやめよう：薬で傷を治し、煉瓦で囲まれた場所で休む。飽・暖・力・愜意がみな七割五分以上あれば、命はゆっくり戻る。'), food: tr('吃點東西：野果、烤魚、烤肉。餓到底會掉命。', 'Eat wild fruit, grilled fish or meat. Starving costs HP.', '何か食べよう：野の果実、焼き魚、焼き肉。飢えが極まると命が削られる。'), warm: tr('靠近火把、灶火或燈，穿上衣甲，別在夜裡吹風。冷到底會掉命。', 'Get near a fire or lamp, wear clothes and armour, avoid the night wind. Freezing costs HP.', '松明やかまどの火や灯に近づき、衣と鎧を着て、夜の風にさらされないように。寒さが極まると命が削られる。'), sta: tr('停下手上的活，歇著或睡一覺。力竭會掉命。', 'Stop what you’re doing; rest or sleep. Exhaustion costs HP.', '手を止めて、休むかひと眠りしよう。力が尽きると命が削られる。'), san: tr('點亮火把、離開黑處與魄，做點東西、吃點好的。愜意歸零會神志不清。', 'Light a torch, leave the dark and the wraiths, make something, eat well. When ease hits zero, your mind slips.', '松明を灯し、暗がりと魄から離れ、何か作るか、うまいものを食べよう。愜意が尽きると意識が朦朧とする。') };
+      const ADVICE = { hp: tr('別打了：吃藥療傷，找有磚圍著的地方歇著。飽力愜意七成五以上、溫近舒適，命才慢慢回。', 'Stop fighting; take medicine, rest inside brick walls. HP returns only when comfortable, with food, stamina and ease at 75%.', '戦うのはやめよう：薬で傷を治し、煉瓦で囲まれた場所で休む。飽・力・愜意が七割五分以上で温が快適なら、命はゆっくり戻る。'), food: tr('吃點東西：野果、烤魚、烤肉。餓到底會掉命。', 'Eat wild fruit, grilled fish or meat. Starving costs HP.', '何か食べよう：野の果実、焼き魚、焼き肉。飢えが極まると命が削られる。'), warm: this.player.warm > TEMP_MID ? tr("", "", "") : tr('靠近火把、灶火或燈，穿上衣甲，別在夜裡吹風。冷到底會掉命。', 'Get near a fire or lamp, wear clothes and armour, avoid the night wind. Freezing costs HP.', '松明やかまどの火や灯に近づき、衣と鎧を着て、夜の風にさらされないように。寒さが極まると命が削られる。'), sta: tr('停下手上的活，歇著或睡一覺。力竭會掉命。', 'Stop what you’re doing; rest or sleep. Exhaustion costs HP.', '手を止めて、休むかひと眠りしよう。力が尽きると命が削られる。'), san: tr('點亮火把、離開黑處與魄，做點東西、吃點好的。愜意歸零會神志不清。', 'Light a torch, leave the dark and the wraiths, make something, eat well. When ease hits zero, your mind slips.', '松明を灯し、暗がりと魄から離れ、何か作るか、うまいものを食べよう。愜意が尽きると意識が朦朧とする。') };
       this.warnOpen = true; this.paused = true; this.keys.clear(); this.action = null;
-      $('warn-title').textContent = tr(low.map(x => x[1]).join('、') + '不到四分之一', low.map(x => ({ hp: 'HP', food: 'Food', warm: 'Warmth', sta: 'Stamina', san: 'Ease' })[x[0]]).join(', ') + ' below a quarter', low.map(x => x[1]).join('、') + 'が四分の一を切った');
-      $('warn-text').innerHTML = low.map(([k, name]) => '<b>' + tr(name, ({ hp: 'HP', food: 'Food', warm: 'Warmth', sta: 'Stamina', san: 'Ease' })[k], name) + '</b>' + tr('：', ': ', '：') + ADVICE[k]).join('<br>');
+      const hot = this.player.warm > TEMP_MID, rest = low.filter(x => x[0] !== 'warm'), wk = rest.length < low.length;    
+      const tz = [], te = [], tj = [];
+      if (rest.length) { tz.push(rest.map(x => x[1]).join('、') + '不到四分之一'); te.push(rest.map(x => ({ hp: 'HP', food: 'Food', sta: 'Stamina', san: 'Ease' })[x[0]]).join(', ') + ' below a quarter'); tj.push(rest.map(x => x[1]).join('、') + 'が四分の一を切った'); }
+      if (wk) { tz.push(hot ? '太熱' : '太冷'); te.push(hot ? 'Too hot' : 'Too cold'); tj.push(hot ? '暑すぎる' : '寒すぎる'); }
+      $('warn-title').textContent = tr(tz.join('，'), te.join('; '), tj.join('、'));
+      $('warn-text').innerHTML = low.map(([k, name]) => '<b>' + tr(name, ({ hp: 'HP', food: 'Food', warm: 'Temp', sta: 'Stamina', san: 'Ease' })[k], (k === 'warm' ? '温' : name)) + '</b>' + tr('：', ': ', '：') + ADVICE[k]).join('<br>');
       $('warn').classList.remove('hidden'); this.tagAsk('warn', { el: low.map(([k]) => document.querySelector('#vitals .bar.' + k)), around: '#vitals', warn: true }); this.askPage('warn');    
     }
     closeWarn() { $('warn').classList.add('hidden'); this.untag($('warn')); this.askDone('warn'); this.warnOpen = false; this.paused = false; }
@@ -18764,11 +18802,11 @@ window.HELP_GIST = {
     }
     fogToll() {            
       const p = this.player, cut = (v) => U.r4(v * FOG_TOLL), parts = [];
-      const lose = { '命': cut(p.hp), '飽': cut(p.food), '暖': cut(p.warm), '力': cut(p.sta), '愜意': cut(p.san) };
-      p.hp = Math.max(Math.min(p.hp, 1), p.hp - lose['命']); p.food -= lose['飽']; p.warm -= lose['暖']; p.sta -= lose['力']; p.san -= lose['愜意'];
+      const lose = { '命': cut(p.hp), '飽': cut(p.food), '溫': cut(p.warm), '力': cut(p.sta), '愜意': cut(p.san) };    
+      p.hp = Math.max(Math.min(p.hp, 1), p.hp - lose['命']); p.food -= lose['飽']; p.warm -= lose['溫']; p.sta -= lose['力']; p.san -= lose['愜意'];
       for (const k in lose) parts.push(k + ' −' + this.shown('fog' + k, lose[k]));
       this.fx.push({ type: 'float', x: p.x, y: p.y, text: '霧', color: G.INK.ash, t: 0, dur: 1.2 });
-      this.message(tr('穿霧而過：' + parts.join('、') + '。', 'You push through the fog: ' + parts.map(x => x.replace(/^(命|飽|暖|力|愜意)/, k => ({ '命': 'HP', '飽': 'food', '暖': 'warmth', '力': 'stamina', '愜意': 'ease' })[k])).join(', ') + '.', '霧を突っ切った：' + parts.join('、') + '。')); SFX.fail();
+      this.message(tr('穿霧而過：' + parts.join('、') + '。', 'You push through the fog: ' + parts.map(x => x.replace(/^(命|飽|溫|力|愜意)/, k => ({ '命': 'HP', '飽': 'food', '溫': 'temperature', '力': 'stamina', '愜意': 'ease' })[k])).join(', ') + '.', '霧を突っ切った：' + parts.map(x => x.replace(/^溫/, '温')).join('、') + '。')); SFX.fail();
     }
      
      
@@ -19932,7 +19970,7 @@ window.HELP_GIST = {
       this.message(tr((glean ? '拾了一把遺穗：' : '收了') + '「' + kind + '」×' + n + (straw ? '、草 ×' + straw : '') + (r && (r.pk || r.ms) ? '（' + [r.pk ? '雀啄去 ' + r.pk + ' 把' : '', r.ms ? '鼠偷去 ' + r.ms + ' 把' : ''].filter(Boolean).join('、') + '）' : '') + (r ? (C.cost > 0 ? '。地力 −' + C.cost + '，剩 ' + fNow : C.cost < 0 ? '。菽肥田，地力 +1，現在 ' + fNow : '') : '') + (!r && !glean ? '。野生的收了，這格就是一塊空田' : '') + '。' + (at ? '囊滿了，用小囊包著擱在' + at.where + '。' : ''), (glean ? 'You glean a handful of fallen ears: ' : 'You reap ') + tn(kind) + ' ×' + n + (straw ? ', grass ×' + straw : '') + (r && (r.pk || r.ms) ? ' (' + [r.pk ? 'sparrows took ' + r.pk : '', r.ms ? 'mice stole ' + r.ms : ''].filter(Boolean).join(', ') + ')' : '') + (r ? (C.cost > 0 ? '. Fertility −' + C.cost + ', ' + fNow + ' left' : C.cost < 0 ? '. Beans enrich the soil: fertility +1, now ' + fNow : '') : '') + (!r && !glean ? '. That was a wild crop; this tile is now an empty field' : '') + '.' + (at ? ' Your bag is full; the rest is left in a small bag ' + tn(at.where) + '.' : ''), (glean ? '落ち穂をひとつかみ拾った：' : '収穫した：') + '「' + tn(kind) + '」×' + n + (straw ? '、草 ×' + straw : '') + (r && (r.pk || r.ms) ? '（' + [r.pk ? '雀に ' + r.pk + ' 束ついばまれた' : '', r.ms ? 'ねずみに ' + r.ms + ' 束盗まれた' : ''].filter(Boolean).join('、') + '）' : '') + (r ? (C.cost > 0 ? '。地力 −' + C.cost + '、残り ' + fNow : C.cost < 0 ? '。豆は田を肥やす：地力 +1、いま ' + fNow : '') : '') + (!r && !glean ? '。野生のものを刈ったので、このマスは空いた田になった' : '') + '。' + (at ? '袋がいっぱいなので、小袋に包んで' + at.where + 'に置いた。' : '')));
       this.fx.push({ type: 'float', x: a.x, y: a.y, text: tr('+' + kind + '×' + n, '+' + tn(kind) + ' ×' + n, '+' + tn(kind) + '×' + n), color: G.INK.gold, t: 0, dur: 1 }); SFX.absorb();
       if (!p.warned.reap && this.demo()) { p.warned.reap = true; this.toast(tr('收成', 'Harvest', '収穫'), tr('五穀是糧也是種：選中面向田按 F 下種（看節氣）。生嚼只有一點飽。', 'The five grains are food and seed alike: select some, face a field and press F to sow (mind the solar term). Chewed raw they barely fill you.', '五穀は糧であり種でもある：選んで田に向き F で蒔く（節気しだい）。生でかじっても少ししか腹は満ちない。')); }    
-      if (!p.warned.reap) { p.warned.reap = true; this.toast(tr('收成', 'Harvest', '収穫'), tr('五穀是糧也是種：選中面向田按 F 下種（看節氣），或帶著釜甑在灶上煮、蒸成菜，一頓之內各有一樣小增益（麥力、黍心、稷飽、稻氣、菽暖）。生嚼只有一點飽。', 'The five grains are food and seed alike: select some, face a field and press F to sow (mind the solar term), or with a pot and steamer cook them into dishes on a stove. Each dish gives a small boost for one meal (wheat: stamina; broomcorn millet: dread; foxtail millet: food; rice: breathing; beans: warmth). Chewed raw they barely fill you.', '五穀は糧であり種でもある：選んで田に向き F で蒔く（節気しだい）か、釜と甑を持ってかまどで煮たり蒸したりして料理にする。一食のあいだそれぞれ小さな効き目がある（麦は力、黍は心、粟は腹持ち、稲は気、豆は暖）。生でかじっても少し腹がふくれるだけ。')); }
+      if (!p.warned.reap) { p.warned.reap = true; this.toast(tr('收成', 'Harvest', '収穫'), tr('五穀是糧也是種：選中面向田按 F 下種（看節氣），或帶著釜甑在灶上煮、蒸成菜，一頓之內各有一樣小增益（麥力、黍心、稷飽、稻氣、菽溫）。生嚼只有一點飽。', 'The five grains are food and seed alike: select some, face a field and press F to sow (mind the solar term), or with a pot and steamer cook them into dishes on a stove. Each dish gives a small boost for one meal (wheat: stamina; broomcorn millet: dread; foxtail millet: food; rice: breathing; beans: keeping warm). Chewed raw they barely fill you.', '五穀は糧であり種でもある：選んで田に向き F で蒔く（節気しだい）か、釜と甑を持ってかまどで煮たり蒸したりして料理にする。一食のあいだそれぞれ小さな効き目がある（麦は力、黍は心、粟は腹持ち、稲は気、豆は温）。生でかじっても少し腹がふくれるだけ。')); }
       if (this.keys.has('KeyE') || this.keys.has('Space')) this.pressGather(true);
     }
     cropNews(type, x, y, r) {    
@@ -20249,7 +20287,7 @@ window.HELP_GIST = {
       if (f.eat) { const eat = s.q === 'zhi' ? U.r4(f.eat * ZHI_EAT) : f.eat, sh = Math.round(eat); p.food = Math.min(100, U.r4(p.food + eat)); parts.push(tr('飽 +' + sh, 'food +' + sh, '飽 +' + sh)); }    
       if (f.hurt) { p.hp = Math.max(1, p.hp - f.hurt); p.hurtT = 3; parts.push(tr('生冷傷身 −' + f.hurt, 'raw and cold, it hurts: HP −' + f.hurt, '生で冷たく体に障る −' + f.hurt)); }
       if (f.heal) { p.hp = Math.min(p.hpMax, p.hp + f.heal); parts.push(tr('命 +' + f.heal, 'HP +' + f.heal, '命 +' + f.heal)); }
-      if (f.warm) { p.warm = Math.min(100, p.warm + f.warm); parts.push(tr('暖 +' + f.warm, 'warmth +' + f.warm, '暖 +' + f.warm)); }    
+      if (f.warm) { const w0 = p.warm, cap = TEMP_MID + TEMP_OK; if (p.warm < cap) p.warm = Math.min(cap, U.r4(p.warm + f.warm)); const gw = Math.round(p.warm - w0); if (gw > 0) parts.push(tr('溫 +' + gw, 'temperature +' + gw, '温 +' + gw)); }    
       if (s.n.charAt(0) === '烤') { p.heatT = Math.min(HEAT_CAP, (p.heatT || 0) + HEAT_PER_MEAL); parts.push(tr('熱氣 ' + Math.round(p.heatT) + ' 息' + (p.heatT >= HEAT_CAP ? '（滿）' : ''), 'inner heat ' + EN.pl(Math.round(p.heatT), 'second') + '' + (p.heatT >= HEAT_CAP ? ' (full)' : ''), '熱気 ' + Math.round(p.heatT) + ' 秒' + (p.heatT >= HEAT_CAP ? '（満）' : ''))); }    
       if (f.cure && p.poisonT > 0) { p.poisonT = 0; p.poisonPer = 0; p.poisonBy = null; parts.push(tr('毒解了', 'poison cured', '毒が消えた')); }
       if (f.san) { const g0 = this.sanUp(f.san); p.san = Math.min(100, p.san + g0); parts.push(tr('愜意 +', 'ease +', '愜意 +') + this.shown('san', g0)); }
@@ -20633,7 +20671,7 @@ window.HELP_GIST = {
       } else if (tune.id === 'luoyan') {
         this.fx.push({ type: 'geese', x: p.x, y: p.y, t: 0, dur: 9, dir: Math.random() < 0.5 ? 1 : -1 }); say = tr('一行雁從頭上過。', 'A line of wild geese passes overhead. ', '雁の列が頭上を渡っていった。') + san(12);
       } else if (tune.id === 'meihua') {
-        if (this.seasonEv().winter) { p.warm = Math.min(100, p.warm + 15); yu.plumUntil = U.r4(now + G.TEA_T * DAY); say = tr('暖 +15；四分之一日內雪裡站著不凍。', 'Warmth +15; for a quarter of a day you can stand in the snow without freezing. ', '暖 +15。四分の一日のあいだ、雪の中に立っていても凍えない。') + san(G.QIN_TUNE_SAN); }
+        if (this.seasonEv().winter) { const w0 = p.warm, cap = TEMP_MID + TEMP_OK; if (p.warm < cap) p.warm = Math.min(cap, U.r4(p.warm + 15 * TEMP_K)); const gw = Math.round(p.warm - w0); yu.plumUntil = U.r4(now + G.TEA_T * DAY); say = tr((gw > 0 ? '溫 +' + gw + '；' : '') + '四分之一日內雪裡站著不凍。', (gw > 0 ? 'Temperature +' + gw + '; f' : 'F') + 'or a quarter of a day you can stand in the snow without freezing. ', (gw > 0 ? '温 +' + gw + '。' : '') + '四分の一日のあいだ、雪の中に立っていても凍えない。') + san(G.QIN_TUNE_SAN); }    
         else say = tr('不是梅花的時節，聽著也清雅。', 'It isn’t plum-blossom season, but the tune is lovely all the same. ', '梅の季節ではないが、聴けば清らかだ。') + san(G.QIN_TUNE_SAN);
       } else if (tune.id === 'oulu') {
         let n = 0; for (let tries = 0; tries < 40 && n < 3; tries++) { const x = p.x + Math.floor(Math.random() * 7) - 3, y = p.y + Math.floor(Math.random() * 7) - 3; if ((x !== p.x || y !== p.y) && E.canStand('雀', x, y) && !E.at(x, y)) { const e = E.add('雀', x, y, { calm: 30 }); if (e) { e.scareUntil = U.r4(now + 60); n++; } } }
@@ -21259,7 +21297,7 @@ window.HELP_GIST = {
       for (let i = 0; i < 80; i++) w.step(p.x, p.y);
       const room = w.houseRoom(p.x, p.y), deco = this.decorSan(room), homeSan = room ? (room.kind === '居' ? HOME_SAN : 0) + deco.san : 0;    
       const win = this.windowShare(), bonus = this.windowBonus(win) * (mingSleep ? 2 : 1), san = U.r4(SLEEP_SAN * (1 + bonus) + homeSan);    
-      p.warm = 100; p.sta = p.staMax; p.food = Math.max(0, p.food - 12 * this.diff.hunger); p.san = Math.min(100, p.san + san); p.hp = Math.min(p.hpMax, p.hp + 10);
+      p.warm = TEMP_MID; p.sta = p.staMax; p.food = Math.max(0, p.food - 12 * this.diff.hunger); p.san = Math.min(100, p.san + san); p.hp = Math.min(p.hpMax, p.hp + 10);    
       this.ents.list = this.ents.list.filter(e => '虎豹狼蛇蛛魄豬'.indexOf(e.type) < 0);
       this.gatherCompanions();
       const wasK = this.wakeK(); p.awake = 0; p.dozeT = 0; p.dozeAt = 0; p.wakeShown = 0;    
@@ -22385,9 +22423,9 @@ window.HELP_GIST = {
     }
     cookHtml() {    
       if (this.demo()) return this.cookDemoHtml();    
-      const p = this.player, eff = (out) => { const f = (ITEMS[out] || {}).food || {}; if (f.meal) return '一頓：' + G.MEALS[f.meal].text; const s = []; if (f.eat) s.push('飽 +' + f.eat); if (f.san) s.push('愜意 +' + f.san); if (f.warm) s.push('暖 +' + f.warm); if (f.side) s.push('配菜（調和）'); return s.join('、'); };
-      const effEn = (out) => { const f = (ITEMS[out] || {}).food || {}; if (f.meal) return 'meal: ' + tf(G.MEALS[f.meal], 'text'); const s = []; if (f.eat) s.push('food +' + f.eat); if (f.san) s.push('ease +' + f.san); if (f.warm) s.push('warmth +' + f.warm); if (f.side) s.push('side dish (harmony)'); return s.join(', '); };    
-      const effJa = (out) => { const f = (ITEMS[out] || {}).food || {}; if (f.meal) return '一食：' + tf(G.MEALS[f.meal], 'text'); const s = []; if (f.eat) s.push('腹 +' + f.eat); if (f.san) s.push('愜意 +' + f.san); if (f.warm) s.push('暖 +' + f.warm); if (f.side) s.push('副菜（調和）'); return s.join('、'); };    
+      const p = this.player, eff = (out) => { const f = (ITEMS[out] || {}).food || {}; if (f.meal) return '一頓：' + G.MEALS[f.meal].text; const s = []; if (f.eat) s.push('飽 +' + f.eat); if (f.san) s.push('愜意 +' + f.san); if (f.warm) s.push('溫 +' + f.warm); if (f.side) s.push('配菜（調和）'); return s.join('、'); };
+      const effEn = (out) => { const f = (ITEMS[out] || {}).food || {}; if (f.meal) return 'meal: ' + tf(G.MEALS[f.meal], 'text'); const s = []; if (f.eat) s.push('food +' + f.eat); if (f.san) s.push('ease +' + f.san); if (f.warm) s.push('temperature +' + f.warm); if (f.side) s.push('side dish (harmony)'); return s.join(', '); };    
+      const effJa = (out) => { const f = (ITEMS[out] || {}).food || {}; if (f.meal) return '一食：' + tf(G.MEALS[f.meal], 'text'); const s = []; if (f.eat) s.push('腹 +' + f.eat); if (f.san) s.push('愜意 +' + f.san); if (f.warm) s.push('温 +' + f.warm); if (f.side) s.push('副菜（調和）'); return s.join('、'); };    
       let h = tr('<h3>一頓</h3><p>' + (this.mealOn() ? '這一頓：<b>' + G.MEALS[p.meal.k].dish + '</b>（' + G.MEALS[p.meal.k].text + (p.meal.he ? '，調和過' : '') + '），還有約 ' + Math.max(1, Math.round((p.meal.until - this.world.time) / DAY * 24)) + ' 個時辰的一半' : '現在沒有一頓的增益') + '。　<span class="dim">吃過 ' + (p.mealN || 0) + ' 頓</span></p>'
         + '<ul class="small"><li>五穀的菜、烤過的奇魚各有<b>一頓</b>的小增益：管四分之一日，多半是少四分之一；<b>一次只有一頓</b>，吃了新的換掉舊的。</li>'
         + '<li><b>調和</b>：一時辰（十二分之一日）內先後吃了五穀的菜與配菜（肉、魚、果、棗、豉、魚羹），那一頓長一半，一頓只算一回——「飯稻羹魚」。</li>'
@@ -22403,7 +22441,7 @@ window.HELP_GIST = {
       for (const out of Object.keys(G.POT)) { const r = G.POT[out]; h += tr('<tr><td><b>' + out + '</b></td><td>' + r.verb + '：' + Object.keys(r.need).map(m => m + ' ' + r.need[m]).join('、') + '</td><td>×' + r.k + (r.keep ? '（瓶不退）' : '，空瓶退回') + '</td><td>' + eff(out) + '</td></tr>', '<tr><td><b>' + EN.cap(tn(out)) + '</b></td><td>' + ({ '煮': 'boil', '蒸': 'steam', '釀': 'ferment', '炒': 'roast', '烹': 'steep', '繅': 'reel' }[r.verb] || r.verb) + ': ' + Object.keys(r.need).map(m => r.need[m] + ' ' + tn(m)).join(', ') + '</td><td>×' + r.k + (r.keep ? ' (bottle kept)' : ', empty bottle returned') + '</td><td>' + effEn(out) + '</td></tr>', '<tr><td><b>' + tn(out) + '</b></td><td>' + tf(r, 'verb') + '：' + Object.keys(r.need).map(m => tn(m) + ' ' + r.need[m]).join('、') + '</td><td>×' + r.k + (r.keep ? '（瓶は戻らない）' : '、空き瓶が戻る') + '</td><td>' + effJa(out) + '</td></tr>'); }
       h += tr('</table><h3>灶上烤的奇魚</h3><table class="nongtab"><tr><th>魚</th><th>烤了</th></tr>', '</table><h3>Rare fish grilled on the stove</h3><table class="nongtab"><tr><th>Fish</th><th>Grilled</th></tr>', '</table><h3>かまどで焼く奇魚</h3><table class="nongtab"><tr><th>魚</th><th>焼くと</th></tr>');
       for (const k of Object.keys(G.MEALS)) { const M = G.MEALS[k]; if (M.grain) continue; const known = (p.fishLog || {})[k] || (p.fishLog || {})[k + '魚']; h += tr('<tr><td>' + (known ? '<b>' + M.dish + '</b>' : '<span class="dim">' + M.dish + '</span>') + '</td><td>' + M.text + '</td></tr>', '<tr><td>' + (known ? '<b>' + EN.cap(tn(M.dish)) + '</b>' : '<span class="dim">' + EN.cap(tn(M.dish)) + '</span>') + '</td><td>' + tf(M, 'text') + '</td></tr>', '<tr><td>' + (known ? '<b>' + tn(M.dish) + '</b>' : '<span class="dim">' + tn(M.dish) + '</span>') + '</td><td>' + tf(M, 'text') + '</td></tr>'); }
-      h += tr('</table><p class="dim small">烤肉、烤魚、烤大魚、烤蛇是配菜，飽而不算一頓；黍酒飽、愜意、暖，也不算一頓。魚的出處見見聞錄的「魚譜」。</p>', '</table><p class="dim small">Grilled meat, grilled fish, grilled great fish and grilled snake are side dishes: filling, but not a meal. Millet wine gives food, ease and warmth, and isn’t a meal either. Where each fish comes from is in the Book of Fishes in your journal.</p>', '</table><p class="dim small">焼き肉、焼き魚、焼いた大魚、焼き蛇は副菜で、腹は満ちるが一食にはならない。黍酒は腹、愜意、暖を満たすが、これも一食にはならない。魚の出典は見聞録の「魚譜」に。</p>');
+      h += tr('</table><p class="dim small">烤肉、烤魚、烤大魚、烤蛇是配菜，飽而不算一頓；黍酒飽、愜意、溫，也不算一頓。魚的出處見見聞錄的「魚譜」。</p>', '</table><p class="dim small">Grilled meat, grilled fish, grilled great fish and grilled snake are side dishes: filling, but not a meal. Millet wine gives food, ease and temperature, and isn’t a meal either. Where each fish comes from is in the Book of Fishes in your journal.</p>', '</table><p class="dim small">焼き肉、焼き魚、焼いた大魚、焼き蛇は副菜で、腹は満ちるが一食にはならない。黍酒は腹、愜意、温を上げるが、これも一食にはならない。魚の出典は見聞録の「魚譜」に。</p>');
       return h;
     }
     cookDemoHtml() {    
@@ -23267,9 +23305,11 @@ window.HELP_GIST = {
         const fill = (id, v) => $(id).style.setProperty('--p', U.clamp(v, 0, 1).toFixed(3));
         fill('hpfill', p.hp / p.hpMax); fill('foodfill', p.food / 100); fill('warmfill', p.warm / 100); fill('stafill', p.sta / p.staMax); fill('sanfill', p.san / 100);
         for (const [k, , v] of this.vitalFracs()) { const el = $(k + 'fill').parentNode; el.classList.toggle('warn', v < WARN_LIGHT); el.classList.toggle('low', v < WARN_POP); }    
-        const VL = EN.ja ? ['命', '飽', '暖', '力', '愜', '熱 '] : EN.on ? ['HP', 'Food', 'Warm', 'Stam', 'Ease', 'heat '] : ['命', '飽', '暖', '力', '愜', '熱 '];    
+        const VL = EN.ja ? ['命', '飽', '温', '力', '愜'] : EN.on ? ['HP', 'Food', 'Temp', 'Stam', 'Ease'] : ['命', '飽', '溫', '力', '愜'];    
         const VT = (i, v, mx) => VL[i] + (Math.round(mx) !== 100 ? '<small class="vmax">(' + Math.round(mx) + ')</small>' : '') + '<br><span class="vn">' + Math.round(v) + '</span>';    
-        $('hplabel').innerHTML = VT(0, p.hp, p.hpMax); $('foodlabel').innerHTML = VT(1, p.food, 100); $('warmlabel').innerHTML = VT(2, p.warm, 100) + (p.heatT > 0 ? '<small>' + VL[5] + Math.ceil(p.heatT) + '</small>' : ''); $('stalabel').innerHTML = VT(3, p.sta, p.staMax) + (this.shuN ? '<small>' + tr('暑', 'hot', '暑') + '</small>' : ''); $('sanlabel').innerHTML = VT(4, p.san, 100);
+        $('hplabel').innerHTML = VT(0, p.hp, p.hpMax); $('foodlabel').innerHTML = VT(1, p.food, 100); $('warmlabel').innerHTML = VT(2, p.warm, 100); $('stalabel').innerHTML = VT(3, p.sta, p.staMax);
+        { const wb = $('warmfill').parentNode, tt = (p.heatT > 0 ? tr('熱氣還有 ' + Math.ceil(p.heatT) + ' 息', 'inner heat: ' + EN.pl(Math.ceil(p.heatT), 'second') + ' left', '熱気 残り ' + Math.ceil(p.heatT) + ' 秒') : '') + (this.shuN ? (p.heatT > 0 ? tr('；', '; ', '；') : '') + tr('暑：穿著 ' + this.shuN + ' 件厚的', 'too hot: ' + EN.pl(this.shuN, 'heavy piece') + ' on', '暑い：厚手 ' + this.shuN + ' 枚') : '');    
+          wb.classList.toggle('tcold', p.warm < TEMP_MID - 0.5); wb.classList.toggle('thot', p.warm > TEMP_MID + 0.5); wb.classList.toggle('heat', p.heatT > 0); wb.classList.toggle('shu', !!this.shuN); if (wb.title !== tt) { if (tt) wb.title = tt; else wb.removeAttribute('title'); } } $('sanlabel').innerHTML = VT(4, p.san, 100);
         this.placeWorn();
         const nn = this.nightNo();
         const d0 = this.day() - 1;    
@@ -23806,7 +23846,7 @@ window.HELP_GIST = {
       const p = this.player;
       if (p.fight) { const e = this.bossEnt(); if (e) Object.assign(p.fight, { hp: Math.max(0.0001, U.r4(e.hp)), x: e.x, y: e.y }, e.type === "" ? { mode: e.shiftT > 0 ? e.next : e.mode, modeT: e.shiftT > 0 ? undefined : U.r4(e.modeT || 0) } : {}); p.fight.lockT = U.r4(p.lockT || 0); p.fight.guardT = U.r4(p.guardT || 0); }    
       return { v: SAVE_V, ver: GAME_VER, edited: this.edited ? 1 : undefined, rush: this.rush ? 1 : undefined, shipFix: 1, seed: this.seed, gid: this.gid, played: this.played, clock: this.clock == null ? undefined : U.r4(this.clock), clockNo: this.lhbNo || undefined, lhb: this.lhbRec || undefined, home: slot ? undefined : this.home, mark: slot ? undefined : this.mark || undefined, diff: this.diff.key, demo: this.demo() ? 1 : undefined, test: (this.test || (slot && slot !== this.slot && TEST_SLOTS.indexOf(slot) >= 0)) || undefined, savedAt: Date.now(), brief: this.brief(), world: this.world.serialize(), ents: this.ents.serialize(), chase: this.demoDone ? undefined : this.pursuit(),
-          player: { x: p.x, y: p.y, fx: p.fx, fy: p.fy, hp: p.hp, food: p.food, warm: p.warm, sta: p.sta, staMax: p.staMax, san: p.san, cour: p.cour, bag: p.bag, sel: p.sel, home: p.home, readSteles: p.readSteles,
+          player: { x: p.x, y: p.y, fx: p.fx, fy: p.fy, hp: p.hp, food: p.food, warm: p.warm, wv: 2, sta: p.sta, staMax: p.staMax, san: p.san, cour: p.cour, bag: p.bag, sel: p.sel, home: p.home, readSteles: p.readSteles,
             places: p.places, isles: p.isles, ashore: p.ashore || undefined, isleNews: p.isleNews, zones: p.zones, zoneNews: p.zoneNews, creatures: p.creatures, raftTaken: p.raftTaken, dragon: p.dragon, azure: p.azure, bai: p.bai, zhu: p.zhu, deathKeep: p.deathKeep, fallCause: p.fallCause || undefined, yu: p.yu || undefined, cun: p.cun || undefined, rumors: p.rumors && p.rumors.length ? p.rumors : undefined, evLog: p.evLog && p.evLog.length ? p.evLog : undefined, fight: p.fight, bosses: p.bosses, feats: p.feats, inBoss: p.inBoss, bossOut: p.bossOut, bossDeclined: p.bossDeclined, bossBuff: p.bossBuff, trialTries: p.trialTries, gates: p.gates, gateCredit: p.gateCredit || undefined, gateRecent: p.gateRecent && p.gateRecent.length ? p.gateRecent : undefined, masses: p.masses, massOrder: p.massOrder, massNames: p.massNames, gold: p.gold || undefined, hardOnly: !!p.hardOnly, lowDiff: p.lowDiff, gongLost: p.gongLost, trophies: p.trophies, dead: p.dead, deadText: p.deadText, xuan: p.xuan, scrolls: p.scrolls, xuanjia: p.xuanjia, wish: p.wish, redeemed: p.redeemed, key2: p.key2, gongStele: p.gongStele, phos: p.phos, stump: p.stump, crack: p.crack, crackN: p.crackN, wei: p.wei && p.wei.todo && this.weiToasts && this.weiToasts.length ? Object.assign({}, p.wei, { toasts: this.weiToasts.slice(0, WEI_TOASTS_MAX) }) : p.wei, pavilion: p.pavilion, puppet: p.puppet, jingOld: p.jingOld, jingFor: p.jingFor, shade9: p.shade9, jingCour: p.jingCour, testKit: p.testKit, scaleTaken: p.scaleTaken, bed: p.bed, codex: p.codex, finished: p.finished, deaths: p.deaths, burn: p.burn, lastDay: p.lastDay, poisonT: p.poisonT, heatT: p.heatT, poisonPer: p.poisonPer, poisonBy: p.poisonBy || undefined, sailing: p.sailing, tools: p.tools, tool: p.tool, decayAt: p.decayAt, worn: p.worn, hitWin: p.hitWin, totemOff: p.totemOff, pouches: p.pouches, noGhostUntil: p.noGhostUntil, sanBoostUntil: U.r4(p.sanBoostUntil || 0), hpMax: p.hpMax, pillsMade: p.pillsMade, pillsEaten: p.pillsEaten, inFog: p.inFog, ship: p.ship, hold: p.hold || [], nestHints: p.nestHints, swimming: p.swimming, swimT: p.swimT, swimShips: p.swimShips || 0, meal: p.meal || undefined, sideAt: p.sideAt, fishLog: p.fishLog || undefined, mealN: p.mealN || undefined, wuhou: p.wuhou || undefined, visits: p.visits || undefined, firsts: p.firsts || undefined, readRain: p.readRain, readNight: p.readNight, plaqueDay: p.plaqueDay, shelt: p.shelt, granDay: p.granDay, jiao: p.jiao, kun: p.kun, rare: p.rare, regions: p.regions, deng: p.deng, xiu: p.xiu, zhong: p.zhong, tut: p.tut || undefined, idle: p.idle || undefined, awake: p.awake ? U.r4(p.awake) : undefined, stillT: p.stillT ? U.r4(p.stillT) : undefined, stillX: p.stillT ? p.stillX : undefined, stillY: p.stillT ? p.stillY : undefined, snowT: p.snowT ? U.r4(p.snowT) : undefined, knock: p.knock > 0 ? U.r4(p.knock) : undefined, chokeT: p.chokeT > 0 ? U.r4(p.chokeT) : undefined, chokePer: p.chokeT > 0 ? p.chokePer : undefined, chokeBy: p.chokeT > 0 && p.chokeBy || undefined, fearT: p.fearT > 0 ? U.r4(p.fearT) : undefined, confuseT: p.confuseT > 0 ? U.r4(p.confuseT) : undefined, snuffT: p.snuffT > 0 ? U.r4(p.snuffT) : undefined, craftLog: this.craftLogKeep(), warned: p.warned && typeof p.warned === 'object' && Object.keys(p.warned).length ? p.warned : undefined }, stats: this.stats };    
     }
     ownsSave() {    
@@ -23940,6 +23980,8 @@ window.HELP_GIST = {
       this.ents.restore(s.ents);
       const sp = s.player || {};
       for (const k of ['x', 'y', 'fx', 'fy', 'hp', 'food', 'warm', 'sta', 'staMax', 'san', 'cour', 'bag', 'hold', 'nestHints', 'sel', 'home', 'readSteles', 'places', 'isles', 'ashore', 'isleNews', 'zones', 'zoneNews', 'creatures', 'raftTaken', 'dragon', 'azure', 'bai', 'zhu', 'deathKeep', 'fallCause', 'fight', 'bosses', 'feats', 'inBoss', 'bossOut', 'bossDeclined', 'bossBuff', 'roundPenal', 'bound', 'trialTries', 'gates', 'gateCredit', 'gateRecent', 'masses', 'massOrder', 'massNames', 'gold', 'hardOnly', 'lowDiff', 'gongLost', 'trophies', 'dead', 'deadText', 'xuan', 'jing', 'scrolls', 'xuanjia', 'wish', 'redeemed', 'key2', 'gongStele', 'phos', 'stump', 'crack', 'crackN', 'wei', 'pavilion', 'puppet', 'jingOld', 'jingFor', 'shade9', 'jingCour', 'testKit', 'scaleTaken', 'bed', 'codex', 'finished', 'deaths', 'burn', 'lastDay', 'poisonT', 'poisonPer', 'poisonBy', 'heatT', 'sailing', 'tools', 'tool', 'decayAt', 'worn', 'hitWin', 'totemOff', 'pouches', 'noGhostUntil', 'sanBoostUntil', 'hpMax', 'pillsMade', 'pillsEaten', 'inFog', 'ship', 'swimming', 'swimT', 'swimShips', 'meal', 'sideAt', 'fishLog', 'mealN', 'wuhou', 'visits', 'firsts', 'readRain', 'readNight', 'plaqueDay', 'shelt', 'granDay', 'jiao', 'kun', 'rare', 'regions', 'deng', 'xiu', 'zhong', 'tut', 'idle', 'awake', 'stillT', 'stillX', 'stillY', 'snowT', 'knock', 'chokeT', 'chokePer', 'chokeBy', 'fearT', 'confuseT', 'snuffT', 'craftLog', 'warned', 'yu', 'cun', 'rumors', 'evLog']) if (sp[k] !== undefined) p[k] = sp[k];    
+      if (sp.wv !== 2) p.warm = U.r4((typeof sp.warm === 'number' && isFinite(sp.warm) ? U.clamp(sp.warm, 0, 100) : 100) * TEMP_K);    
+      p.wv = 2;
       if (Array.isArray(p.feats)) for (const f of p.feats) if (f && typeof f.text === 'string') f.text = Game.diffRename(f.text);    
       this.fixNums();    
       if (p.cun && typeof p.cun === 'object') this.cunMigrate();    
@@ -24199,7 +24241,7 @@ window.HELP_GIST = {
       '釜甑 煮 蒸 料理 做菜 烹飪 煮飯', '陳穀 舊穀 放久', '田鼠 老鼠', '狸 貓 狸貓', '蝗 蝗蟲 蟲害 害蟲', '冰雹 雹', '物候 物候冊 作客 訪客', '晴耕雨讀 讀書 看書', '節氣 二十四節氣', '雀 麻雀 鳥', '作物 長大 生長 成熟', '窯 陶 燒陶 陶器 燒製 瓦',
       '用途 房間 擺設 匾', '見聞錄 圖鑑 百科 日誌 記錄 筆記', '茶 喝茶 泡茶', '蠶 養蠶 絲 繭', '琴 彈琴 音樂 曲子 樂器', '節令 節日 過節 中秋 端午 除夕 重陽 七夕', '寫生 畫畫 繪畫 截圖 拍照', '字民 村 村子 村民 部首 偏旁', '成就 獎盃 徽章', '閃 閃爍 警告 提醒',
       '命 血 生命 血量 血條 生命值 HP 回血', '難度 簡單 困難 容易 普通 逍遙 初履 人間 宗師', '灶 爐 爐子 火爐 爐灶 生火 營火 篝火 柴火 柴', '舊衣 舊鐵 回收 拆解', '存檔 保存 儲存 存遊戲 讀檔 存到 存檔點 匯出 繼續遊戲', '飽 餓 飢餓 肚子 吃 吃東西 進食 食物',
-      '暖 冷 寒冷 凍 保暖 取暖 體溫', '群島 島 島嶼', '海 大海 海上 出海 航海', '霧障 霧 起霧 濃霧 扇子', '雨 下雨 雨天 淋雨', '雪 下雪 冬天 雷 打雷 閃電 雷雨', '背景聲 音效 聲音 背景音樂 音量', '風 颳風 和風 狂風', '湧 濤 浪 海浪 大浪 浪潮', '曆法 日曆 曆 日期',
+      '溫 暖 冷 熱 寒冷 凍 中暑 太熱 保暖 取暖 體溫 溫度 舒適', '群島 島 島嶼', '海 大海 海上 出海 航海', '霧障 霧 起霧 濃霧 扇子', '雨 下雨 雨天 淋雨', '雪 下雪 冬天 雷 打雷 閃電 雷雨', '背景聲 音效 聲音 背景音樂 音量', '風 颳風 和風 狂風', '湧 濤 浪 海浪 大浪 浪潮', '曆法 日曆 曆 日期',
       '觀天 星 星星 看星 星空 星宿 天文 抬頭', '力 體力 精力 耐力 累 疲勞 疲憊 力氣', '腳程 跑 跑步 快跑 加速 速度', '愜意 心情 理智 精神 開心 快樂 神志 san', '膽氣 等級 升級 經驗 膽量 勇氣', '毒 中毒 解毒 毒蛇 毒蛛', '半友好 中立 友好', '鷹 老鷹 馴服 寵物 馴',
       '丹 丹藥 仙丹 煉丹 藥丸 鼎', '死 死亡 死掉 掛了 倒下 復活 重生 還魂 荷包', '龜 烏龜 龜甲 占卜 卜', '野豬 豬', '野牛 牛', '油脂 油', '磚 牆 牆壁 圍牆', '窗 窗戶', '門 大門', '沼澤 濕地 泥地 沼', '小屋 房子 房屋 屋子 家 避難所', '魄 鬼 幽靈 鬼魂 怨靈',
       '日夜 白天 晚上 天黑 天亮 夜 夜晚 晝夜', '睡 睡覺 睡眠 床 休息 過夜', '不寐 失眠 不睡 熬夜 打盹', '彈弓 弓 射 遠程 射擊', '台 平台 高台', '階 台階 樓梯', '棧 棧道 橋', '櫃 箱子 箱 儲物 倉庫 收納', '預警 撲', '陷阱 阱 穽 捕獸 坑', '稻草人 嚇鳥 驅鳥',
@@ -24218,7 +24260,7 @@ window.HELP_GIST = {
       'qin, music, zither, instrument', 'festivals, festival, holiday, holidays', 'sketching, sketch, screenshot, photo, picture', 'zi folk, village, villagers, radicals',
       'achievements, achievement, trophies', 'blinking, blink, flashing, warning', 'hp, life, health, hit points, blood, heal',    
       'difficulty, easy, hard, normal, carefree, first steps, mortal realm, grandmaster', 'stove, furnace, oven, campfire, fireplace, hearth, firewood',
-      'old cloth, old iron, recycle', 'saving, save, load, export, continue', 'food, hunger, hungry, eat, eating, starving', 'warmth, warm, cold, freezing, freeze',
+      'old cloth, old iron, recycle', 'saving, save, load, export, continue', 'food, hunger, hungry, eat, eating, starving', 'temperature, temp, warmth, warm, cold, freezing, freeze, hot, heat, overheating, heatstroke',
       'archipelago, islands, island', 'sea, ocean', 'fog, fogs, mist', 'rain, raining', 'snow, thunder, thunderstorms, lightning, storm', 'ambience, sound, audio, volume',
       'breezes, gales, wind, windy', 'swells, waves, wave', 'calendar, date', 'sky, stars, stargazing, constellations', 'stamina, energy, tired, fatigue',
       'pace, speed, running, sprint', 'ease, sanity, mood, happiness', 'courage, level, levels, experience, xp', 'poison, poisoned, antidote, venom', 'wary, neutral',
@@ -24238,7 +24280,7 @@ window.HELP_GIST = {
       '取る 採る 拾う 集める 採集', '製作 作る クラフト レシピ', '研ぐ 研ぎ 修理', '置く 設置', '捨てる 投げ捨てる', '袋 持ち物 インベントリ バッグ', '鋼 タングステン 鉄 製鉄 鍛冶 金属', '道具欄 武器 道具 農具', '刀 ナイフ', '剣', '斧', 'つるはし', '鍬',
       '網 漁網 投網', '衣甲 鎧 防具 装備 服', '探索 冒険', '地図 マップ', '農書', '時令 季節', '釣り 魚 釣竿 竿', '五穀 穀 種 米 麦 稲', '釜 甑 料理 調理 煮る 蒸す', '古米 古い穀物', '野ねずみ ねずみ', '山猫 猫', '蝗 イナゴ 虫', '雹', '物候帳 来訪者',
       '晴耕雨読 読書', '節気', '雀 スズメ 鳥', '作物 育つ 成長', '窯 陶 陶器 焼き物', '使いみち 部屋 家具', '見聞録 図鑑 記録', '茶', '蚕 絹 繭', '古琴 琴 音楽 曲', '節句 祭り 行事', '写生 絵 スクショ スクリーンショット 写真', '字民 村 村人', '実績 トロフィー',
-      '点滅 警告', '命 体力 HP 生命 ライフ 血', '難易度 簡単 難しい 易しい', 'かまど 竈 炉 焚き火 薪', '古着 古鉄', 'セーブ 保存 ロード 書き出す 続きから', '腹 空腹 お腹 食べる 食べ物 飢え', '暖 寒い 寒さ 凍える 温かい', '群島 島', '海 海上 航海', '霧 濃霧', '雨',
+      '点滅 警告', '命 体力 HP 生命 ライフ 血', '難易度 簡単 難しい 易しい', 'かまど 竈 炉 焚き火 薪', '古着 古鉄', 'セーブ 保存 ロード 書き出す 続きから', '腹 空腹 お腹 食べる 食べ物 飢え', '温 暖 寒い 寒さ 凍える 温かい 暑い 暑さ 熱中症 体温', '群島 島', '海 海上 航海', '霧 濃霧', '雨',
       '雪 雷 雷雨 稲妻', '環境音 音 サウンド 音量', '風 そよ風 強風', '湧 濤 波 大波', '暦 カレンダー 日付', '空を見る 星 星空 天体観測', '力 スタミナ 疲れ 疲労', '足どり 速さ 走る', '愜意 気分 正気 心', '胆力 レベル 経験', '毒 解毒', '半ば友好',
       '鷹 タカ 手なずける ペット', '丹 仙丹 薬', '死 死亡 死ぬ 復活 巾着', '亀 カメ 甲羅 占い', '猪 イノシシ', '野牛 牛', '脂', '煉瓦 壁', '窓', '扉 戸', '沼 湿地', '小屋 家 シェルター', '魄 幽霊 お化け 霊', '昼 夜 昼夜', '眠る 睡眠 寝る 寝床 ベッド',
       '不寐 不眠', 'パチンコ スリングショット 弓 射る', '台', '階 階段', '桟道 橋', '櫃 箱 チェスト 収納', '予兆', '落とし穴 罠', '案山子 かかし', '外す 解体 撤去', '瓶 酒 水 飲む', '船 舟 ボート', '松明 たいまつ', '灯 ランプ 明かり ろうそく', '薬 治療 回復 ポーション',
@@ -24330,7 +24372,7 @@ window.HELP_GIST = {
       { zh: '按鍵、手柄與滑鼠', en: 'Keys, gamepad and mouse', ja: 'キー・パッド・マウス', a: ['操作 控制 快捷鍵 搖桿 手把', 'controls keybinds shortcuts controller', '操作 キー配置 コントローラー'], k: ['@操作'] },
       { zh: '畫面與面板', en: 'Screen and panels', ja: '画面とパネル', a: ['介面 選單 UI', 'interface ui menu hud', 'インターフェース メニュー'], k: ['五條數值的閃', '命條', '見聞錄', '農書', '成就', "", '背景聲', '@字型與授權'] } ] },
     { g: '身體', zh: '身體與數值', en: 'Body and needs', ja: '体と数値', a: ['狀態 數值 屬性', 'status stats needs vitals', '状態 ステータス 数値'], subs: [
-      { zh: '五條數值', en: 'The five bars', ja: '五つの数値', a: ['狀態 屬性 血量', 'vitals stats bars', 'ステータス ゲージ'], k: ['命', '飽', '暖', '力', '愜意', '五條數值的閃'] },
+      { zh: '五條數值', en: 'The five bars', ja: '五つの数値', a: ['狀態 屬性 血量', 'vitals stats bars', 'ステータス ゲージ'], k: ['命', '飽', '溫', '力', '愜意', '五條數值的閃'] },
       { zh: '睡與日夜', en: 'Sleep, day and night', ja: '眠りと昼夜', a: ['睡覺 休息 晝夜', 'sleeping rest daytime', '睡眠 休む 昼夜'], k: ['睡', '不寐', '日夜', "上的床", '腳程'] },
       { zh: '傷與死', en: 'Harm and death', ja: '傷と死', a: ['受傷 死亡 復活 治療', 'injury dying heal', 'ケガ 死亡 回復'], k: ['毒', '沼澤', '丹', '死'] },
       { zh: '膽氣', en: 'Courage', ja: '胆力', a: ['等級 升級 經驗', 'level levels experience xp', 'レベル 経験'], k: ['膽氣', "與十字星", '難度'] } ] },
@@ -26950,12 +26992,12 @@ window.HELP_GIST = {
     { id: 'eat', title: ['吃', 'Eat', '食べる'], hl: '#vitals',
       snap: (g) => ({ a: g.stats.ate || 0 }),
       done: (g, s) => (g.stats.ate || 0) > s.a,
-      kb: () => ['選中果子，按 ' + K('V') + ' 吃。左上五條是命、飽、暖、力、愜：餓了、冷了、累了、心裡不舒坦，都看這裡。',
-        'Select the fruit and press ' + K('V') + ' to eat. The five bars at the top left are HP, food, warmth, stamina and ease: hungry, cold, tired or ill at ease, it all shows here.',
-        '果を選んで ' + K('V') + ' で食べる。左上の五本は命・飽・暖・力・愜：腹が減った、寒い、疲れた、気が晴れない、みなここに出る。'],
-      pad: () => ['選中果子，按 ' + P('y') + ' 吃。左上五條是命、飽、暖、力、愜：餓了、冷了、累了、心裡不舒坦，都看這裡。',
-        'Select the fruit and press ' + P('y') + ' to eat. The five bars at the top left are HP, food, warmth, stamina and ease: hungry, cold, tired or ill at ease, it all shows here.',
-        '果を選んで ' + P('y') + ' で食べる。左上の五本は命・飽・暖・力・愜：腹が減った、寒い、疲れた、気が晴れない、みなここに出る。'] },
+      kb: () => ['選中果子，按 ' + K('V') + ' 吃。左上五條是命、飽、溫、力、愜：餓了、冷了熱了、累了、心裡不舒坦，都看這裡。',
+        'Select the fruit and press ' + K('V') + ' to eat. The five bars at the top left are HP, food, temperature, stamina and ease: hungry, cold or hot, tired or ill at ease, it all shows here.',
+        '果を選んで ' + K('V') + ' で食べる。左上の五本は命・飽・温・力・愜：腹が減った、寒い暑い、疲れた、気が晴れない、みなここに出る。'],
+      pad: () => ['選中果子，按 ' + P('y') + ' 吃。左上五條是命、飽、溫、力、愜：餓了、冷了熱了、累了、心裡不舒坦，都看這裡。',
+        'Select the fruit and press ' + P('y') + ' to eat. The five bars at the top left are HP, food, temperature, stamina and ease: hungry, cold or hot, tired or ill at ease, it all shows here.',
+        '果を選んで ' + P('y') + ' で食べる。左上の五本は命・飽・温・力・愜：腹が減った、寒い暑い、疲れた、気が晴れない、みなここに出る。'] },
     { id: 'map', title: ['地圖', 'Map', '地図'], hl: '#btn-map',
       snap: () => ({ opened: false }),
       done: (g, s) => { const open = !$('map').classList.contains('hidden'); if (open) s.opened = true; return s.opened && !open; },
@@ -27010,9 +27052,9 @@ window.HELP_GIST = {
     place: () => ['點囊裡做好的門選中它，面向一格空地（搖桿往那邊輕推一下就轉過去），點 ' + B('放') + ' 放下。' + B('放') + ' 是「放、用」：擺東西、開灶開櫃、穿戴、上船都是它。',
       'Tap the door in your bag to select it, face an empty tile (a light push on the stick turns you) and tap ' + B('Use') + ' to set it down. ' + B('Use') + ' is “place / use”: setting things down, opening stoves and chests, putting things on, boarding boats.',
       '袋の門をタップして選び、空いたマスに向く（スティックを軽く倒せば向きが変わる）。' + B('置く') + ' をタップして置く。' + B('置く') + ' は「置く・使う」：物を置く、かまどや櫃を開ける、身につける、船に乗る、みなこれ。'],
-    eat: () => ['點囊裡的果子選中它，點 ' + B('吃') + ' 吃。左上五條是命、飽、暖、力、愜：餓了、冷了、累了、心裡不舒坦，都看這裡。',
-      'Tap the fruit in your bag, then tap ' + B('Eat') + '. The five bars at the top left are HP, food, warmth, stamina and ease: hungry, cold, tired or ill at ease, it all shows here.',
-      '袋の果をタップして選び、' + B('食べる') + ' をタップ。左上の五本は命・飽・暖・力・愜：腹が減った、寒い、疲れた、気が晴れない、みなここに出る。'],
+    eat: () => ['點囊裡的果子選中它，點 ' + B('吃') + ' 吃。左上五條是命、飽、溫、力、愜：餓了、冷了熱了、累了、心裡不舒坦，都看這裡。',
+      'Tap the fruit in your bag, then tap ' + B('Eat') + '. The five bars at the top left are HP, food, temperature, stamina and ease: hungry, cold or hot, tired or ill at ease, it all shows here.',
+      '袋の果をタップして選び、' + B('食べる') + ' をタップ。左上の五本は命・飽・温・力・愜：腹が減った、寒い暑い、疲れた、気が晴れない、みなここに出る。'],
     map: () => ['點右上的「放大地圖」，看看自己在島上哪裡；再點一次或點「合上」收起來。',
       'Tap “Map” at the top right to see where you are on the island; tap it again or tap “Close” to put it away.',
       '右上の「地図」をタップして、島のどこにいるか見てみよう。もう一度タップするか「閉じる」でしまう。'],
