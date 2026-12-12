@@ -28,7 +28,8 @@ LANGS = {
 
 SCENES = ['gather', 'build', 'snow', 'night', 'gaze', 'zi']   # 造字（遊戲 v0.9.69，2026-11-09 加）排最後、佔整排，底下一排拆字
 CHAI = [('人', '木', '休'), ('月', '囧', '明'), ('子', '宀', '字')]   # 拆字：照《說文》（休「从人依木」、明「从月从囧」囧是窗、字「从子在宀下」）
-FEATURES = ['thunder', 'crops', 'sail', 'gong']
+FEATURES = ['thunder', 'crops', 'sail', 'gong', 'zimin']   # 字民與遁門（2026-12-12）排最後、佔整排（圖在左、字在右；手機上照舊上下）
+FEATURE_WIDE = {'zimin'}
 # 完整版那一格放「畫」的插畫用的（2026-11-26 使用者：「網頁上共工那張改成這張吧」，「上不周山」改放 assets/media/art/gong 的循環短片）；
 # 2026-12-07 使用者：「完整版這裡不應該用插畫，這裡的上不周山（不影響『畫』那一欄）應該是實機渲染」——改回遊戲畫面 stills/gong*.jpg
 # （遊戲 v0.9.199 正式庫打的頁面，tools/capture/feature.mjs 錄的），「畫」那一節的共工插畫照舊。留著這張表：以後哪一格要放插畫再寫進來
@@ -67,6 +68,7 @@ TEXT = {
             'crops': ('五穀一筆一筆長', '種稻、黍、稷、麥、菽，防雀、防鼠、防蝗；用釜甑做五穀的菜，配著吃有增益。'),
             'sail': ('造船渡海', '膽氣夠了就造孤帆、方舟出海。紙上有大陸、群島、大漠、火山、雪原，海上有蜃。'),
             'gong': ('上不周山', '先斃修蛇、封豨、大風，向北方玄武取經，再上不周山，去找撞歪天地的共工。'),
+            'zimin': ('字民與遁門', '字之後，還有更多字民走出字典：魄走近村子，守先敲梆子；信每三天捎回一則遠方的傳聞；在村裡烤肉、砍樹、修補衣甲，會寫出炙、析、初。海外另有兩座村。陸上每個地域有一棵遁門，點亮了，就能從大地圖上遁過去。'),   # 2026-12-12 加（使用者「跟著你的建議走」）：試玩只有本島與字，這幾樣是完整版的
         },
         'facts': ['單人、離線', '鍵盤與滑鼠；也能用手柄', '介面：繁體中文（預設）、簡體中文、英文、日文', '四種難度：逍遙、初履、人間、宗師'],
         'contact_h': '聯絡',
@@ -110,6 +112,7 @@ TEXT = {
             'crops': ('五谷一笔一笔长', '种稻、黍、稷、麦、菽，防雀、防鼠、防蝗；用釜甑做五谷的菜，搭配着吃有增益。'),
             'sail': ('造船渡海', '胆气够了就造孤帆、方舟出海。纸上有大陆、群岛、大漠、火山、雪原，海上有蜃。'),
             'gong': ('上不周山', '先毙修蛇、封豨、大风，向北方玄武取经，再上不周山，去找撞歪天地的共工。'),
+            'zimin': ('字民与遁门', '字之后，还有更多字民走出字典：魄走近村子，守先敲梆子；信每三天捎回一则远方的传闻；在村里烤肉、砍树、修补衣甲，会写出炙、析、初。海外另有两座村。陆上每个地域有一棵遁门，点亮了，就能从大地图上遁过去。'),
         },
         'facts': ['单人、离线', '键盘与鼠标；也能用手柄', '界面：繁体中文（默认）、简体中文、英文、日文', '四种难度：逍遥、初履、人间、宗师'],
         'contact_h': '联系',
@@ -154,6 +157,7 @@ TEXT = {
             'crops': ('Five grains, stroke by stroke', 'Grow rice, broomcorn millet, foxtail millet, wheat and soybeans. Guard them from sparrows, mice and locusts, and cook them for meal bonuses.'),
             'sail': ('Cross the sea', 'With enough courage, build a sailboat or an ark. The paper holds continents, archipelagos, deserts, volcanoes and snowfields, and the 蜃 haunts the sea.'),
             'gong': ('Climb Mount Buzhou', 'Defeat Xiushe, Fengxi and the Great Wind, take scrolls from the Black Tortoise, then climb Mount Buzhou to find Gonggong.'),
+            'zimin': ('Character-folk and waygates', 'After 字, more character-folk walk out of the dictionary: 守 beats a clapper when spirits draw near the village; 信 brings back news from afar every three days; roasting, felling and mending in the village write 炙, 析 and 初. Two more villages lie overseas. Every land region has a waygate: light it once, and you can travel there from the big map.'),
         },
         'facts': ['Single-player, offline', 'Keyboard and mouse; gamepads work too', 'Text: English, Japanese, Traditional Chinese and Simplified Chinese', 'Four difficulties'],
         'contact_h': 'Contact',
@@ -199,6 +203,7 @@ TEXT = {
             'crops': ('五穀は一画ずつ育つ', '稲・黍・稷・麦・菽を育て、雀や鼠や蝗から守る。釜と甑で五穀を料理し、取り合わせて食べれば効き目が増す。'),
             'sail': ('舟を造って海を渡る', '胆力が十分についたら孤帆や方舟を造って海へ。紙の上には大陸、群島、砂漠、火山、雪原があり、海には蜃が潜む。'),
             'gong': ('不周山へ', '修蛇・封豨・大風を倒し、北の玄武から経を授かり、不周山に登って、天地を傾けた共工を探しに行く。'),
+            'zimin': ('字民と遁門', '字のあとにも、字民が字典から歩み出る。魄が村に近づけば守が拍子木を打ち、信は三日ごとに遠くの知らせを持ち帰る。村で肉を焼き、木を切り倒し、衣甲を繕えば、炙・析・初が書ける。海の向こうにも村が二つある。陸の地域ごとに遁門が一本あり、灯せば大地図から遁で行ける。'),
         },
         'facts': ['シングルプレイ・オフライン', 'キーボードとマウス（ゲームパッドも使える）', '表示言語：日本語・英語・繁体字中国語・簡体字中国語', '難易度は四段階（逍遙・初履・人間・宗師）'],
         'contact_h': 'お問い合わせ',
@@ -248,6 +253,7 @@ TEXT = {
             'crops': ('Ngũ cốc mọc lên từng nét', 'Trồng lúa, kê nếp, kê, lúa mì và đậu; canh giữ ruộng trước chim sẻ, chuột và châu chấu. Dùng nồi và chõ nấu ngũ cốc thành món ăn; ăn phối hợp đúng cách thì công hiệu càng tăng.'),
             'sail': ('Đóng thuyền vượt biển', 'Khi đã đủ can đảm, hãy đóng thuyền buồm Cô Phàm hay thuyền lớn Phương Chu mà ra khơi. Trên trang giấy có lục địa, quần đảo, sa mạc, núi lửa, đồng tuyết; dưới biển có 蜃 (thận) rình rập – loài thủy quái phun sương dựng nên ảo ảnh.'),
             'gong': ('Lên núi Bất Chu', 'Hạ gục Tu Xà, Phong Hy và Đại Phong, thỉnh kinh từ Huyền Vũ phương Bắc, rồi lên núi Bất Chu tìm Cộng Công – kẻ đã húc lệch trời đất.'),
+            'zimin': ('Cư dân chữ và Độn môn', 'Sau chữ 字, còn nhiều cư dân chữ khác bước ra khỏi tự điển: phách đến gần làng thì 守 (thủ) gõ mõ báo động; 信 (tín) cứ ba ngày lại mang về tin tức từ phương xa; nướng thịt, đốn cây, vá áo giáp trong làng sẽ viết nên 炙 (chích), 析 (tích) và 初 (sơ). Bên kia biển còn hai ngôi làng nữa. Mỗi vùng đất có một cây Độn môn (遁門): thắp sáng một lần, rồi bạn có thể mở bản đồ lớn mà dịch chuyển tới đó.'),
         },
         'facts': ['Chơi đơn, ngoại tuyến', 'Bàn phím và chuột; dùng được cả tay cầm', 'Ngôn ngữ: tiếng Anh, tiếng Nhật, tiếng Trung phồn thể và giản thể', 'Bốn độ khó: Tiêu Dao (逍遙), Sơ Lý (初履), Nhân Gian (人間), Tông Sư (宗師)'],
         'contact_h': 'Liên hệ',
@@ -408,7 +414,7 @@ def page(code):
             return f'<div class="feat-pic"><video muted loop playsinline preload="none" poster="{m}.jpg" data-src="{m}.mp4" data-webm="{m}.webm" aria-hidden="true" width="960" height="540"></video><span class="feat-tag">{esc(T["art_tag"])}</span></div>'
         return f'<img src="{lm(f"stills/{s}.jpg")}" alt="" loading="lazy" width="960" height="540">'
     feats = ''.join(f'''
-      <article class="feat">
+      <article class="feat{' wide' if s in FEATURE_WIDE else ''}">
         {feat_pic(s)}
         <h3>{esc(T['features'][s][0])}</h3>
         <p>{esc(T['features'][s][1])}</p>

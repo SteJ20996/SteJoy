@@ -5,7 +5,9 @@
 export const COMMON = ({ tile, lang, bar }) => {
   const g = XIEYI.game, w = g.world, p = g.player;
   // 介面的語言（2026-11-17，第一、二支預告共用）：CAP_LANG 不給是繁體、en 英文、hans 簡體。一律明寫：遊戲 v0.9.86 起非中文系統預設英文，錄影的瀏覽器是英文
-  if (window.EN && EN.lang !== (lang === 'en' ? 'en' : '')) EN.set(lang === 'en' ? 'en' : '');
+  // 2026-12-12 網站的場景與靜圖照新畫風重錄：日文改用遊戲自己的日文介面（CAP_LANG=ja，遊戲 v0.9.93 起有）；預告照舊是英文介面加 CAP_BAR=ja（錄的時候遊戲還沒有日文）
+  const ui = lang === 'en' || lang === 'ja' ? lang : '';
+  if (window.EN && EN.lang !== ui) EN.set(ui);
   if (window.I18N && !!I18N.hans !== (lang === 'hans')) I18N.set(lang === 'hans' ? 'hans' : 'hant');
   if (g.langChanged) g.langChanged();
   // 日、越（韓暫停）的版本：遊戲沒有這幾種介面，錄英文介面（CAP_LANG=en），再把命條的名字、共工的方框、地上飄的字換成那一種語言（CAP_BAR=ja／vi／ko；叫法跟字幕一樣）。
@@ -211,9 +213,12 @@ export const SHOTS = [
       const c = window.__c, g = XIEYI.game, p = g.player; const d = c.dusk(11); c.at(11, Math.min(0.98, d + 0.12));   // 第十一夜，晴（試玩裡就有）
       const { cx, cy } = c.home(); c.put(cx, cy + 5); p.fx = 0; p.fy = -1;
       g.gazeCulture = 0;
+      // 2026-12-12 照新畫風重錄：遊戲 v0.9.128 起觀星時有獸逼近，那一邊的畫面邊上會滲朱墨（觀星安全）——錄的時候先把附近的生靈清掉
+      g.ents.list = g.ents.list.filter(e => e.tame || e.type === '魚' || U.cheb(e.x, e.y, p.x, p.y) > 30);
     },
     frame({ f }) {
       const g = XIEYI.game, F0 = 36, RAISE = 120;   // 30 幀一息：1.2 息時抬頭、5.2 息抬完
+      { const p = g.player, E = g.ents; E.list = E.list.filter(e => !(E.isHostile(e) && U.cheb(e.x, e.y, p.x, p.y) <= 14)); }   // 夜裡新走近的敵對獸也收掉（不讓畫面邊上滲朱墨）
       if (f === F0) g.toggleGaze();
       if (!g.gaze || f < F0) return;
       g.gaze.hit = g.hitN || 0;   // 2026-11-06 使用者：預告第 40 秒觀星有一陣抖動。錄影時命一直補滿，夜裡野獸咬了一口看不出來，可是遊戲記著「挨了打就回過神來低頭」，下面又每幀把頭拉回去，兩邊拉扯、天就上下跳（低多少看那一幀遊戲畫了幾回）。每幀把挨打的數對齊，不讓它低頭
