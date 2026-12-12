@@ -125,6 +125,11 @@ body.lang-en .feat-tag, body.lang-vi .feat-tag { letter-spacing: .02em; }
 .feat h3 { margin: 14px 0 4px; font-size: 22px; font-weight: 400; letter-spacing: .08em; }
 body.lang-en .feat h3 { letter-spacing: 0; }
 .feat p { margin: 0; color: var(--ink-2); font-size: 16px; line-height: 1.7; }
+/* 字民與遁門（2026-12-12）：第五張佔整排——圖在左、跟上面一欄一樣大，字在右、上下置中；手機上照舊上下 */
+.feat.wide { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, 1fr); grid-template-rows: auto auto; column-gap: 24px; align-items: start; }
+.feat.wide > img, .feat.wide > .feat-pic { grid-column: 1; grid-row: 1 / span 2; }
+.feat.wide h3 { grid-column: 2; align-self: end; margin-top: 0; }
+.feat.wide p { grid-column: 2; align-self: start; }
 .facts { display: flex; flex-wrap: wrap; gap: 8px 10px; list-style: none; padding: 0; margin: 36px 0 0; }
 .facts li { border: 1px solid var(--line); border-radius: 999px; padding: 3px 14px; font-size: 15px; color: var(--ink-2); }
 
@@ -178,6 +183,8 @@ html.duo .zoom .zv { min-width: 74px; font-size: 18px; }
   .langs { margin-left: auto; }
   main > section { padding-top: 52px; }
   .grid, .feats { grid-template-columns: 1fr; }
+  .feat.wide { display: block; }
+  .feat.wide h3 { margin-top: 14px; }
   .tagline { font-size: 18px; letter-spacing: .18em; }
   h2 { font-size: 26px; }
 }
