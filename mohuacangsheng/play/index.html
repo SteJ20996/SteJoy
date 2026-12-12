@@ -11893,7 +11893,7 @@ window.STARS = {"n":5142,"base":5044,"data":"SAZoOQszREI1DhxCmB2bRyeunF8peyh5xpC
         }
          
         const riled = g.ents.riled(e);
-        const size = e.type === '虎' ? 0.95 : e.type === "" ? 1.1 : (e.type === '豹' || e.type === '狼' || e.type === '豬' || (e.type === '蛛' && e.venom) || riled) ? 0.85 : e.type === '鹿' ? 0.8 : e.type === '狸' ? 0.7 : e.type === "" ? 0.8 : e.type === '字' ? 0.8 : e.type === '魚' ? 0.6 : 0.55;
+        const size = e.type === '虎' ? 0.95 : e.type === "" ? 1.1 : (e.type === '豹' || e.type === '狼' || e.type === '豬' || (e.type === '蛛' && e.venom) || riled) ? 0.85 : e.type === '鹿' ? 0.8 : e.type === '狸' ? 0.7 : e.type === "" ? 0.8 : d && d.zimin ? 0.8 : e.type === '魚' ? 0.6 : 0.55;    
         const bobY = e.type === '雀' ? Math.sin(now * 5 + e.bob) * 3 : e.type === "" ? Math.sin(now * 3 + e.bob) * 4 : e.type === '魚' ? Math.sin(now * 2 + e.bob) * 1.5 : 0;
         if (e.type === "") lights.push({ x: e.x, y: e.y, cx: e.rx + 0.5, cy: e.ry + 0.5, r: 3, c: DRAGON });
         const rot = e.type === '魚' ? Math.sin(now * 2 + e.bob) * 0.2 : 0;
@@ -14507,7 +14507,7 @@ window.HELP_GIST = {
   const newGid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
    
    
-  const GAME_VER = 'v0.9.210';    
+  const GAME_VER = 'v0.9.211';    
    
   const SAVE_V = 6, saveV = (s) => s.v === 5 || s.v === 6;
    
@@ -14680,13 +14680,13 @@ window.HELP_GIST = {
   const FOLK = [['字', 'min'], ['守', 'shou'], ["", 'xin'], ['炙', 'zhi'], ['析', 'xi'], ['初', 'chu']];    
   const ZHI_EAT = 1.1, XI_WOOD = 1, CHU_CUT = 0.5;
   const FOLK_ACT = {    
-    '炙': { key: 'zhi', en: 'Zhi',
+    '炙': { key: 'zhi', en: 'Zhi', hint: "", enHint: "", jaHint: "",
       born: "", enBorn: "", jaBorn: "",
       does: "", enDoes: "", jaDoes: "" },
-    '析': { key: 'xi', en: 'Xi',
+    '析': { key: 'xi', en: 'Xi', hint: "", enHint: "", jaHint: "",
       born: "", enBorn: "", jaBorn: "",
       does: "", enDoes: "", jaDoes: "" },
-    '初': { key: 'chu', en: 'Chu',
+    '初': { key: 'chu', en: 'Chu', hint: "", enHint: "", jaHint: "",
       born: "", enBorn: "", jaBorn: "",
       does: "", enDoes: "", jaDoes: "" },
   };    
@@ -23427,6 +23427,7 @@ window.HELP_GIST = {
       else if (e && e.type === '字') s = tr('字民「字」 · 村裡的第一個字民。<kbd>E</kbd> 說話', 'Zi (<span data-han>字</span>), the first of the Zi folk in the village · <kbd>E</kbd> talk', '字民「字」 · 村で最初の字民。<kbd>E</kbd> 話す');
       else if (e && e.type === '守') s = tr('字民「守」 · 夜裡替村子守夜。<kbd>E</kbd> 說話', 'Shou (<span data-han>守</span>), who keeps the night watch for the village · <kbd>E</kbd> talk', '字民「守」 · 村の夜番。<kbd>E</kbd> 話す');    
       else if (e && e.type === "") s = tr("", "", "");    
+      else if (e && FOLK_ACT[e.type]) { const A = FOLK_ACT[e.type]; s = tr('字民「' + e.type + '」 · ' + A.hint + '<kbd>E</kbd> 說話', A.en + ' (<span data-han>' + e.type + '</span>), ' + A.enHint + ' · <kbd>E</kbd> talk', '字民「' + e.type + '」 · ' + A.jaHint + '<kbd>E</kbd> 話す'); }    
       else if (e && e.type === "") s = tr("", "", "");
       else if (e && e.type === '魄') s = tr('魄 · 無形。身上的光只逼得退；燈、火、旺灶三格內才煙滅', 'Wraith · formless. Light you carry only drives it back; within 3 tiles of a lamp, fire or blazing stove it burns away', '魄 · 形がない。身に着けた光では退けるだけ。灯、火、強いかまどの三マス以内でなければ消えない');
       else if (e && e.type === '鷹') s = tr('鷹', 'Eagle', '鷹') + (e.tame ? tr('（你的 · 命 ' + Math.round(e.hp) + ' 力 ' + Math.round(e.sta) + '）', ' (yours · HP ' + Math.round(e.hp) + ', stamina ' + Math.round(e.sta) + ')', '（あなたの · 命 ' + Math.round(e.hp) + ' 力 ' + Math.round(e.sta) + '）') : e.angry ? tr('（怒）', ' (angry)', '（怒）') : tr('（半友好）', ' (wary)', '（警戒）')) + (hs && hs.n === '魚' ? ' · <kbd>F</kbd> ' + (e.tame ? tr('餵魚（力 +40）', 'feed it a fish (stamina +40)', '魚をやる（力 +40）') : tr('投魚馴服（' + Math.round(this.tameChance() * 100) + '%）', 'toss a fish to tame it (' + Math.round(this.tameChance() * 100) + '%)', '魚を投げて手なずける（' + Math.round(this.tameChance() * 100) + '%）')) : tr(' · 手持魚按 F ' + (e.tame ? '餵' : '馴'), ' · hold a fish and press F to ' + (e.tame ? 'feed' : 'tame'), ' · 魚を持って F で' + (e.tame ? '餌をやる' : '手なずける'))) + tr(' · <kbd>E</kbd> 攻擊', ' · <kbd>E</kbd> attack', ' · <kbd>E</kbd> 攻撃');
