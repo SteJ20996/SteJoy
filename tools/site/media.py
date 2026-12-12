@@ -2,8 +2,9 @@
   assets/media/scenes/<鏡頭>.mp4 與 .jpg（試玩場景，1280×720、無聲、循環）
   assets/media/stills/<鏡頭>.jpg（完整版的三張圖，960×540；第四張「上不周山」另錄，見 tools/capture/feature.mjs）
   assets/media/trailer.mp4、trailer.jpg、trailer.<語言>.vtt（網站上的預告與字幕）
-用法（在庫的根目錄）：python3 tools/site/media.py <鏡頭資料夾> <預告資料夾> [--trailer] [--lang 語言 --clean 沒字幕的預告]
+用法（在庫的根目錄）：python3 tools/site/media.py <鏡頭資料夾> <預告資料夾> [--trailer | --scenes] [--lang 語言 --clean 沒字幕的預告]
   --trailer 只重壓預告（片頭換了、場景沒動的時候用，試玩場景與四張圖照舊）
+  --scenes 只壓試玩場景與完整版的圖、預告不動（2026-12-12 照新畫風重錄時用；預告資料夾那個參數照寫一個、不讀）
   --lang（2026-11-17：英文介面上線）某一種語言自己那份介面錄的：檔名後面加 -<語言>（trailer-en.mp4、scenes/gaze-en.mp4……），
     頁面上那種語言有就用它（build-site.py 的 lm()）；預告只壓 MP4（省庫的大小），字幕檔照舊只在不帶 --lang 那一回抄
 """
@@ -34,6 +35,7 @@ if '--fight' in sys.argv:
 ROOT = Path(__file__).resolve().parents[2]
 SHOTS, TRAILER = Path(sys.argv[1]), Path(sys.argv[2])
 ONLY_TRAILER = '--trailer' in sys.argv
+ONLY_SCENES = '--scenes' in sys.argv   # 2026-12-12：只壓試玩場景與完整版的圖，預告不動（照新畫風重錄網站的場景，預告等送 Steam 審核前再重錄；第二個參數照寫、不讀）
 _arg = lambda k: sys.argv[sys.argv.index(k) + 1] if k in sys.argv else None
 LANG = _arg('--lang'); SUF = f'-{LANG}' if LANG else ''
 CLEAN = Path(_arg('--clean')) if _arg('--clean') else TRAILER / 'trailer.mp4'
@@ -61,6 +63,12 @@ if _ev.exists():
     if _st: STILLS['thunder'] = round((_st[0] + 1) / 30 + 0.01, 3)
 for s, t in ({} if ONLY_TRAILER else STILLS).items():
     ff('-ss', str(t), '-i', str(SHOTS / f'{s}.mp4'), '-frames:v', '1', '-vf', 'scale=960:540:flags=lanczos', '-q:v', '4', str(M / 'stills' / f'{s}{SUF}.jpg'))
+
+if ONLY_SCENES:
+    for f in sorted(list((M / 'scenes').glob(f'*{SUF}.*')) + list((M / 'stills').glob(f'*{SUF}.jpg'))):
+        if not SUF and any(f'-{c}.' in f.name for c in ('zh-Hans', 'en', 'ja', 'vi')): continue
+        print(f'{f.relative_to(ROOT)}  {f.stat().st_size / 1e6:.2f} MB')
+    sys.exit(0)
 
 # 預告：海報用結尾那一格（字標）
 # 網站放的預告再壓一次（CRF 27，約 17 MB；Cloudflare Pages 一個檔最多 25 MiB），放大看跟原檔幾乎一樣
