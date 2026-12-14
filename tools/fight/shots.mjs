@@ -18,8 +18,11 @@ export const EXTRA = ({ seed2, bossbar, fx: fxIn, tile }) => {
   g.ents.dashT = 1e9; g.ents.snuffP = 0;
   const DUR = { '鎢鋼刀': 112, '鎢鋼劍': 112, '鎢鋼戈': 112, '鎢鋼斧': 112, '九閽鳴雷': 199, '燭龍焚溟': 199, '青冥落羽': 199, '彈弓': 80 };
   if (bossbar) {
-    document.getElementById('cine').textContent = 'body > *:not(#world):not(#sky):not(#hud){display:none!important} #hud > *:not(#bossbar){display:none!important}'
-      + ' #bossbar{top:46px!important;bottom:auto!important;transform:translateX(-50%) scale(1.5)!important;transform-origin:50% 0} #bossbar-note{display:none!important}';
+    // 2026-12-14 照新畫風重錄：遊戲 v0.9.143 起命條收進 #hud > #bottom > #bars（蓋到人時 placeBars() 會挪到 #bars-top），原本「#hud 底下只留 #bossbar」整條藏掉了。
+    // 改成只留 #bottom 裡的 #bars、整塊挪到正上方放大一倍半；placeBars() 不讓它挪
+    if (g.placeBars) g.placeBars = () => {};
+    document.getElementById('cine').textContent = 'body > *:not(#world):not(#sky):not(#hud){display:none!important} #hud > *:not(#bottom){display:none!important} #bottom > *:not(#bars){display:none!important} #minibars{display:none!important}'
+      + ' #bottom{top:46px!important;bottom:auto!important} #bars{zoom:1.5} #bossbar-note{display:none!important}';
   }
   // ---- 光影（2026-11-16 使用者：短片裡加一些特效，比如更宏觀的光影；好多 Steam 遊戲這麼安排）----
   // 只在錄影時疊在畫面上，遊戲本身不動：雲影（乘）、斜照的光束與閃光（濾色）、四角壓暗（乘）、照時段調色（柔光）；

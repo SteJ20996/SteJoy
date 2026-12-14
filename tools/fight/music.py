@@ -6,6 +6,10 @@
 開場低鳴、九閽鳴雷落下一記重擊；片頭撥弦寫水；小魔王一段太鼓八分音符、弦樂斷奏、銅管在每一記重擊上；
 大魔王前一段上揚的音牆，接著鼓加倍、銅管和弦、人聲般的長音；共工一段鼓越來越密、弦樂顫音；片尾一個大和弦。
 重擊對齊錄鏡頭時記下的那一幀（<鏡頭資料夾>/<鏡頭>.events.json 的 hits，遊戲畫面震動突然變大的那一幀）。
+2026-12-14 使用者：「戰」的背景樂裡盡量不放、或者小聲的背景風聲，激昂音樂就行。量過：雜音只佔高頻的一成多、而且是鼓的敲擊聲；
+聽起來像「呼呼」風聲的是慢慢起、拖很長的墊底長音——開場的低鳴、往上爬的音、弦樂長音（共工那段帶顫音）、人聲般的長音。
+這幾層都不放了，只留激昂的：太鼓、鼓邊、弦樂斷奏、銅管（短奏與和弦，稍微大聲一點補上和聲）、重擊、撥弦與鈴；
+大魔王前的音牆改成一陣越打越密的太鼓。另外重擊後面那條雜音長尾整條拿掉，殘響也改短、改小。
 用法：python3 tools/fight/music.py tools/fight/edit.json out.wav <鏡頭資料夾>
 """
 import json, os, sys, wave
@@ -120,14 +124,21 @@ def boom(dur=2.4):   # 重擊：次低頻往下掉＋爆裂＋長尾
     t = tt(dur); f = 30 + 70 * np.exp(-t * 7)
     sub = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 2.2)
     x = rng.standard_normal(len(t)); crack = (x - lowpass(x, 1500)) * np.exp(-t * 28) * 0.5
-    tail = lowpass(rng.standard_normal(len(t)), 300) * np.exp(-t * 3.0) * 0.2   # 2026-11-17 使用者：背景裡呼呼的風聲降低——重擊後面那條低沉的雜音長尾就是，留重擊本身（次低頻與爆裂），長尾收短收小
-    return (sub * 1.1 + crack + tail * 0.6) * 0.75
+    # 2026-11-17 使用者說背景裡呼呼的風聲要降低，重擊後面那條低沉的雜音長尾收短收小；2026-12-14 使用者要風聲盡量不放，整條拿掉，只留重擊本身（次低頻與爆裂）
+    return (sub * 1.1 + crack) * 0.75
 
-def riser(dur):   # 上揚的音牆：雜音的頻帶與一個正弦一起往上爬
+def riser(dur):   # 上揚的音：兩個差八度的音一起往上爬、越來越響（2026-12-14 雜音的頻帶整個拿掉：往上爬的雜音聽起來像一陣風）
     t = tt(dur); u = t / dur
-    x = rng.standard_normal(len(t)); lo = lowpass(x, 600) - lowpass(x, 150); hi = lowpass(x, 6000) - lowpass(x, 1200); band = lo * (1 - u ** 1.5) + hi * u ** 1.5   # 頻帶由低往高爬
-    f = 110 * 2 ** (u * 2.5); tone = np.sin(2 * np.pi * np.cumsum(f) / SR) * 0.25
-    return (band * 0.06 + tone) * u ** 1.6 * 0.6   # 雜音的頻帶幾乎拿掉（往上爬的雜音聽起來像一陣風），留往上爬的音
+    f = 110 * 2 ** (u * 2.5); ph = 2 * np.pi * np.cumsum(f) / SR
+    tone = np.sin(ph) * 0.25 + np.sin(2 * ph + 0.4) * 0.1
+    return tone * u ** 1.6 * 0.6
+
+def roll(dur, n=14):   # 越打越密的太鼓（2026-12-14：大魔王前的音牆不再墊雜音，改由鼓把氣勢推上去）
+    out = np.zeros(int((dur + 1.0) * SR)); tm = 0.0; gap = dur / n * 1.9; k = 0
+    while tm < dur:
+        u = tm / dur; s = taiko(0.6, 48, 125, 0.35 + 0.75 * u ** 1.3, 0.4); i = int(tm * SR); out[i:i + len(s)] += s[: len(out) - i]
+        tm += gap; gap = max(dur / n * 0.45, gap * 0.86); k += 1
+    return out
 
 def drone(f, dur, swell=1.5):
     t = tt(dur); env = np.minimum(1, t / swell) * np.minimum(1, (dur - t) / swell)
@@ -148,8 +159,7 @@ def chord(root, octv=1): return [note(root + 12 * octv + i) for i in CHORD[root]
 
 # ---- 開場：低鳴，九閽鳴雷落下的那一記 ----
 s0 = at('hammer'); dH = starts['hammer'][1]
-add(drone(note(-36), dH + 0.6, 1.0), s0, 0, 1.0)
-add(riser(min(1.6, dH)), s0 + 0.1, 0, 0.5)
+add(roll(1.2, 10), s0, 0, 0.7)   # 2026-12-14：不放低鳴與往上爬的音（像風），改成一陣越打越密的太鼓、接上落下的那一記
 for tm, k in hits('hammer'):
     if k >= 0.58: add(boom(2.6), tm, 0, 1.2, True); add(taiko(1.2, 40, 110, 1.3), tm, 0, 1.0, True)
 
@@ -158,7 +168,7 @@ SP = 1.4
 for k, (tm, d, o, g) in enumerate([(0.10, 2, 1, 0.9), (0.76, 4, 0, 0.9), (1.32, 3, 0, 0.9), (2.12, 1, 0, 0.55), (3.22, 0, 0, 0.95)]):
     add(pluck(deg(d, o), 3.0), at('title', tm / SP), [-0.3, 0.3, 0, 0.15, 0][k], g)
 add(bell(deg(4, 1)), at('title', 2.68 / SP), 0.2, 0.6)
-add(strings(chord(A, 1), starts['title'][1] + 0.4), at('title'), 0, 0.5)
+add(brass(chord(A, 1), 1.4, 0.03, 0.9, (400, 1800)), at('title', 3.22 / SP), 0, 0.3)   # 2026-12-14：底下不墊弦樂長音，最後一聲撥弦上一記短短的銅管
 
 # ---- 小魔王一段：太鼓八分音符、弦樂斷奏、銅管落在重擊上 ----
 mini = [k for k in order if k in ('tiger', 'ge', 'harpy', 'tooth', 'bifang', 'shen')]
@@ -171,7 +181,7 @@ while tm < m1 - 0.05:
     if pat in (0, 3, 6): add(taiko(0.9, 50, 120, 0.9 if pat == 0 else 0.6, 0.5), tm, 0.1 * np.sin(b), 1.0)
     if pat in (2, 5, 7): add(rim(), tm, 0.35 * ((-1) ** b), 0.45)
     add(stacc(note(root + 12 + CHORD[root][[0, 2, 1, 2][b % 4]])), tm, 0.25 * np.sin(b * 1.7), 0.8)
-    if pat == 0: add(strings([note(root + 12)], BEAT * 8 + 0.2), tm, -0.2, 0.55); add(brass(chord(root, 1), BEAT * 1.6, 0.04, 0.5, (400, 1600)), tm, 0.2, 0.35)
+    if pat == 0: add(brass(chord(root, 1), BEAT * 1.6, 0.04, 0.5, (400, 1600)), tm, 0.2, 0.45)   # 2026-12-14：不墊弦樂長音，銅管大聲一點
     b += 1; tm += BEAT / 2
 for k in mini:   # 出手（0.3）：鼓一記加銅管短奏；神兵的重擊（≥0.58）：再加一記低沉的重擊
     for th, kk in hits(k):
@@ -181,7 +191,7 @@ for k in mini:   # 出手（0.3）：鼓一記加銅管短奏；神兵的重擊�
 # ---- 大魔王前：上揚的音牆 ----
 boss = [k for k in order if k in ('hog', 'snake', 'wind')]
 b0 = at(boss[0]); b1 = at(boss[-1]) + starts[boss[-1]][1]
-add(riser(1.6), b0 - 1.6, 0, 0.9)
+add(roll(1.6), b0 - 1.6, 0, 0.9)   # 2026-12-14：音牆不放了（往上爬的音像風），只留越打越密的太鼓
 add(boom(2.2), b0, 0, 0.9)
 
 # ---- 大魔王一段：鼓加倍、銅管和弦、人聲長音 ----
@@ -193,8 +203,7 @@ while tm < b1 - 0.05:
     if pat in (1, 5, 7): add(rim(), tm, 0.3 * ((-1) ** b), 0.5)
     add(stacc(note(root + 12 + CHORD[root][b % 3]), 0.16), tm, 0.3 * np.sin(b * 1.3), 0.85)
     if pat == 0:
-        add(brass(chord(root, 1) + [note(root + 24)], BEAT * 3.6, 0.12, 0.6, (500, 2400)), tm, 0, 0.6)
-        add(choir(chord(root, 2), BEAT * 8 + 0.4), tm, 0, 1.0)
+        add(brass(chord(root, 1) + [note(root + 24)], BEAT * 3.6, 0.12, 0.6, (500, 2400)), tm, 0, 0.75)   # 2026-12-14：不墊人聲長音，銅管大聲一點
     b += 1; tm += BEAT / 2
 for k in boss:
     for th, kk in hits(k):
@@ -205,13 +214,12 @@ for k in boss:
 gong = [k for k in order if k.startswith('gong')]
 g0 = at(gong[0]); g1 = at(gong[-1]) + starts[gong[-1]][1]
 add(boom(2.4), g0, 0, 1.0)
-add(strings(chord(A, 2), g1 - g0, trem=12), g0, 0, 0.55)
-add(choir(chord(A, 2) + [note(-5)], g1 - g0), g0, 0, 1.1)
+# 2026-12-14：共工這段不墊弦樂顫音與人聲長音（像一陣陣風），鼓越來越密、銅管撐著
 tm = g0; gap = BEAT; i = 0
 while tm < g1 - 0.1:
     add(taiko(0.8, 44, 120, 1.0, 0.5), tm, 0.15 * np.sin(i), 1.0); i += 1; tm += gap; gap = max(BEAT / 4, gap * 0.94)
 for k, root in zip(gong, [A, F, G]):
-    add(brass(chord(root, 1) + [note(root + 24)], starts[k][1], 0.1, 0.5, (500, 2800)), at(k), 0, 0.6)
+    add(brass(chord(root, 1) + [note(root + 24)], starts[k][1], 0.1, 0.5, (500, 2800)), at(k), 0, 0.75)
     for th, kk in hits(k):
         if kk >= 0.58: add(boom(1.8), th, 0, 0.9, True)
         else: add(taiko(0.8, 46, 118, 1.0), th, 0, 0.6, True)
@@ -220,14 +228,13 @@ for k, root in zip(gong, [A, F, G]):
 e = at('end')
 add(boom(3.0), e, 0, 1.2)
 add(brass(chord(A, 1) + [note(-12), note(0)], starts['end'][1] + 0.5, 0.05, 1.8, (900, 3800)), e, 0, 0.9)
-add(choir(chord(A, 2), starts['end'][1] + 0.5), e, 0, 1.2)
-add(strings(chord(A, 1) + [note(0)], starts['end'][1] + 0.5), e, 0, 0.6)
+# 2026-12-14：片尾的大和弦只用銅管、撥弦與鈴，不墊人聲與弦樂長音
 for k, o in [(0, -1), (2, 0), (3, 0), (0, 1)]: add(pluck(deg(k, o), 4.0, 0.8), e + 0.05, 0.2 * o, 0.8)
 add(bell(deg(0, 1)), e + 0.7, 0, 0.6)
 
 # 殘響、整體音量、收尾淡出
-ir_n = int(2.2 * SR); t = np.arange(ir_n) / SR
-irL = lowpass(lowpass(rng.standard_normal(ir_n), 1800), 1800) * np.exp(-t * 3.4); irR = lowpass(lowpass(rng.standard_normal(ir_n), 1800), 1800) * np.exp(-t * 3.4); irL[0] = irR[0] = 0   # 殘響的雜音也濾掉高的、尾巴短一點（不再拖出一陣呼呼聲）
+ir_n = int(1.2 * SR); t = np.arange(ir_n) / SR
+irL = lowpass(lowpass(rng.standard_normal(ir_n), 1800), 1800) * np.exp(-t * 7.0); irR = lowpass(lowpass(rng.standard_normal(ir_n), 1800), 1800) * np.exp(-t * 7.0); irL[0] = irR[0] = 0   # 殘響的雜音濾掉高的、尾巴短（2026-12-14 再短一半：拖長的殘響墊在鼓後面也像風）
 def conv(x, ir):
     n = len(x) + len(ir); m = 1 << (n - 1).bit_length()
     return np.fft.irfft(np.fft.rfft(x, m) * np.fft.rfft(ir, m), m)[: len(x)]
@@ -236,7 +243,7 @@ if os.environ.get('MUSIC_BUS') == 'fx': L[:] = 0; R[:] = 0
 mix = max(np.abs(L + FL).max(), np.abs(R + FR).max(), 1e-9)   # 照第一版兩條加起來的比例，背景再低一點點，攻擊特效音照舊
 BG_GAIN = 0.85
 outL = (L * BG_GAIN + FL) / mix; outR = (R * BG_GAIN + FR) / mix
-outL = outL + conv(L * BG_GAIN / mix, irL) * 0.025 + conv(FL / mix, irL) * 0.03; outR = outR + conv(R * BG_GAIN / mix, irR) * 0.025 + conv(FR / mix, irR) * 0.03
+outL = outL + conv(L * BG_GAIN / mix, irL) * 0.018 + conv(FL / mix, irL) * 0.022; outR = outR + conv(R * BG_GAIN / mix, irR) * 0.018 + conv(FR / mix, irR) * 0.022
 n_end = int(TOTAL * SR); fn = int(1.5 * SR)
 env = np.ones(N); env[n_end - fn:n_end] = np.linspace(1, 0, fn); env[n_end:] = 0
 outL *= env; outR *= env

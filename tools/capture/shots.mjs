@@ -55,7 +55,7 @@ export const COMMON = ({ tile, lang, bar }) => {
   const st = document.createElement('style'); st.id = 'cine';
   st.textContent = 'body > *:not(#world):not(#sky){display:none!important}';
   document.head.appendChild(st);
-  setInterval(() => { p.hp = p.maxHp || 100; p.san = 100; p.food = 95; p.warm = 95; p.sta = 100; p.insane = false; p.knock = 0; }, 100);
+  setInterval(() => { p.hp = p.maxHp || 100; p.san = 100; p.food = 95; p.warm = 50; p.sta = 100; p.insane = false; p.knock = 0; }, 100);   // 溫（遊戲 v0.9.207 起暖改溫）：50 是舒適，95 已經快熱了
   const DAY = XIEYI.DAY;
   window.__c = {
     DAY,
@@ -218,7 +218,7 @@ export const SHOTS = [
     },
     frame({ f }) {
       const g = XIEYI.game, F0 = 36, RAISE = 120;   // 30 幀一息：1.2 息時抬頭、5.2 息抬完
-      { const p = g.player, E = g.ents; E.list = E.list.filter(e => !(E.isHostile(e) && U.cheb(e.x, e.y, p.x, p.y) <= 14)); }   // 夜裡新走近的敵對獸也收掉（不讓畫面邊上滲朱墨）
+      { const p = g.player, E = g.ents; E.list = E.list.filter(e => !((E.isHostile(e) || e.type === '魄') && U.cheb(e.x, e.y, p.x, p.y) <= 14)); }   // 夜裡新走近的敵對獸與魄也收掉（不讓畫面邊上滲朱墨；身上沒光時十格內的魄也會滲，2026-12-14 重錄預告時才遇到）
       if (f === F0) g.toggleGaze();
       if (!g.gaze || f < F0) return;
       g.gaze.hit = g.hitN || 0;   // 2026-11-06 使用者：預告第 40 秒觀星有一陣抖動。錄影時命一直補滿，夜裡野獸咬了一口看不出來，可是遊戲記著「挨了打就回過神來低頭」，下面又每幀把頭拉回去，兩邊拉扯、天就上下跳（低多少看那一幀遊戲畫了幾回）。每幀把挨打的數對齊，不讓它低頭
@@ -255,9 +255,11 @@ export const SHOTS = [
       p.bosses = { '修蛇': { day: 1 }, '封豨': { day: 1 }, '大風': { day: 1 } };
       const z = g.bossZone('共工'); const at = g.nearestTile(z.x + 6, z.y + 4, (x, y) => g.ents.canStand('人', x, y), 20) || [z.x + 6, z.y + 4];
       c.put(at[0], at[1]); p.fx = -1; p.fy = 0;
+      if (g.placeBars) g.placeBars = () => {};   // 2026-12-14：命條留在底下那一塊（遊戲 v0.9.143 起命條蓋到人時會挪到正上方）
       g.startFight('共工', 'none');
       const e = g.bossEnt(); if (e) { Object.assign(e, g.ents.gongFresh('land'), { modeT: 999 }); e.x = e.rx = at[0] - 5; e.y = e.ry = at[1] - 1; g.ents.gongSettle && g.ents.gongSettle(e); }
-      document.getElementById('cine').textContent = 'body > *:not(#world):not(#sky):not(#hud){display:none!important} #hud > *:not(#bossbar){display:none!important}';
+      // 2026-12-14 照新畫風重錄：遊戲 v0.9.143 起命條收進 #hud > #bottom > #bars，原本「#hud 底下只留 #bossbar」整條藏掉了；只留 #bars，離底照舊 168 點（底下留給字幕）
+      document.getElementById('cine').textContent = 'body > *:not(#world):not(#sky):not(#hud){display:none!important} #hud > *:not(#bottom){display:none!important} #bottom > *:not(#bars){display:none!important} #minibars{display:none!important} #bottom{bottom:168px!important}';
     },
   },
 ];
