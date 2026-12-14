@@ -218,7 +218,7 @@ export const SHOTS = [
     },
     frame({ f }) {
       const g = XIEYI.game, F0 = 36, RAISE = 120;   // 30 幀一息：1.2 息時抬頭、5.2 息抬完
-      { const p = g.player, E = g.ents; E.list = E.list.filter(e => !(E.isHostile(e) && U.cheb(e.x, e.y, p.x, p.y) <= 14)); }   // 夜裡新走近的敵對獸也收掉（不讓畫面邊上滲朱墨）
+      { const p = g.player, E = g.ents; E.list = E.list.filter(e => !((E.isHostile(e) || e.type === '魄') && U.cheb(e.x, e.y, p.x, p.y) <= 14)); }   // 夜裡新走近的敵對獸與魄也收掉（不讓畫面邊上滲朱墨；身上沒光時十格內的魄也會滲，2026-12-14 重錄預告時才遇到）
       if (f === F0) g.toggleGaze();
       if (!g.gaze || f < F0) return;
       g.gaze.hit = g.hitN || 0;   // 2026-11-06 使用者：預告第 40 秒觀星有一陣抖動。錄影時命一直補滿，夜裡野獸咬了一口看不出來，可是遊戲記著「挨了打就回過神來低頭」，下面又每幀把頭拉回去，兩邊拉扯、天就上下跳（低多少看那一幀遊戲畫了幾回）。每幀把挨打的數對齊，不讓它低頭
