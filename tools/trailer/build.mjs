@@ -93,7 +93,7 @@ if (burn) {
     const a3 = ['-y', '-loglevel', 'error', '-i', baseOf(L)]; pngs.forEach(f => a3.push('-loop', '1', '-t', TOTAL.toFixed(2), '-i', f));
     const outF = path.join(OUT, `trailer-${L}.mp4`);
     if (process.env.PNG_ONLY) continue;   // 只畫字幕圖，不燒（試字型時用）
-    execFileSync('ffmpeg', [...a3, '-filter_complex', g, '-map', '[vo]', '-map', '0:a', '-c:v', 'libx264', '-preset', 'slow', '-crf', '20', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', '-c:a', 'copy', outF]);
+    execFileSync('ffmpeg', [...a3, '-filter_complex', g, '-map', '[vo]', '-map', '0:a', '-c:v', 'libx264', '-preset', 'slow', '-crf', process.env.BURN_CRF || '20', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', '-c:a', 'copy', outF]);   // BURN_CRF（2026-12-14）：Steam 版要 5,000 Kbps 以上，畫面平的那支用 18 留點餘裕
     console.log(path.basename(outF), (fs.statSync(outF).size / 1e6).toFixed(1) + 'MB');
   }
   await browser.close();
