@@ -3702,14 +3702,80 @@ window.XIEYI_SD_BG = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAY
     '水': [212, 228, 240], '淼': [196, 216, 236], '山': [222, 226, 234], '田': [244, 238, 206], '苗': [238, 240, 206], '秀': [238, 240, 206], '稻': [244, 236, 200], '黍': [244, 236, 200],
     '雪': [244, 247, 250], '沼': [230, 232, 210],
   };
+   
+   
+   
+   
+   
+   
+   
+   
+  const LEAF = {
+    '木': { wash: [[228, 242, 206], [247, 224, 176], [246, 206, 174]], red: 0.18, ink: ['#2f4529', '#5c4424', '#34332f'], mini: ['#9cbc72', '#b0814e', '#a39684'] },
+    '柘': { wash: [[228, 242, 206], [247, 224, 176], [246, 206, 174]], red: 0.18, ink: ['#466630', '#604522', '#3e3c36'], mini: ['#9cbc72', '#b0814e', '#a39684'] },
+    '果': { wash: [[228, 242, 206], [247, 224, 176], [246, 206, 174]], red: 0.18, ink: null, mini: null },
+    '林': { wash: [[218, 238, 200], [243, 212, 164], [242, 198, 164]], red: 0.22, ink: ['#233520', '#4e3a20', '#2b2a27'], mini: ['#6f9c5a', '#94693c', '#857a68'] },
+    '森': { wash: [[208, 231, 192], [237, 200, 152], [236, 188, 158]], red: 0.15, ink: ['#1c2a1a', '#41311d', '#232220'], mini: ['#4a7040', '#6e4c2e', '#605648'] },
+  };
+   
+  const LEAF_KEYS = [
+    [0, [0.7, 0, 0, 0.3]],           
+    [1 + 2 / 3, [1, 0, 0, 0]],       
+    [5, [1, 0, 0, 0]],               
+    [6, [0, 1, 0, 0]],               
+    [14, [0, 1, 0, 0]],              
+    [17 + 1 / 3, [0, 0, 1, 0]],      
+    [18, [0, 0, 0, 1]],              
+    [23 + 1 / 3, [0, 0, 0, 1]],      
+    [24, [0.7, 0, 0, 0.3]],
+  ];
+  const LEAF_STEP = 8;    
+  S.LEAF = LEAF; S.LEAF_KEYS = LEAF_KEYS; S.LEAF_STEP = LEAF_STEP;
+  S.leafMix = function (day, step) {    
+    const C = window.CAL; if (!C) return [0, 1, 0, 0];
+    const p = (((C.sunLon(day + 0.5) - 315) % 360) + 360) % 360 / 15;
+    let i = 0; while (i < LEAF_KEYS.length - 2 && p >= LEAF_KEYS[i + 1][0]) i++;
+    const [p0, a] = LEAF_KEYS[i], [p1, b] = LEAF_KEYS[i + 1];
+    let u = Math.max(0, Math.min(1, (p - p0) / (p1 - p0)));
+    if (step) u = Math.round(u * step) / step;
+    return a.map((v, j) => v + (b[j] - v) * u);
+  };
+  const hexRgb = (s) => [1, 3, 5].map(i => parseInt(s.slice(i, i + 2), 16));
+  const rgbHex = (c) => '#' + c.map(v => Math.round(Math.max(0, Math.min(255, v))).toString(16).padStart(2, '0')).join('');
+  const mix4 = (w, cs) => [0, 1, 2].map(j => w[0] * cs[0][j] + w[1] * cs[1][j] + w[2] * cs[2][j] + w[3] * cs[3][j]);
+  const BARE = [255, 255, 255];
+  let leafDay = null, leafTab = null;    
+  function leafToday(day) {
+    if (leafDay === day && leafTab) return leafTab;
+    const w = S.leafMix(day), q = S.leafMix(day, LEAF_STEP), DB = window.G && G.DB, out = { wash: {}, ink: {}, mini: null, q };
+    for (const ch in LEAF) {
+      const L = LEAF[ch], su = WASH[ch] || BARE;
+      out.wash[ch] = [mix4(w, [L.wash[0], su, L.wash[1], BARE]), mix4(w, [L.wash[0], su, L.wash[2], BARE]), L.red];
+      if (L.ink && DB && DB[ch]) out.ink[ch] = rgbHex(mix4(q, [hexRgb(L.ink[0]), hexRgb(DB[ch].ink), hexRgb(L.ink[1]), hexRgb(L.ink[2])]));
+    }
+    leafDay = day; leafTab = out; return out;
+  }
+  S.leafToday = leafToday;
+  S.leafInk = function (R, g) {    
+    if (!S.on || !g || !g.world || (R && R.back)) return null;
+    return leafToday(g.world.dayIdx()).ink;
+  };
+  S.leafMini = function (R, g, MINI) {    
+    if (!S.on || !g || !g.world || (R && R.back)) return null;
+    const t = leafToday(g.world.dayIdx());
+    if (!t.mini) { t.mini = {}; for (const ch in LEAF) { const L = LEAF[ch]; if (L.mini && MINI[ch]) t.mini[ch] = rgbHex(mix4(t.q, [hexRgb(L.mini[0]), hexRgb(MINI[ch]), hexRgb(L.mini[1]), hexRgb(L.mini[2])])); } }
+    return t.mini;
+  };
+
   let wc = null, wx = null, wimg = null;
   S.drawWash = function (R, g, ox, oy, x0, x1, y0, y1) {
     if (!S.on || !S.wash) return;
     const W = x1 - x0 + 1, H = y1 - y0 + 1, T = R.tile, world = g.world; if (W <= 0 || H <= 0) return;
     if (!wc || wc.width !== W || wc.height !== H) { wc = document.createElement('canvas'); wc.width = W; wc.height = H; wx = wc.getContext('2d'); wimg = wx.createImageData(W, H); }
-    const d = wimg.data, DB = window.G && G.DB;
+    const d = wimg.data, DB = window.G && G.DB, LT = R.back || !world.dayIdx ? null : leafToday(world.dayIdx()).wash;    
     for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
       const ch = world.get(x0 + x, y0 + y); let c = WASH[ch];
+      const lf = LT && LT[ch]; if (lf) c = lf[2] && U.rand2(x0 + x, y0 + y, 31) < lf[2] ? lf[1] : lf[0];    
       if (!c && DB && DB[ch] && DB[ch].kind === 'water') c = WASH['水'];
       const i = (y * W + x) * 4, h = ((((x0 + x) * 73856093) ^ ((y0 + y) * 19349663)) >>> 0) % 997 / 997, k = 1 - 0.02 * h;
       if (c) { d[i] = c[0] * k; d[i + 1] = c[1] * k; d[i + 2] = c[2] * k; } else { d[i] = 255; d[i + 1] = 255; d[i + 2] = 255; }
@@ -10843,7 +10909,7 @@ window.STARS = {"n":5142,"base":5044,"data":"SAZoOQszREI1DhxCmB2bRyeunF8peyh5xpC
     '棉': '#e8e2d0', '礫': '#b9b4a8', '磚': '#9a5a40', '甓': '#5b6770', '窯': '#b4452c', '甕': '#7a5a3a', '缸': '#4f7a8a', '墟': '#8a8378', '窗': '#c09a6a', '沼': '#6b6a3c', '棧': '#9a6b45', '床': '#a06a4a', '漁': '#5a86a8', '麻': '#a9b07a', '偶': '#b08a5a', '櫃': '#7a4e2d', '舟': '#7a4e2d',
     '塔': '#2a2724', '寺': '#5a3e2b', '船': '#5a3e2b', '泉': '#4a6f8f', '墓': '#6e6c75', '洞': '#2a2724', '燈': '#e0a020',
     '漠': '#e3cf98', '丘': '#d6bb7a', '池': '#5f9cc0', '棗': '#7d9a55', "": '#a0603a', "": '#d2502a', '岩': '#5d5a62', '燧': '#2a2622', "": '#2b2133', '川': '#5f9cc0', '湖': '#5a92b8', '湯': '#8cc3d0', '窟': '#3a3028',    
-    '苗': '#8fb06a', '秀': '#b5b05a', '稻': '#d9b54a', '黍': '#d9b54a', '稷': '#d9b54a', '麥': '#d9b54a', '菽': '#d9b54a', '穗': '#cdbb88', '籬': '#8a6a45', '扉': '#8a6a45'    
+    '柘': '#8aa86f', '茶': '#6f9a5f', '苗': '#8fb06a', '秀': '#b5b05a', '稻': '#d9b54a', '黍': '#d9b54a', '稷': '#d9b54a', '麥': '#d9b54a', '菽': '#d9b54a', '穗': '#cdbb88', '籬': '#8a6a45', '扉': '#8a6a45'    
   };
 
    
@@ -11569,6 +11635,7 @@ window.STARS = {"n":5142,"base":5044,"data":"SAZoOQszREI1DhxCmB2bRyeunF8peyh5xpC
        
       const wallPos = this.wallPos = new Map(), wallF = g.wallGlow ? g.wallGlow() : (g.isNight() ? 1 : 0);
       this.wallAny = wallF > 0; if (!this.wallAny) this.wallOn = null;    
+      const leafInk = window.XIEYI_STYLE && XIEYI_STYLE.leafInk ? XIEYI_STYLE.leafInk(this, g) : null;    
       for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) {
         const ch = world.get(x, y);
         if (hide && hide.size && hide.has(U.key(x, y))) continue;    
@@ -11610,7 +11677,7 @@ window.STARS = {"n":5142,"base":5044,"data":"SAZoOQszREI1DhxCmB2bRyeunF8peyh5xpC
         if (burning) alpha = 1;
         if (ch === '田') alpha = Math.min(1, alpha * (0.55 + 0.13 * world.fertOf(x, y)));    
         if (act && act.type === 'gather' && act.x === x && act.y === y) { const pr = act.t / act.dur; alpha *= 1 - pr * 0.85; scale *= 1 - pr * 0.35; rot += pr * 0.5; }
-        const color = burning && d.kind !== 'fire' ? G.INK.red : (ch === '灶' && !lit ? G.INK.ash : (ch === '窗' || ch === '門') && world.wallHurt(x, y) ? G.INK.red : d.ink);    
+        const color = burning && d.kind !== 'fire' ? G.INK.red : (ch === '灶' && !lit ? G.INK.ash : (ch === '窗' || ch === '門') && world.wallHurt(x, y) ? G.INK.red : (leafInk && leafInk[ch]) || d.ink);    
         const bf = d.opaque && BLOCK_FILL[ch];
         if (bf) { const bx = ox + x * T, by = oy + y * T; ctx.fillStyle = bf[0]; ctx.strokeStyle = bf[1]; ctx.lineWidth = 1;    
           if (ch === '墟') { this.ruinPath(world, x, y, bx, by, T); ctx.fill(); ctx.stroke(); }    
@@ -12230,12 +12297,12 @@ window.STARS = {"n":5142,"base":5044,"data":"SAZoOQszREI1DhxCmB2bRyeunF8peyh5xpC
     drawMini(g) {
       const m = this.mctx, S = this.mini.width, N = 50, px = S / N, p = g.player;
       m.fillStyle = '#efe5cf'; m.fillRect(0, 0, S, S);
-      const half = N >> 1;
+      const half = N >> 1, LM = (window.XIEYI_STYLE && XIEYI_STYLE.leafMini && XIEYI_STYLE.leafMini(this, g, MINI)) || {};    
       for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
         const x = p.x - half + i, y = p.y - half + j;
         if (!g.world.isSeen(x, y)) continue;                     
         const ch = g.world.get(x, y);
-        m.fillStyle = g.world.isBurning(x, y) ? MINI['火'] : (MINI[ch] || '#999');
+        m.fillStyle = g.world.isBurning(x, y) ? MINI['火'] : (LM[ch] || MINI[ch] || '#999');
         m.fillRect(i * px, j * px, px + 0.5, px + 0.5);
       }
       m.font = Math.ceil(13 * S / Math.max(1, this.mini.clientWidth || S)) + 'px ' + FONT; m.textAlign = 'center'; m.textBaseline = 'middle'; m.fillStyle = '#1c1a17';    
@@ -12297,11 +12364,12 @@ window.STARS = {"n":5142,"base":5044,"data":"SAZoOQszREI1DhxCmB2bRyeunF8peyh5xpC
       const X = (x) => (x - ox) * px, Y = (y) => (y - oy) * px, F = (k, min) => Math.max(min, MIN13, Math.min(MAP_FONT_MAX, Math.round(px * k))) + 'px ' + FONT;    
       this.mapView = { ox, oy, N, px, zoom: zm, fitN };    
        
-      const key = ox + ',' + oy + ',' + N + ',' + S + ',' + w.explored.size + ',' + w.ver + ',' + (window.I18N && window.I18N.hans ? 1 : 0);    
+      const key = ox + ',' + oy + ',' + N + ',' + S + ',' + w.explored.size + ',' + w.ver + ',' + (window.I18N && window.I18N.hans ? 1 : 0) + ',' + w.dayIdx();    
       if (!this.mapBase || this.mapBase.width !== S) { this.mapBase = document.createElement('canvas'); this.mapBase.width = this.mapBase.height = S; this.mapKey = ''; }
       if (this.mapKey !== key || (this.mapAt || 0) + 2000 < performance.now()) {
         this.mapKey = key; this.mapAt = performance.now();
         const b = this.mapBase.getContext('2d'), step = px >= 1 ? 1 : px >= 0.5 ? 2 : px >= 0.25 ? 4 : 8, glyphs = px >= MAP_GLYPH_PX;    
+        const LI = (window.XIEYI_STYLE && XIEYI_STYLE.leafInk && XIEYI_STYLE.leafInk(this, g)) || {}, LM = (window.XIEYI_STYLE && XIEYI_STYLE.leafMini && XIEYI_STYLE.leafMini(this, g, MINI)) || {};    
         b.fillStyle = '#efe5cf'; b.fillRect(0, 0, S, S); b.globalAlpha = 0.9;
         if (glyphs) { b.textAlign = 'center'; b.textBaseline = 'middle'; b.font = Math.round(px * 0.9) + 'px ' + FONT; }
         for (const [k, bits] of w.explored) {
@@ -12311,8 +12379,8 @@ window.STARS = {"n":5142,"base":5044,"data":"SAZoOQszREI1DhxCmB2bRyeunF8peyh5xpC
             const ii = Math.min(CHK - 1, i + (step >> 1)), jj = Math.min(CHK - 1, j + (step >> 1)), n = jj * CHK + ii;
             if (!(bits[n >> 3] & (1 << (n & 7)))) continue;
             const ch = w.get(bx + ii, by + jj);
-            if (glyphs) { const d = DB[ch]; b.fillStyle = 'rgba(' + (d && d.kind === 'water' ? '120,160,190' : '210,196,166') + ',0.35)'; b.fillRect(X(bx + i), Y(by + j), px + 0.4, px + 0.4); b.fillStyle = (d && d.ink) || MINI[ch] || '#999'; b.fillText(L(ch), X(bx + i) + px / 2, Y(by + j) + px / 2); continue; }
-            b.fillStyle = MINI[ch] || '#999';
+            if (glyphs) { const d = DB[ch]; b.fillStyle = 'rgba(' + (d && d.kind === 'water' ? '120,160,190' : '210,196,166') + ',0.35)'; b.fillRect(X(bx + i), Y(by + j), px + 0.4, px + 0.4); b.fillStyle = LI[ch] || (d && d.ink) || MINI[ch] || '#999'; b.fillText(L(ch), X(bx + i) + px / 2, Y(by + j) + px / 2); continue; }
+            b.fillStyle = LM[ch] || MINI[ch] || '#999';
             b.fillRect(X(bx + i), Y(by + j), step * px + 0.4, step * px + 0.4);
           }
         }
@@ -12413,6 +12481,7 @@ window.STARS = {"n":5142,"base":5044,"data":"SAZoOQszREI1DhxCmB2bRyeunF8peyh5xpC
     m.restore(); return { N: N[0], E, S: N[2], W };
   };
 
+  Renderer.MINI = MINI;    
   window.Renderer = Renderer;
 })();
 
@@ -14507,7 +14576,7 @@ window.HELP_GIST = {
   const newGid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
    
    
-  const GAME_VER = 'v0.9.211';    
+  const GAME_VER = 'v0.9.212';    
    
   const SAVE_V = 6, saveV = (s) => s.v === 5 || s.v === 6;
    
