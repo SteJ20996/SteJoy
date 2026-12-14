@@ -255,9 +255,11 @@ export const SHOTS = [
       p.bosses = { '修蛇': { day: 1 }, '封豨': { day: 1 }, '大風': { day: 1 } };
       const z = g.bossZone('共工'); const at = g.nearestTile(z.x + 6, z.y + 4, (x, y) => g.ents.canStand('人', x, y), 20) || [z.x + 6, z.y + 4];
       c.put(at[0], at[1]); p.fx = -1; p.fy = 0;
+      if (g.placeBars) g.placeBars = () => {};   // 2026-12-14：命條留在底下那一塊（遊戲 v0.9.143 起命條蓋到人時會挪到正上方）
       g.startFight('共工', 'none');
       const e = g.bossEnt(); if (e) { Object.assign(e, g.ents.gongFresh('land'), { modeT: 999 }); e.x = e.rx = at[0] - 5; e.y = e.ry = at[1] - 1; g.ents.gongSettle && g.ents.gongSettle(e); }
-      document.getElementById('cine').textContent = 'body > *:not(#world):not(#sky):not(#hud){display:none!important} #hud > *:not(#bossbar){display:none!important}';
+      // 2026-12-14 照新畫風重錄：遊戲 v0.9.143 起命條收進 #hud > #bottom > #bars，原本「#hud 底下只留 #bossbar」整條藏掉了；只留 #bars，離底照舊 168 點（底下留給字幕）
+      document.getElementById('cine').textContent = 'body > *:not(#world):not(#sky):not(#hud){display:none!important} #hud > *:not(#bottom){display:none!important} #bottom > *:not(#bars){display:none!important} #minibars{display:none!important} #bottom{bottom:168px!important}';
     },
   },
 ];
