@@ -2,3 +2,5 @@ node_modules/
 *.log
 .DS_Store
 __pycache__/
+# ffmpeg 分兩趟壓檔時的暫存記錄（tools/site/media.py --fight，壓完自己刪）
+assets/media/_pass*
