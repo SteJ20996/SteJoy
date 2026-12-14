@@ -55,7 +55,7 @@ export const COMMON = ({ tile, lang, bar }) => {
   const st = document.createElement('style'); st.id = 'cine';
   st.textContent = 'body > *:not(#world):not(#sky){display:none!important}';
   document.head.appendChild(st);
-  setInterval(() => { p.hp = p.maxHp || 100; p.san = 100; p.food = 95; p.warm = 95; p.sta = 100; p.insane = false; p.knock = 0; }, 100);
+  setInterval(() => { p.hp = p.maxHp || 100; p.san = 100; p.food = 95; p.warm = 50; p.sta = 100; p.insane = false; p.knock = 0; }, 100);   // 溫（遊戲 v0.9.207 起暖改溫）：50 是舒適，95 已經快熱了
   const DAY = XIEYI.DAY;
   window.__c = {
     DAY,
