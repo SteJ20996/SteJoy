@@ -15,7 +15,7 @@
 <meta property="og:url" content="https://stejoy.com/litouzhibei/play/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#efe5cf">
-<meta name="generator" content="力透紙背 v0.14.2 demo (tools/litou/play.py)">
+<meta name="generator" content="力透紙背 v0.14.6 demo (tools/litou/play.py)">
 <link rel="icon" href="../../favicon.ico" sizes="any">
 <link rel="icon" href="../../assets/img/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../../assets/img/icon-180.png">
@@ -109,11 +109,16 @@ kbd { display: inline-block; min-width: 1.3em; padding: 0 .3em; border: 1px soli
 .toast.dim { color: var(--dim); }
 @keyframes toast { 0% { opacity: 0; transform: translateY(6px); } 10% { opacity: 1; transform: none; } 75% { opacity: 1; } 100% { opacity: 0; } }
 
-#banner { position: absolute; left: 50%; top: 42%; transform: translate(-50%, -50%); text-align: center; pointer-events: none !important; animation: banner 1.6s ease forwards; }
-#banner.up { top: 24%; }   /* 一維：線在畫面中間、教程框在下面，橫幅往上讓 */
-#banner-title { font: 46px/1.2 var(--font); color: var(--ink); letter-spacing: .12em; text-shadow: 0 0 12px rgba(239,229,207,.9); white-space: nowrap; }   /* 擠成一行，長的章名由 showBanner 縮字 */
-#banner-lore { font: 17px/1.6 var(--font); color: var(--ink-2); margin-top: 6px; text-shadow: 0 0 8px rgba(239,229,207,1); text-wrap: balance; }   /* v0.11.12：第四章那句長，分行要勻，不留一兩個字在最後一行 */
-@keyframes banner { 0% { opacity: 0; } 15% { opacity: 1; } 80% { opacity: 1; } 100% { opacity: 0; } }
+/* v0.14.5 開場的橫幅墊一張紙籤（跟其他介面同一套 --slip／--sline／--sring）：v0.13.23 換成深色毛氈以後，零維、一維、三維、四維的橫幅直接浮在氈上，
+   說明那一行（--ink-2）跟氈的對比只有 1.35 : 1。擺在哪由 ui.js 的 placeBanner() 量：頂上那排介面底下、讓開右上那一欄與別的介面、不蓋住人；
+   下面這個位置只在量之前用。標題拆兩行：小字（#banner-kick，--red-2，同說明卡的 .series）是卷與章、轉場的名字，大字是這一關的名字，字跟原本一樣 */
+#banner { position: absolute; left: 50%; top: calc(96px + env(safe-area-inset-top, 0px)); transform: translateX(-50%); width: max-content; max-width: min(640px, calc(100vw - 32px)); box-sizing: border-box; padding: 7px 24px 10px; text-align: center; background: var(--slip); border: 1px solid var(--sline); border-radius: 3px; box-shadow: var(--sring), 0 8px 20px rgba(60,45,20,.16); pointer-events: none !important; opacity: 0; }   /* v0.14.6 淡入淡出改由 ui.js 的 bannerGo() 用 Web Animations 放：開場的 1.6 息，轉場的亮到轉場結束 */
+#banner.placed { transform: none; }
+#banner.settle { visibility: hidden; }   /* 先藏著量，擺定了才出來（ui.js 的 bannerGo） */
+#banner-kick { font: 15px/1.4 var(--font); color: var(--red-2); letter-spacing: .1em; padding-left: .1em; }
+#banner-title { font: 46px/1.2 var(--font); color: var(--ink); letter-spacing: .12em; padding-left: .12em; white-space: nowrap; }   /* 擠成一行，長的由 showBanner 縮字；縮到底還放不下才折（.wrap） */
+#banner-title.wrap { white-space: normal; text-wrap: balance; }
+#banner-lore { font: 17px/1.6 var(--font); color: var(--ink-2); margin-top: 4px; text-wrap: balance; }   /* v0.11.12：第四章那句長，分行要勻，不留一兩個字在最後一行 */
 
 /* 下方：筆跡欄與字帖 */
 #bottom { position: absolute; left: 0; right: 0; bottom: calc(10px + env(safe-area-inset-bottom, 0px)); display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 0 12px; pointer-events: none !important; }
@@ -755,6 +760,30 @@ html:not(.lang-en):not(.lang-ja):not(.lang-vi) .en { display: none; }
 html.lang-en #pause-lang, html.lang-ja #pause-lang, html.lang-vi #pause-lang { display: none; }
 html.lang-en #pro-zh, html.lang-en #coach-zh, html.lang-ja #pro-zh, html.lang-ja #coach-zh, html.lang-vi #pro-zh, html.lang-vi #coach-zh { display: none; }
 html.lang-en #pro-en, html.lang-en #coach-en, html.lang-ja #pro-en, html.lang-ja #coach-en, html.lang-vi #pro-en, html.lang-vi #coach-en { font: 17px/1.55 var(--font); font-style: normal; color: var(--ink); }
+/* v0.14.3 使用者：「要，把外文說明的引號改成窄的」。介面字型思源宋體 TC 把彎引號 ‘ ’ “ ” 畫成一整個漢字寬（1 em；字母 a 才 0.56 em），英文、越南文的 don’t、“Đại” 都空出一大格。
+   這兩組只借本機的拉丁襯線字型畫 U+2018–201F 這八個引號（unicode-range），不帶字型檔、不連網：Windows、Mac、iPhone 有 Georgia、Times New Roman，Android 有 Noto Serif，
+   ChromeOS 有 Tinos，Linux 有 Liberation Serif、DejaVu Serif；一個都沒有就照舊用思源宋體的寬引號。
+   行高寫 normal 的行，Chrome 會把那一行用到的每一套字的上下高都算進去：借來的字要是比思源宋體 TC（上伸 1.15、下伸 0.29 em）高，含引號的那一行就變高。
+   所以上下高固定成 1 與 0.25 em、行距 0（只改排版用的高，字畫在哪裡不變）。日文的思源宋體 JP（0.23–0.46 em）、霞鶩文楷（0.35 em）、畫布上的字本來就窄，中文照全形的慣例，都不動（§2.62） */
+@font-face { font-family: "Zhan Quotes"; font-weight: 400; unicode-range: U+2018-201F; ascent-override: 100%; descent-override: 25%; line-gap-override: 0%;
+  src: local("Georgia"), local("Times New Roman"), local("TimesNewRomanPSMT"), local("Noto Serif"), local("NotoSerif"), local("NotoSerif-Regular"), local("Tinos"), local("Tinos-Regular"),
+       local("Liberation Serif"), local("LiberationSerif"), local("DejaVu Serif"), local("DejaVuSerif"), local("FreeSerif"), local("Times"), local("Times-Roman"); }
+@font-face { font-family: "Zhan Quotes"; font-weight: 700; unicode-range: U+2018-201F; ascent-override: 100%; descent-override: 25%; line-gap-override: 0%;
+  src: local("Georgia Bold"), local("Georgia-Bold"), local("Times New Roman Bold"), local("TimesNewRomanPS-BoldMT"), local("Noto Serif Bold"), local("NotoSerif-Bold"), local("Tinos Bold"), local("Tinos-Bold"),
+       local("Liberation Serif Bold"), local("LiberationSerif-Bold"), local("DejaVu Serif Bold"), local("DejaVuSerif-Bold"), local("FreeSerif Bold"), local("FreeSerifBold"), local("Times Bold"), local("Times-Bold"); }
+/* v0.14.4 使用者：「是的」（問的是英文、越南文的省略號「…」要不要也改成跟句點一樣貼著基線）。霞鶩文楷不管前後是什麼、思源宋體 TC 跟在漢字後面時（例如「乃…」），
+   照中文的慣例把「…」的三個點畫在字高中間（離基線 0.32–0.44 em；句點在 0–0.11 em），英文、越南文的句子裡讀起來像「乃⋯」；思源宋體 TC 跟在字母後面時本來就換成
+   貼著基線、約 0.9 em 寬的西文寫法。跟上面的引號同一招，另一組 "Zhan Ellipsis" 只借本機拉丁襯線字型的 U+2026（同一串 local()、同樣固定上下高；它們的「…」跟句點一樣高、
+   1 em 寬），不管前後是什麼都貼著基線。英文、越南文的 --ui 與 --font（霞鶩文楷：橫幅、提示、按鈕都用它）最前面都放它；霞鶩文楷那一套只換「…」、不換引號（它的引號本來就窄，
+   筆形也跟它的拉丁字母配）。中文、日文的「……」照置中的慣例，不載它；畫布上的字不經過這一套（§2.63） */
+@font-face { font-family: "Zhan Ellipsis"; font-weight: 400; unicode-range: U+2026; ascent-override: 100%; descent-override: 25%; line-gap-override: 0%;
+  src: local("Georgia"), local("Times New Roman"), local("TimesNewRomanPSMT"), local("Noto Serif"), local("NotoSerif"), local("NotoSerif-Regular"), local("Tinos"), local("Tinos-Regular"),
+       local("Liberation Serif"), local("LiberationSerif"), local("DejaVu Serif"), local("DejaVuSerif"), local("FreeSerif"), local("Times"), local("Times-Roman"); }
+@font-face { font-family: "Zhan Ellipsis"; font-weight: 700; unicode-range: U+2026; ascent-override: 100%; descent-override: 25%; line-gap-override: 0%;
+  src: local("Georgia Bold"), local("Georgia-Bold"), local("Times New Roman Bold"), local("TimesNewRomanPS-BoldMT"), local("Noto Serif Bold"), local("NotoSerif-Bold"), local("Tinos Bold"), local("Tinos-Bold"),
+       local("Liberation Serif Bold"), local("LiberationSerif-Bold"), local("DejaVu Serif Bold"), local("DejaVuSerif-Bold"), local("FreeSerif Bold"), local("FreeSerifBold"), local("Times Bold"), local("Times-Bold"); }
+html.lang-en, html.lang-vi { --ui: "Zhan Quotes", "Zhan Ellipsis", "Noto Serif TC", "Noto Serif CJK TC", "PingFang TC", "Microsoft JhengHei", "WenQuanYi Zen Hei", serif;
+  --font: "Zhan Ellipsis", "LXGW WenKai TC", "BiauKai", "DFKai-SB", "標楷體", "Kaiti TC", "Noto Serif TC", "WenQuanYi Zen Hei", serif; }
 /* 日文版：假名用霞鶩文楷（它本來就是從日本的 Klee One 改的，假名齊全），介面字型換日文明朝；英文的那段起始頁說明藏起來 */
 html.lang-ja { --ui: "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", "LXGW WenKai TC", serif; }
 html.lang-ja #start p.en:not(.entitle), html.lang-vi #start p.en:not(.entitle) { display: none; }
@@ -1108,7 +1137,10 @@ html.touch-land #prologue { left: calc(12px + env(safe-area-inset-left, 0px)); }
 /* v0.13.23 平板橫拿（1099 以下、比手機高）：跟窄的電腦視窗一樣釘在下面往上長（bottom: 118px），點與那一格紙露在上面；原本上緣也釘在 --tt，面板從頂撐到底、蓋住序章的點 */
 @media (max-width: 1099px) and (min-height: 561px) { html.touch-land #prologue { top: auto; max-height: calc(100vh - var(--tt, 56px) - 128px - env(safe-area-inset-bottom, 0px)); max-height: calc(100dvh - var(--tt, 56px) - 128px - env(safe-area-inset-bottom, 0px)); } }
 html.touch-land #coach-zh, html.touch-land #pro-zh { font-size: 15px; }
-html.touch-land #banner-title { font-size: 30px; } html.touch-land #banner-lore { font-size: 14px; }
+html.touch-land #banner-title { font-size: 30px; line-height: 1.15; } html.touch-land #banner-lore { font-size: 14px; line-height: 1.45; margin-top: 2px; } html.touch-land #banner-kick { font-size: 13px; letter-spacing: .04em; padding-left: .04em; } html.touch-land #banner { padding: 5px 14px 7px; }
+/* v0.14.6 手機上照原樣擺會蓋到人、壓到介面，就一級一級收（ui.js 的 BAN_TIGHT，先藏著量的時候試，出來以後不再變）：1 大字 30 → 22 點；
+   2 再把說明收到 13 點、行距 1.35。都不小於 13 點；字不換、不刪 */
+html.touch-land #banner.tight1 #banner-title, html.touch-land #banner.tight2 #banner-title { font-size: 22px; } html.touch-land #banner.tight2 #banner-lore { font-size: 13px; line-height: 1.35; }
 html.touch-land #ascend { top: 50%; padding: 10px 20px; } html.touch-land #ascend-title { font-size: 22px; }
 
 html.touch #coach { bottom: auto; }   /* 1099 以下原本把教程框釘在下面（bottom: 118px），觸控時照 top 排 */
@@ -1310,7 +1342,7 @@ html.rot body { position: fixed; top: 0; left: 0; width: var(--rw); height: var(
   </div>
   <div id="bossbar" class="hidden"><b>塗</b><div class="track"><div class="lag" id="boss-lag"></div><div class="fill" id="boss-fill"></div></div></div>
   <div id="toasts"></div>
-  <div id="banner" class="hidden"><div id="banner-title"></div><div id="banner-lore"></div></div>
+  <div id="banner" class="hidden"><div id="banner-kick"></div><div id="banner-title"></div><div id="banner-lore"></div></div>
   <div id="prologue" class="hidden">
     <div class="coach-top"><span id="pro-step" class="dim small"></span><span id="pro-title" class="small"></span><button id="pro-skip" class="ghost small" title="跳過序章，直接進第一章" data-en-title="Skip the prologue and start chapter 1" data-ja-title="序章を飛ばして第一章へ" data-vi-title="Bỏ qua phần mở đầu, vào thẳng chương 1" data-en="Skip prologue" data-ja="序章を飛ばす" data-vi="Bỏ qua mở đầu">跳過序章</button></div>
     <div id="pro-vis"></div>
@@ -1984,7 +2016,7 @@ html.rot body { position: fixed; top: 0; left: 0; width: var(--rw); height: var(
   'use strict';
   const R = {};
 
-  R.VERSION = '0.14.2';
+  R.VERSION = '0.14.6';
   R.TITLE = '力透紙背'; R.TITLE_EN = 'Through the Page';
   R.W = 24; R.H = 14;   // 一張紙：寬 24 格、高 14 格（三維時是紙的寬高，深另算）
 
@@ -6461,6 +6493,7 @@ window.KAI = {"一":{"d":["M500,520C594,510 727,499 861,520C889,523 912,503 895,
     }
     // v0.13.22 角上小圖的框：跟介面的紙籤同一套（紙色底、0.3 的墨線、框外一圈 3 點的絹、往下淡淡的影），style.css 的 --slip／--sline／--silk
     slip(ctx, x, y, w, h) {
+      if (this.slipBox) this.slipBox.push({ l: x - 3, t: y - 3, r: x + w + 3, b: y + h + 3 });
       ctx.save(); ctx.shadowColor = 'rgba(60,45,20,0.12)'; ctx.shadowBlur = 12; ctx.shadowOffsetY = 4;
       ctx.fillStyle = 'rgba(200,205,189,0.55)'; ctx.fillRect(x - 3, y - 3, w + 6, h + 6); ctx.restore();
       ctx.fillStyle = 'rgba(246,239,223,0.93)'; ctx.fillRect(x, y, w, h);
@@ -6589,6 +6622,7 @@ window.KAI = {"一":{"d":["M500,520C594,510 727,499 861,520C889,523 912,503 895,
       const ctx = this.ctx, now = performance.now() / 1000;
       this.you = null;   // 這一幀「人」畫在畫布的哪裡（v0.13.7：引路的指線、小紙籤、教學框避開人；一維的敵另記在 e.scr）
       this.frameN = (this.frameN || 0) + 1; this.cam = null;   // v0.13.10：第幾幀（敵的 e.scrF 對得上才算這一幀畫到）、三四維這一幀的鏡頭（SPACE.draw 填）
+      this.slipBox = [];   // v0.14.5 這一幀畫在畫布上的紙籤（角上的小圖、w 尺）：開場的橫幅擺的時候讓開它們（ui.js 的 placeBanner）
       ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
       this._g = g;   // 這一幀畫的是哪一局（v0.13.23：底、提示要看是幾維）
       this.ground(ctx, g);
@@ -10754,10 +10788,12 @@ Legal Terms
     if (dim === 4) { const l = R.HYPER.levels[page] || R.HYPER.levels[0]; return T('第' + cn(page + 1) + '段 · ' + l.name + ' · ' + l.nat, 'Stretch ' + (page + 1) + ' · ' + l.en + ' · ' + l.natEn, '第' + cn(page + 1) + '段 · ' + l.ja + ' · ' + l.natJa, 'Đoạn ' + (page + 1) + ' · ' + l.vi + ' · ' + l.natVi); }   // v0.10 四維分三段
     return '';
   }
-  function where(loop, dim, page) {
-    const lv = levelName(dim, page);
-    return T('卷' + cn(loop + 1), 'Scroll ' + (loop + 1), '巻' + cn(loop + 1), 'Quyển ' + (loop + 1)) + ' · ' + dimName(dim) + (lv ? ' · ' + lv : '');
+  // v0.14.5 開場的橫幅把這一串拆成兩行：[卷與章, 這一關的名字]；沒有關名的（序章）是 [卷, 章]。接起來跟原本一字不差
+  function whereParts(loop, dim, page) {
+    const lv = levelName(dim, page), sc = T('卷' + cn(loop + 1), 'Scroll ' + (loop + 1), '巻' + cn(loop + 1), 'Quyển ' + (loop + 1));
+    return lv ? [sc + ' · ' + dimName(dim), lv] : [sc, dimName(dim)];
   }
+  function where(loop, dim, page) { return whereParts(loop, dim, page).join(' · '); }
   // 一關的一句話（橫幅）：外語版從規則表拿那一語的句子
   function loreOf(info) {
     if (!EN.on) return info.lore;
@@ -11196,16 +11232,151 @@ Legal Terms
     setTimeout(() => b.classList.remove(cls), 300);
   }
 
-  // 橫幅（章名與一句話）：標題擠成一行，太長就縮字（「超正方體 · 第二胞 · 震 · 雷」原本會折成兩行壓到畫面）；up 是往上挪（一維）
-  function showBanner(title, lore, ms, up) {
-    const b = $('banner'), t = $('banner-title');
-    t.textContent = title; $('banner-lore').textContent = lore; t.style.fontSize = '';
-    b.classList.toggle('up', !!up);
-    b.classList.add('hidden'); void b.offsetWidth; b.classList.remove('hidden');
-    const maxW = Math.min(VW() - 32, 1100);
-    for (let fs = parseFloat(getComputedStyle(t).fontSize); t.scrollWidth > maxW && fs > 22; fs -= 2) t.style.fontSize = fs + 'px';
-    clearTimeout(ui.bannerT); ui.bannerT = setTimeout(() => b.classList.add('hidden'), ms);
+  // 橫幅（章名與一句話）。v0.14.5 墊一張紙籤、標題拆兩行：kick 是小字那一行（卷與章、轉場的名字），title 是這一關的名字。
+  // 標題擠成一行，太長就縮字（「超正方體 · 第二胞 · 震 · 雷」原本會折成兩行壓到畫面）；縮到底還放不下才折成兩行
+  // （v0.14.4 以前只縮不折：手機上英文第四章的標題縮到 24 點還有 1204 點寬，兩頭都跑出畫面）。擺在哪見 placeBanner()
+  // 先藏著量（.settle：看不見、淡入停在頭上），等介面與人停了才出來，淡入淡出與亮多久照舊從出來那一刻算（bannerGo）
+  // sh：轉場的橫幅帶著那一次轉場（game.shift），亮到轉場結束（v0.14.6）；開場的不帶，照舊 1.6 息
+  function showBanner(title, lore, kick, sh) {
+    const b = $('banner'), k = $('banner-kick');
+    k.textContent = kick || ''; k.classList.toggle('hidden', !kick);
+    $('banner-title').textContent = title; $('banner-lore').textContent = lore;
+    for (const a of b.getAnimations()) a.cancel();
+    b.classList.add('hidden'); void b.offsetWidth; b.classList.remove('hidden'); b.classList.add('settle');
+    b.classList.remove('tight1', 'tight2');
+    ui.banFit = ''; ui.banSig = ''; ui.banT0 = performance.now(); ui.banCalm = 0; ui.banShift = sh || null; ui.banTight = 0; ui.banAnim = null; ui.banOut = 0;
+    unplaceBanner(); placeBanner();
   }
+  // v0.14.6 淡入淡出（原本是 CSS 的 1.6 息動畫，轉場要 1.8–7.0 息，大半的轉場裡橫幅早就淡掉了）：淡入 0.24 息、淡出 0.32 息，中間亮著。
+  // 開場的一共 1.6 息，跟原本一樣；轉場的從出來那一刻亮到轉場走完，淡出剛好在轉場的最後 0.32 息。
+  // 轉場照遊戲的時間走（每幀最多算 0.05 息：手機掉幀時轉場比牆上的鐘慢），所以轉場的橫幅每幀照 game.shift.t 對一次（syncBanner）
+  const BAN_IN = 240, BAN_OUT = 320, BAN_PAGE = 1600;
+  function bannerGo() {
+    const b = $('banner'); b.classList.remove('settle');
+    for (const a of b.getAnimations()) a.cancel();
+    const sh = ui.banShift, live = !!sh && game.state === 'shift' && game.shift === sh;
+    const D = live ? Math.max(BAN_IN + BAN_OUT + 160, (sh.T - sh.t) * 1000) : BAN_PAGE;
+    const a = b.animate([{ opacity: 0, easing: 'ease' }, { opacity: 1, offset: BAN_IN / D, easing: 'ease' }, { opacity: 1, offset: 1 - BAN_OUT / D, easing: 'ease' }, { opacity: 0 }], { duration: D, fill: 'forwards' });
+    ui.banAnim = a; ui.banOut = D - BAN_OUT; ui.banFrom = live ? sh.t : 0; if (!live) ui.banShift = null;
+    a.finished.then(() => { if (ui.banAnim === a) b.classList.add('hidden'); }, () => {});   // 淡完就收（換了下一個橫幅的不管）
+    // 藏著量的時候先出來的小紙籤（指著人的擺好就不再動）：被它蓋到的重擺一次，讓開它
+    const bq = bannerBox(); if (bq) for (const d of [...$('slips').children]) { const q = rectOf(d); if (q && q.l < bq.r && q.r > bq.l && q.t < bq.b && q.b > bq.t) placeSlip(d); }
+  }
+  // 轉場的橫幅照轉場走了多久放（遊戲停著、掉幀時跟著慢）；轉場走完了、被加快淡掉（placeBanner）或被停住（冒煙測試量的時候）就不管
+  function syncBanner() {
+    const a = ui.banAnim, sh = ui.banShift;
+    if (!a || !sh || game.state !== 'shift' || game.shift !== sh || a.playState !== 'running' || a.playbackRate !== 1) return;
+    a.currentTime = Math.max(0, (sh.t - ui.banFrom) * 1000);
+  }
+  // v0.14.5 橫幅擺在哪：照紙那一塊（觸控時是搖桿與筆盤中間那一塊）置中，從頂上往下找第一個不壓到介面、也不蓋住人的地方。
+  // 介面（BAN_HUD）是命墨維、筆列、右上那一欄（關名與鈕）、塗的命條、教程框、序章面板、按鍵說明、印、筆跡欄與字帖、觸控的搖桿與筆盤；
+  // 壓到介面最不行，其次是人，再其次是成就卡、看看四周的列、畫布上角的小圖（成就卡疊在橫幅上面、一下就收）；小紙籤與正上方的提示讓開橫幅，不算。
+  // 正中放不下就往旁邊挪（越正中越好、越上面越好）。畫面、語言、介面、人在畫面上的位置變了才重量（hud() 每幀比一次）；出來以後擺好的地方
+  // 還沒壓到介面與人就不動（不追著好位置跳），人走進來、介面長過來才挪開
+  // 右上那一欄分開量狀態框與那排鈕：手機上狀態框排到鈕底下時，整欄的外框把鈕底下、狀態框左邊那一塊空的也框進去，橫幅就上不去了
+  const BAN_HUD = ['bars', 'strokebar', 'status', 'bossbar', 'coach', 'prologue', 'keys', 'seal', 'brush', 'copybook', 'tleft', 'tdash'], BAN_SOFT = ['achpop', 'lookbar'];
+  const banHud = () => BAN_HUD.map(id => rectOf($(id))).concat(rectOf(document.querySelector('#topright .hudbtns'))).filter(Boolean);
+  const BAN_GAP = 11;   // 橫幅外圈 3 點的絹，再空 8 點
+  // 開場頭幾幀介面還在挪（右上的狀態框換字、筆列讓位、三維四維的鏡頭往身後收，人在畫面上要走八十點）：照當下擺，出來以後還得跳一兩下。
+  // 所以先藏著量，介面與人連著 BAN_CALM 幀沒挪（開打的關要等人畫出來）才出來，最多等 BAN_SETTLE 毫秒
+  const BAN_CALM = 3, BAN_SETTLE = 600;
+  function bannerOn() {   // 橫幅亮著（出來了、還沒收、淡出的動畫還沒跑完）
+    const b = $('banner'); if (b.classList.contains('hidden') || b.classList.contains('settle')) return false;
+    const a = b.getAnimations ? b.getAnimations()[0] : null;
+    return !a || a.playState !== 'finished';
+  }
+  function bannerBox() { if (!bannerOn()) return null; const q = bcr($('banner')); return q.width > 0 ? { l: q.left - BAN_GAP, t: q.top - BAN_GAP, r: q.right + BAN_GAP, b: q.bottom + BAN_GAP } : null; }
+  // 寬：電腦最寬 640、觸控 560，都不超過紙那一塊；標題照這個寬縮字（電腦到 28 點、觸控到 20 點），再放不下才折
+  function fitBanner(room) {
+    const b = $('banner'), t = $('banner-title'), maxW = Math.max(160, Math.min(TOUCH.on ? 560 : 640, room.r - room.l));
+    b.style.maxWidth = Math.floor(maxW) + 'px';
+    t.style.fontSize = ''; t.classList.remove('wrap');
+    const cs = getComputedStyle(b), inner = maxW - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) - parseFloat(cs.borderLeftWidth) - parseFloat(cs.borderRightWidth);
+    const floor = TOUCH.on ? 20 : 28;
+    let fs = parseFloat(getComputedStyle(t).fontSize);
+    while (t.scrollWidth > inner + 0.5 && fs > floor) { fs = Math.max(floor, fs - 2); t.style.fontSize = fs + 'px'; }
+    if (t.scrollWidth > inner + 0.5) t.classList.add('wrap');
+  }
+  // v0.14.6 手機上照原樣找不到不壓介面、不蓋人的位置，就一級一級收（style.css 的 .tight1、.tight2）：1 大字 30 → 22 點；2 說明再收到 13 點、行距 1.35。
+  // 只在先藏著量的時候試（出來以後大小不變），每次重量都從原樣試起；收到放得下就停。「放得下」看橫幅本身（不算外圈空的那幾點）：
+  // 不壓到介面，蓋到人的不過人那一格的一成（擦到角不算）。收一級要有用才收：放得下了、少壓了介面、或少蓋人那一格的一半以上；
+  // 不然照大的（收了也還整個蓋著，字白縮：320 點高的手機、英文越南文說明三行的開場是這樣，見規格書 §2.65）
+  const BAN_TIGHT = ['', 'tight1', 'tight2'], BAN_YOU_OK = 0.1;
+  function tightBanner(lv, room) {
+    const b = $('banner'); BAN_TIGHT.forEach((c, i) => { if (c) b.classList.toggle(c, i === lv); });
+    ui.banTight = lv; fitBanner(room);
+  }
+  // 在 room 裡找擺得最好的地方：越上面、越正中越好；壓到介面最不行，其次是人，再其次是 soft（成就卡、看看四周的列、畫布上的紙籤）。
+  // 介面與人連外圈一起算（離它們遠一點）；v0.14.6 另外照橫幅本身蓋到人多少重重地加（外圈蓋滿以後原本就分不出蓋到人多少：
+  // 手機上二維開場寧可整個蓋住人，也要讓開角上小圖伸進紙那一塊的九點），soft 只算橫幅本身（外圈碰到不算）
+  function banSearch(w, h, H, room, hard, you, you0, soft) {   // 回傳擺在哪（x、top），與那裡壓到介面多少（hd）、蓋到人多少（yo），都不算外圈
+    const G = BAN_GAP, cx = (room.l + room.r) / 2;
+    let best = null;
+    for (let dx = 0; dx <= 320; dx += 16) for (const s of dx ? [-1, 1] : [0]) {
+      const x = U.clamp(cx - w / 2 + s * dx, room.l, Math.max(room.l, room.r - w));
+      for (let top = 8; top <= Math.max(8, H - h - 8); top += 4) {
+        const q = { l: x - G, t: top - G, r: x + w + G, b: top + h + G }, q0 = { l: x, t: top, r: x + w, b: top + h };
+        let sc = top * 2 + Math.abs(x + w / 2 - cx) * 6;
+        for (const o of hard) sc += 1000 * overlap(q, o);
+        if (you) sc += 200 * overlap(q, you) + 2000 * overlap(q0, you0);
+        for (const o of soft) sc += 30 * overlap(q0, o);
+        if (!best || sc < best.sc) best = { sc, x, top };
+      }
+    }
+    const q0 = { l: best.x, t: best.top, r: best.x + w, b: best.top + h };
+    best.hd = 0; for (const o of hard) best.hd += overlap(q0, o);
+    best.yo = you0 ? overlap(q0, you0) : 0;
+    return best;
+  }
+  function placeBanner() {
+    const b = $('banner'); if (b.classList.contains('hidden')) return;
+    const W = VW(), H = VH(), cv = bcr($('world')), I = TOUCH.on ? render.inset : null;
+    const room = { l: cv.left + (I ? I.l : 0) + 8, r: cv.left + (I ? render.w - I.r : W) - 8 };
+    const fsig = W + 'x' + H + '|' + EN.lang + '|' + Math.round(room.l) + ',' + Math.round(room.r) + '|' + TOUCH.on + '|' + $('banner-title').textContent;
+    if (ui.banFit !== fsig) { ui.banFit = fsig; fitBanner(room); }
+    const hard = banHud();
+    // 轉場的橫幅不躲人（v0.14.6 亮到轉場結束：轉場裡人跟著動畫走，躲的話橫幅會跟著跳；轉場時也動不了）
+    const y = ui.banShift ? null : render.you;
+    // 人畫出來以前擺的那一次不算數，畫出來再擺一次；人在畫面上挪了也再量一次
+    const tail = '|' + (y ? Math.round((cv.left + y[0]) / 12) + ',' + Math.round((cv.top + y[1]) / 12) : '-') + '|' + hard.map(r => [r.l, r.t, r.r, r.b].map(Math.round).join(',')).join(';');
+    const sig = fsig + '|' + b.offsetWidth + 'x' + b.offsetHeight + tail;
+    const settle = b.classList.contains('settle'), late = settle && performance.now() - ui.banT0 > BAN_SETTLE;
+    if (ui.banSig === sig) {
+      if (settle && (late || (++ui.banCalm >= BAN_CALM && (y || game.state !== 'play')))) bannerGo();
+      return;
+    }
+    ui.banSig = sig; ui.banCalm = 0;
+    const you = y ? { l: cv.left + y[0] - y[2] - 8, t: cv.top + y[1] - y[2] - 8, r: cv.left + y[0] + y[2] + 8, b: cv.top + y[1] + y[2] + 8 } : null, G = BAN_GAP;
+    const you0 = y ? { l: cv.left + y[0] - y[2], t: cv.top + y[1] - y[2], r: cv.left + y[0] + y[2], b: cv.top + y[1] + y[2] } : null;
+    if (!settle && b.classList.contains('placed')) {   // 出來了：還沒壓到介面與人就不挪（藏著量的時候每次都重找）
+      const q0 = bcr(b), q = { l: q0.left - G, t: q0.top - G, r: q0.right + G, b: q0.bottom + G };
+      if (q0.right <= W && q0.left >= 0 && !hard.some(o => overlap(q, o) > 0) && !(you && overlap(q, you) > 0)) return;
+      // 已經在淡出了：不跳到別處，淡快一點收掉。第一陣在開場 1.6 息出來，塗的命條、右上的狀態框這時候才長過來，
+      // 照舊重找的話半透明的橫幅會在淡掉前跳一下（量過四十八種開場有八種，越南文四維第三段從頂上跳到畫面左下）
+      const a = ui.banAnim;
+      if (a && ui.banOut > 0 && a.currentTime >= ui.banOut) { if (a.playbackRate < 4) a.playbackRate = 4; return; }
+    }
+    // 小紙籤、正上方的提示不算：橫幅出來時它們會讓開（小紙籤擺不開就先藏著），算進來的話橫幅會為了讓「這一關的新字」那張一路退到畫面下半
+    // 轉場時畫布上的小圖是轉場的一部分（莫比烏斯環摺成正方體時角上的小環正在淡掉），不讓（v0.14.6）
+    const soft = BAN_SOFT.map(id => rectOf($(id))).filter(Boolean).concat(ui.banShift ? [] : (render.slipBox || []).map(q => ({ l: cv.left + q.l, t: cv.top + q.t, r: cv.left + q.r, b: cv.top + q.b })));
+    const find = () => banSearch(b.offsetWidth, b.offsetHeight, H, room, hard, you, you0, soft);
+    let best;
+    if (settle && TOUCH.on) {   // 手機上先藏著量的時候：從原樣試起，放不下才收（BAN_TIGHT）
+      if (ui.banTight) tightBanner(0, room);
+      const area = you0 ? (you0.r - you0.l) * (you0.b - you0.t) : 0, tol = BAN_YOU_OK * area, fits = (r) => r.hd < 1 && r.yo <= tol;
+      const better = (r, p) => r.hd < p.hd - 0.5 || (r.hd <= p.hd + 0.5 && ((r.yo <= tol && p.yo > tol) || p.yo - r.yo >= 0.5 * area));
+      let pick = { lv: 0, r: find() };
+      for (let lv = 1; lv < BAN_TIGHT.length && !fits(pick.r); lv++) { tightBanner(lv, room); const r = find(); if (better(r, pick.r)) pick = { lv, r }; }
+      if (ui.banTight !== pick.lv) tightBanner(pick.lv, room);
+      best = pick.r;
+      ui.banSig = fsig + '|' + b.offsetWidth + 'x' + b.offsetHeight + tail;   // 收過以後的大小：下一幀量到的就是它，才數得到「沒挪」
+    } else best = find();
+    b.classList.add('placed');
+    b.style.left = Math.round(best.x) + 'px'; b.style.top = Math.round(best.top) + 'px';
+    if (late) bannerGo();
+  }
+  // 新的橫幅（showBanner）從頭量：清掉上一個橫幅擺的位置
+  function unplaceBanner() { const b = $('banner'); b.classList.remove('placed'); b.style.left = ''; b.style.top = ''; }
 
   // ---------- 事件 ----------
   game.on('page', (info) => {
@@ -11213,7 +11384,7 @@ Legal Terms
     show('reward', false);   // 先收三選一：下面那張關卡說明卡一跳就 return，原本收不到，三選一蓋在說明卡上面、按鍵都像沒用（v0.13.5）
     if (start && info.dim >= 1) { const lk = info.loop + '.' + info.dim + '.' + info.page; if (!ui.lessonSeen[lk]) { ui.lessonSeen[lk] = true; ui.lessonDue = true; } }   // v0.13.4 這一關的筆順教程：等說明卡關了再跳
     if (start && !ui.cardSeen['L' + info.dim + '.' + info.page]) { ui.cardSeen['L' + info.dim + '.' + info.page] = true; if (showLevelCard(info.dim, info.page)) { mergeLesson(); return; } }   // 有說明卡的關：字併在卡裡，只停一次（v0.13.7）
-    if (start) showBanner(where(info.loop, info.dim, info.page), loreOf(info), 1700, info.dim === 1);
+    if (start) { const [kick, name] = whereParts(info.loop, info.dim, info.page); showBanner(name, loreOf(info), kick); }
     else if (info.dim !== 2 && info.wave > 0) toast(T('第' + cn(info.wave + 1) + '陣', 'Wave ' + (info.wave + 1), '第' + cn(info.wave + 1) + '陣', 'Đợt ' + (info.wave + 1)), 'dim');
     ui.lastSig = ''; ui.statSig = ''; renderCopybook();
   });
@@ -11268,8 +11439,10 @@ Legal Terms
   game.on('shift', (sh) => {
     show('ascend', false); show('reward', false);   // 選好了就收起三選一，讓人看見轉場（v0.13.5）
     const st = SHIFT_TEXT[sh.kind], e = EN.ja ? 4 : EN.vi ? 6 : EN.on ? 2 : 0;
-    const tx = sh.kind === 'dim' ? [T('升維 · ', 'Ascend · ', '次元を上げる · ', 'Thăng chiều · ') + dimName(sh.to), TOUCH.on && LORE_TOUCH[sh.to] ? T(...LORE_TOUCH[sh.to]) : T(R.DIMS[sh.to].lore, R.DIMS[sh.to].loreEn, R.DIMS[sh.to].loreJa, R.DIMS[sh.to].loreVi)] : [st[e] + (sh.kind === 'cell' || sh.kind === 'tess' ? ' · ' + levelName(3, sh.page) : sh.kind === 'arc' ? ' · ' + levelName(1, sh.page) : sh.kind === 'seg' ? ' · ' + levelName(4, sh.page) : ''), st[e + 1]];
-    showBanner(tx[0], tx[1], Math.max(2400, sh.T * 1000), false);
+    // v0.14.5 小字那一行是「升維」或轉場的名字，大字是要去的那一章、那一關（翻到紙背、莫比烏斯環只有一行）
+    const lv = sh.kind === 'cell' || sh.kind === 'tess' ? levelName(3, sh.page) : sh.kind === 'arc' ? levelName(1, sh.page) : sh.kind === 'seg' ? levelName(4, sh.page) : '';
+    const tx = sh.kind === 'dim' ? [dimName(sh.to), TOUCH.on && LORE_TOUCH[sh.to] ? T(...LORE_TOUCH[sh.to]) : T(R.DIMS[sh.to].lore, R.DIMS[sh.to].loreEn, R.DIMS[sh.to].loreJa, R.DIMS[sh.to].loreVi), T('升維', 'Ascend', '次元を上げる', 'Thăng chiều')] : [lv || st[e], st[e + 1], lv ? st[e] : ''];
+    showBanner(tx[0], tx[1], tx[2], sh);   // v0.14.6 亮到轉場結束（原本是 1.6 息就淡掉，2.4 息或轉場走完才收）
   });
   game.on('page', () => renderKeys(game.dim));   // 換難度（下一關起）在關頭套用：十三筆開不開跟著變
   game.on('diff', () => { renderKeys(game.dim); ui.barSig = ''; });
@@ -12184,7 +12357,12 @@ Legal Terms
     show('bossbar', !!b);
     if (b) { setP($('boss-fill'), b.hp / b.hpMax); $('bossbar').querySelector('b').textContent = T('塗', '塗 tú', '塗（ト）', '塗 (đồ)') + (b.shields && b.shields.length ? T(' · 盾 ', ' · shields ', ' · 盾 ', ' · khiên ') + b.shields.length : ''); }
     const top0 = Math.max(render.oy, (ui.sbBottom || 0) - 2);   // v0.13.8：筆鍵列往下挪、紙沒跟著挪時（三維十三鍵 1280–1359 寬），塗的命條與提示排在筆鍵列底下
-    const bt = Math.round(top0 + 8) + 'px', tt = Math.round(top0 + (b ? 44 : 10)) + 'px';
+    let ttv = Math.round(top0 + (b ? 44 : 10));
+    { const bn = $('banner'); if (!bn.classList.contains('hidden') && (bn.classList.contains('settle') || bannerOn())) { placeBanner(); syncBanner(); } }   // v0.14.5 開場的橫幅：介面挪了才重擺（淡完了、等收的那一段不量）；v0.14.6 轉場的照轉場走了多久放
+    // v0.14.5 正上方的提示碰得到橫幅就排在它底下（提示疊成好幾條時往下長，量現在有多高；左右錯開的不必讓）
+    const bq = bannerBox();
+    if (bq) { const tb = $('toasts'), th = Math.max(34, tb.offsetHeight), tq = tb.children.length ? bcr(tb) : null; if (bq.t < ttv + th && bq.b > ttv && (!tq || (tq.left < bq.r && tq.right > bq.l))) ttv = Math.round(bq.b); }
+    const bt = Math.round(top0 + 8) + 'px', tt = ttv + 'px';
     if ($('bossbar').style.top !== bt) $('bossbar').style.top = bt;
     if ($('toasts').style.top !== tt) $('toasts').style.top = tt;
     if (game.pro && $('prologue').classList.contains('hidden') === false && VW() >= 1100) { const pt = Math.round(render.sy(5.4)) + 'px'; if ($('prologue').style.top !== pt) $('prologue').style.top = pt; }
@@ -12253,7 +12431,7 @@ Legal Terms
   }
   function syncAim() {
     for (const id of ['coach', 'prologue']) avoidYou($(id));
-    for (const d of $('slips').children) if (d._anchor && d._anchor !== 'you') placeSlip(d);
+    for (const d of $('slips').children) if ((d._anchor && d._anchor !== 'you') || d._wait) placeSlip(d);   // 指著人的擺好就不動；在等橫幅淡掉的每幀看一次
     const svg = $('aim'), sp = aimSpec();
     if (!sp) { if (!svg.classList.contains('hidden')) svg.classList.add('hidden'); return; }
     // 目標的框：介面元素照它的外框（I O P 三鍵合起來），畫布上的點照半徑
@@ -12306,8 +12484,27 @@ Legal Terms
     x = U.clamp(x, 8, W - w - 8);
     const sb = $('strokebar');   // v0.13.8：別蓋在筆鍵列上（往下挪了的筆鍵列、觸控的筆盤）：先試它底下，放不下試它上面
     if (game.state !== 'start' && sb.getClientRects().length) { const q = bcr(sb); if (x < q.right && x + w > q.left && y < q.bottom && y + h > q.top) { if (q.bottom + 10 + h <= H - 8) y = q.bottom + 10; else if (q.top - 10 - h >= 8) y = q.top - 10 - h; } }
-    const L = Math.round(x) + 'px', T0 = Math.round(U.clamp(y, 8, H - h - 8)) + 'px';
+    // v0.14.5 讓開開場的橫幅：指著人的先試人底下；其餘先試橫幅右邊（指著右上那排鈕的還在鈕底下）、左邊、底下、上面。
+    // 同一張紙籤記住第一次讓開的那一塊，橫幅收了也不跳回去
+    // 橫幅亮著時跟著它現在的位置讓（它開場頭一秒還會挪：人在畫面上挪了、右上那一欄往下長了），收了以後照最後讓開的那一塊。
+    // 讓到的地方要整張在畫面裡、不碰橫幅、也不壓到介面（手機上讓到橫幅上面，會蓋住右上那排鈕）
+    const cur = bannerBox(), bn = cur || d._ban, hit = (yy, xx) => bn && xx < bn.r && xx + w > bn.l && yy < bn.b && yy + h > bn.t;
+    d._wait = false;
+    if (hit(y, x)) {
+      d._ban = bn;
+      const hud = banHud(), free = ([xx, yy]) => xx >= 8 && xx + w <= W - 8 && yy >= 8 && yy + h <= H - 8 && !hit(yy, xx) && !hud.some(o => xx < o.r + 4 && xx + w > o.l - 4 && yy < o.b + 4 && yy + h > o.t - 4);
+      const spot = [!el ? [x, r.bottom + 14] : null, [bn.r, y], [bn.l - w, y], [x, bn.b], [x, bn.t - h]].find(c => c && free(c));
+      if (spot) [x, y] = spot;
+      else if (cur) d._wait = true;   // 哪裡都放不下（手機）：先藏著，等橫幅淡掉（第一次擺的 slip() 收起來晚一點再出，每幀重擺的先藏）
+    } else if (cur) d._ban = null;
+    const L = Math.round(U.clamp(x, 8, W - w - 8)) + 'px', T0 = Math.round(U.clamp(y, 8, H - h - 8)) + 'px';
     if (d.style.left !== L) d.style.left = L; if (d.style.top !== T0) d.style.top = T0;
+    const vis = d._wait ? 'hidden' : '';
+    if (d.style.visibility !== vis) {
+      d.style.visibility = vis;
+      if (d._wait) { clearTimeout(d._t1); clearTimeout(d._t2); d.classList.remove('out'); }   // 藏著的時候不算時間
+      else if (d.isConnected && d._life) { d.style.animation = 'none'; void d.offsetWidth; d.style.animation = ''; armSlip(d); }   // 出來了：重新滑進來，從頭算多久收
+    }
   }
   // anchor：介面元素、'you'（畫布上的「人」）
   function slip(text, anchor, id) {
@@ -12315,9 +12512,13 @@ Legal Terms
     const old = id && box.querySelector('[data-tip="' + id + '"]'); if (old) old.remove();
     const d = document.createElement('div'); d.className = 'slip'; if (id) d.dataset.tip = id; d.textContent = text; d.toggleAttribute('data-noconv', EN.on);
     box.appendChild(d);
+    d._life = Math.max(4200, 2200 + text.length * (EN.on ? 45 : 110));
     d._anchor = anchor || 'you'; placeSlip(d);
-    const life = Math.max(4200, 2200 + text.length * (EN.on ? 45 : 110));
-    setTimeout(() => d.classList.add('out'), life); setTimeout(() => d.remove(), life + 600);
+    if (!d._wait) armSlip(d);   // v0.14.5 跟開場的橫幅擺不開（手機上哪裡都放不下）：先藏著，橫幅淡掉、出來了才開始算多久收（placeSlip）
+  }
+  function armSlip(d) {
+    clearTimeout(d._t1); clearTimeout(d._t2);
+    d._t1 = setTimeout(() => d.classList.add('out'), d._life); d._t2 = setTimeout(() => d.remove(), d._life + 600);
   }
 
   // ---------- 提示分四種、貼在發生的地方（v0.13.10，提案第 8 項；使用者：「跟著你的建議走」）----------
@@ -12368,8 +12569,8 @@ Legal Terms
       const s = Math.max(13, 0.55 * q[2]), w = s * Math.max(1, String(x.s).length) * 0.6 + 4, cx = cv.left + q[0], cy = cv.top + q[1];
       obs.push({ l: cx - w, t: cy - 0.8 * q[2] - s * 0.7, r: cx + w, b: cy + s * 0.7, k: 2 });
     }
-    for (const id of TAG_HUD) { const b = rectOf($(id)); if (b) { b.k = 4; obs.push(b); } }
-    for (const d of $('slips').children) { const b = rectOf(d); if (b) { b.k = 3; obs.push(b); } }
+    for (const id of TAG_HUD) { if (id === 'banner' && !bannerOn()) continue; const b = rectOf($(id)); if (b) { b.k = 4; obs.push(b); } }   // v0.14.5 橫幅淡掉了就不必讓（v0.14.6 起淡完就收，轉場的也亮到轉場結束；留著保險）
+    for (const d of $('slips').children) { if (d._wait) continue; const b = rectOf(d); if (b) { b.k = 3; obs.push(b); } }
     return obs;
   }
   function tagSpot(t, A, side, obs) {
@@ -12837,7 +13038,7 @@ Legal Terms
   if (params.get('autostart') === '1') begin(false, { prologue: params.get('pro') === '1', tutorial: params.get('tut') === '1' });
   requestAnimationFrame(frame);
 
-  window.ZHAN = { game, render, R, ui: { openPanel, closePanel, nextStroke, sayCtx, setPause, pausePage, openCard, openSaves, goHome, begin, drill3, drill4, renderBook, toast, cn, where, strokeSvg, levelName, gridChar, renderPractice, openPractice, replayTeach, newChars, tip, slip, aimSpec, tagToast, tagClear, state: ui }, TUTOR_N: TUTOR.STEPS.length };
+  window.ZHAN = { game, render, R, ui: { openPanel, closePanel, nextStroke, sayCtx, setPause, pausePage, openCard, openSaves, goHome, begin, drill3, drill4, renderBook, toast, cn, where, strokeSvg, levelName, gridChar, renderPractice, openPractice, replayTeach, newChars, tip, slip, aimSpec, tagToast, tagClear, showDimCard, state: ui }, TUTOR_N: TUTOR.STEPS.length };
 })();
 
 </script>
