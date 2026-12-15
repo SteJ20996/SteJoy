@@ -29,6 +29,9 @@ GUARD = ('<script data-guard="url">/* 網址守門（tools/site/harden.py）：�
 SCRIPT_RE = re.compile(r'<script\b([^>]*)>(.*?)</script\s*>', re.S | re.I)
 JS_TYPES = {'', 'text/javascript', 'application/javascript', 'module'}   # 其他 type（application/json 這類資料）不執行，CSP 不管
 GF_RE = re.compile(r'<link\b[^>]*href="https://fonts\.googleapis\.com/', re.I)
+# Cloudflare 的網站分析（Web Analytics）：Cloudflare 在邊緣替每一頁自動插一段外部腳本 beacon.min.js，回傳到 cloudflareinsights.com。
+# 本機的 http.server 沒有這一段；2026-12-15 第一次上線時線上的檢查抓到它被 CSP 擋下（頁面報錯、統計停了），當天補上這兩個網域
+CF_BEACON, CF_RUM = 'https://static.cloudflareinsights.com', 'https://cloudflareinsights.com'
 
 
 def pages():
@@ -56,12 +59,12 @@ def policy(doc, hashes):
     join = lambda *xs: ' '.join(x for x in xs if x)
     return '; '.join([
         "default-src 'self'",
-        'script-src ' + join("'self'", *("'%s'" % h for h in hashes)),
+        'script-src ' + join("'self'", CF_BEACON, *("'%s'" % h for h in hashes)),
         'style-src ' + join("'self'", "'unsafe-inline'", 'https://fonts.googleapis.com' if gf else ''),
         'font-src ' + join("'self'", 'data:', 'https://fonts.gstatic.com' if gf else ''),
         "img-src 'self' data: blob:",
         "media-src 'self' data: blob:",
-        "connect-src 'self'",
+        "connect-src 'self' " + CF_RUM,
         "object-src 'none'",
         "base-uri 'none'",
         "form-action 'self'",
