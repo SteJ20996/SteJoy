@@ -73,7 +73,7 @@ TEXT = {
         },
         'facts': ['單人、離線', '鍵盤與滑鼠；也能用手柄', '介面：繁體中文（預設）、簡體中文、英文、日文', '四種難度：逍遙、初履、人間、宗師'],
         'ch2': {   # 第二章的預告（2026-12-15 使用者：「SteJoy 介紹頁要放預告」）：照遊戲裡的不劇透規矩——圖只露紙背的黑、燈帽的光與墨痕，字不寫人名，不提土正、土伯、翻紙與結局
-            'h': '第二章 · 紙背', 'tag': 'DLC · 敬請期待', 'get': '在 Steam 取得第二章',
+            'h': '第二章 · 紙背', 'nav': '第二章', 'tag': 'DLC · 敬請期待', 'get': '在 Steam 取得第二章',   # nav：頂欄的連結（2026-12-15 使用者：「還是加上最好」）
             'p': ['打完共工，你身上多了一截地維；另一截垂在天柱下的地縫裡，往紙的背面去。',
                   '紙背跟地上同一個鐘，卻終日是黑的，看得見的只有頭上燈帽照著的一圈。低頭看紙，地上的墨痕透了過來；地上點亮過的若木，根在底下彼此相通。'],
             'cap': '遊戲畫面：剛下到紙背，地縫透下光來。', 'alt': '紙背：黑紙上一道透光的地縫，「人」頭上點著燈帽。',
@@ -123,7 +123,7 @@ TEXT = {
         },
         'facts': ['单人、离线', '键盘与鼠标；也能用手柄', '界面：繁体中文（默认）、简体中文、英文、日文', '四种难度：逍遥、初履、人间、宗师'],
         'ch2': {
-            'h': '第二章 · 纸背', 'tag': 'DLC · 敬请期待', 'get': '在 Steam 取得第二章',
+            'h': '第二章 · 纸背', 'nav': '第二章', 'tag': 'DLC · 敬请期待', 'get': '在 Steam 取得第二章',
             'p': ['打完共工，你身上多了一截地维；另一截垂在天柱下的地缝里，往纸的背面去。',
                   '纸背跟地上同一个钟，却终日是黑的，看得见的只有头上灯帽照着的一圈。低头看纸，地上的墨痕透了过来；地上点亮过的若木，根在底下彼此相通。'],
             'cap': '游戏画面：刚下到纸背，地缝透下光来。', 'alt': '纸背：黑纸上一道透光的地缝，“人”头上点着灯帽。',
@@ -174,7 +174,7 @@ TEXT = {
         },
         'facts': ['Single-player, offline', 'Keyboard and mouse; gamepads work too', 'Text: English, Japanese, Traditional Chinese and Simplified Chinese', 'Four difficulties'],
         'ch2': {
-            'h': 'Chapter Two · The Back of the Paper', 'tag': 'DLC · Coming soon', 'get': 'Get Chapter Two on Steam',
+            'h': 'Chapter Two · The Back of the Paper', 'nav': 'Chapter Two', 'tag': 'DLC · Coming soon', 'get': 'Get Chapter Two on Steam',
             'p': ['Defeat Gonggong and you carry off one length of the cord of the earth; the other length hangs down the rift beneath the pillar of heaven, into the back of the paper.',
                   'The back keeps the same clock as the surface, yet it is dark all day: all you can see is the ring of light from the lamp hat on your head. Look down at the paper and the ink from above shows through; the Ruomu trees you lit above are joined by their roots below.'],
             'cap': 'In the game: just down on the back of the paper, with light falling through the rift.', 'alt': 'The back of the paper: a glowing rift across black paper, and 人 wearing a lit lamp hat.',
@@ -226,7 +226,7 @@ TEXT = {
         },
         'facts': ['シングルプレイ・オフライン', 'キーボードとマウス（ゲームパッドも使える）', '表示言語：日本語・英語・繁体字中国語・簡体字中国語', '難易度は四段階（逍遙・初履・人間・宗師）'],
         'ch2': {
-            'h': '第二章・紙背', 'tag': 'DLC・乞うご期待', 'get': 'Steam で第二章を入手',
+            'h': '第二章・紙背', 'nav': '第二章', 'tag': 'DLC・乞うご期待', 'get': 'Steam で第二章を入手',
             'p': ['共工を倒すと、地維の片方が手に入る。もう片方は天柱の下の裂け目に垂れて、紙の裏へと続いている。',
                   '紙の裏は表と同じ時計で動くが、一日じゅう暗く、見えるのは頭の上の灯の帽子が照らす輪の中だけ。紙を見下ろせば表の墨の跡が透けて見え、表でともした若木は、根の下でつながっている。'],
             'cap': 'ゲーム画面：紙の裏に下りたところ。裂け目から光が差している。', 'alt': '紙の裏：黒い紙に光る裂け目と、灯の帽子をともした「人」。',
@@ -282,7 +282,7 @@ TEXT = {
         },
         'facts': ['Chơi đơn, ngoại tuyến', 'Bàn phím và chuột; dùng được cả tay cầm', 'Ngôn ngữ: tiếng Anh, tiếng Nhật, tiếng Trung phồn thể và giản thể', 'Bốn độ khó: Tiêu Dao (逍遙), Sơ Lý (初履), Nhân Gian (人間), Tông Sư (宗師)'],
         'ch2': {
-            'h': 'Chương hai · Mặt sau trang giấy', 'tag': 'DLC · Hãy đón chờ', 'get': 'Nhận chương hai trên Steam',
+            'h': 'Chương hai · Mặt sau trang giấy', 'nav': 'Chương hai', 'tag': 'DLC · Hãy đón chờ', 'get': 'Nhận chương hai trên Steam',
             'p': ['Hạ gục Cộng Công, bạn có được một đoạn giềng đất; đoạn kia buông xuống khe nứt dưới chân cột trời, dẫn sang mặt sau trang giấy.',
                   'Mặt sau chạy chung một đồng hồ với mặt trên, nhưng tối suốt ngày đêm: thứ duy nhất bạn thấy được là vòng sáng từ chiếc mũ đèn trên đầu. Cúi nhìn trang giấy, vết mực từ mặt trên thấm qua; những cây Nhược Mộc bạn đã thắp sáng ở trên nối liền với nhau bằng rễ ở bên dưới.'],
             'cap': 'Hình ảnh trong trò chơi: vừa xuống tới mặt sau trang giấy, ánh sáng lọt qua khe nứt.', 'alt': 'Mặt sau trang giấy: một khe nứt sáng trên nền giấy đen, và chữ 人 đội chiếc mũ đèn đang sáng.',
@@ -419,7 +419,8 @@ def page(code):
     a = up + 'assets/'
     alts = '\n'.join(f'<link rel="alternate" hreflang="{c}" href="{SITE}{LANGS[c]["dir"]}{INK}">' for c in LANGS) + f'\n<link rel="alternate" hreflang="x-default" href="{SITE}{INK}">'
     langnav = ''.join(f'<a href="{up}{LANGS[c]["dir"]}{INK}" lang="{c}"{" aria-current=\"page\"" if c == code else ""}>{LANGS[c]["short"]}</a>' for c in LANGS)
-    navs = list(zip(['trailer', 'story', 'demo', 'features', 'contact'], T['nav'])); navs.insert(3, ('art', T['nav_art']))   # 畫（2026-11-26）排在試玩場景後面、完整版前面（使用者 2026-11-26 定：先看實機畫面）
+    navs = list(zip(['trailer', 'story', 'demo', 'features', 'contact'], T['nav'])); navs.insert(3, ('art', T['nav_art'])); navs.insert(len(navs) - 1, ('ch2', T['ch2']['nav']))   # 畫（2026-11-26）排在試玩場景後面、完整版前面（使用者 2026-11-26 定：先看實機畫面）
+    # 第二章的預告（2026-12-15 使用者：「還是加上最好」）：頂欄多一項，排在聯絡前面；放不下一行時照舊整排收起（site.js 量）
     nav = ''.join(f'<a href="#{h}">{esc(n)}</a>' for h, n in navs)
     cta = f'<a class="btn primary" href="{STEAM_URL}">{esc(T["wish"])}</a>' if STEAM_URL else f'<span class="badge">{esc(T["soon"])}</span>'
     play = f'{up}mohuacangsheng/play/?lang={code}'   # 網頁版試玩（tools/site/play.mjs 產生）；?lang= 讓第一次開就是這一頁的語言
