@@ -612,3 +612,8 @@ groups = [('', LANGS), (INK, LANGS), (litou.SLUG, LANGS)]
 (ROOT / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + ''.join(
     f'  <url><loc>{SITE}{L["dir"]}{g}</loc>' + ''.join(f'<xhtml:link rel="alternate" hreflang="{c}" href="{SITE}{LL[c]["dir"]}{g}"/>' for c in LL) + '</url>\n' for g, LL in groups for L in LL.values()) + '</urlset>\n', encoding='utf-8')
 (ROOT / 'robots.txt').write_text(f'User-agent: *\nAllow: /\nSitemap: {SITE}sitemap.xml\n', encoding='utf-8')
+
+# 安全加固（2026-12-15）：全站每一頁的 CSP、兩個試玩頁的網址守門（tools/site/harden.py，README「安全」）
+import harden
+for p in harden.pages():
+    harden.harden(p)
