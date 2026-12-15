@@ -182,3 +182,4 @@ Cloudflare Pages 一個檔最多 25 MiB，這裡最大的是「戰」的 `traile
 - Steam 商店頁還沒開：頁上寫「即將登上 Steam」。有了網址，填進 `tools/site/build-site.py` 的 `STEAM_URL` 再重新產生，就會換成「加入願望清單」的按鈕。
 - 第二章（DLC）的商店頁還沒開：預告那一段寫「DLC · 敬請期待」。有了網址，填進 `CH2_URL` 再重新產生，換成「在 Steam 取得第二章」的按鈕。
 - 配樂是合成的暫用版。
+- **Cloudflare 後台的「Always Use HTTPS」還沒開**（SSL/TLS → Edge Certificates）：`http://stejoy.com/` 照舊用明碼回內容，沒轉到 https（見上面「安全」）。庫裡改不到；2026-12-15 使用者說之後自己到後台開。開了以後 `curl -sI http://stejoy.com/` 應該回 301、`Location: https://stejoy.com/`，再對線上跑一次 `check-sec.cjs`。
