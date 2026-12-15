@@ -150,7 +150,7 @@ TEXT = {
         'story_h': 'Story',
         'story': [
             'In Chinese, 島 (island) is written as a bird, 鳥, perched on a mountain, 山. A sheet of paper falls on the sea, and the characters written on it come alive. You are one of them: 人, a person, empty-handed. Every tile on the paper is a character. 木 is a tree, 山 is a mountain, 水 is water, 虎 is a tiger. The characters you take become materials; the characters you set down become your home. On the island stands a ruined village. Its stone reads: "No one lives here. The people are all in the dictionary."',
-            'The paper is tilting. Gonggong, in his fury, rammed Mount Buzhou, as the Huainanzi tells it, and the pillar of heaven broke. The corners curled up and let loose the giant serpent Xiushe, the great boar Fengxi and the Great Wind. The Azure Dragon, White Tiger, Vermilion Bird and Black Tortoise are the paperweights holding the four corners. Survive one night, then the next; when your courage is enough, build a boat and leave.',
+            'The paper is tilting. Gonggong, in his fury, rammed Buzhou Mountain, as the Huainanzi tells it, and the pillar of heaven broke. The corners curled up and let loose the giant serpent Xiushe, the great boar Fengxi and the Great Wind. The Azure Dragon, White Tiger, Vermilion Bird and Black Tortoise are the paperweights holding the four corners. Survive one night, then the next; when your courage is enough, build a boat and leave.',
         ],
         'scenes_h': 'Scenes from the demo',
         'scenes_intro': 'The demo runs on the home island and one nearby isle until the dawn after the first night the spirits walk (night 18, 15, 12 or 9, by difficulty). Every clip below is in it.',
@@ -169,7 +169,7 @@ TEXT = {
             'thunder': ('Live by the solar terms', 'A 360-day year follows the 24 solar terms and 72 pentads. Rain, snow, thunderstorms, gales and hail; deserts and volcanoes get only dry thunder.'),
             'crops': ('Five grains, stroke by stroke', 'Grow rice, broomcorn millet, foxtail millet, wheat and soybeans. Guard them from sparrows, mice and locusts, and cook them for meal bonuses.'),
             'sail': ('Cross the sea', 'With enough courage, build a sailboat or an ark. The paper holds continents, archipelagos, deserts, volcanoes and snowfields, and the 蜃 haunts the sea.'),
-            'gong': ('Climb Mount Buzhou', 'Defeat Xiushe, Fengxi and the Great Wind, take scrolls from the Black Tortoise, then climb Mount Buzhou to find Gonggong.'),
+            'gong': ('Climb Buzhou Mountain', 'Defeat Xiushe, Fengxi and the Great Wind, take scrolls from the Black Tortoise, then climb Buzhou Mountain to find Gonggong.'),
             'zimin': ('Character-folk and waygates', 'After 字, more character-folk walk out of the dictionary: 守 beats a clapper when spirits draw near the village; 信 brings back news from afar every three days; roasting, felling and mending in the village write 炙, 析 and 初. Two more villages lie overseas. Every land region has a waygate: light it once, and you can travel there from the big map.'),
         },
         'facts': ['Single-player, offline', 'Keyboard and mouse; gamepads work too', 'Text: English, Japanese, Traditional Chinese and Simplified Chinese', 'Four difficulties'],
@@ -348,7 +348,7 @@ ART_TEXT = {
             'tiger': ('The White Tiger', 'Holding down the paper’s western corner, crouched on the clifftop.'),
             'dragon': ('The Azure Dragon', 'Holding down the eastern corner, hidden beneath the waves.'),
             'sail': ('Crossing the sea', 'Light falls on the water; a lone sail heads for the open sea.'),
-            'gong': ('Gonggong', 'Red-haired Gonggong hauls himself up Mount Buzhou.'),
+            'gong': ('Gonggong', 'Red-haired Gonggong hauls himself up Buzhou Mountain.'),
         },
     },
     'ja': {
