@@ -13,6 +13,7 @@ INK = 'mohuacangsheng/'   # 《墨畫蒼生》的介紹頁搬到這裡（首頁�
 ROOT = Path(__file__).resolve().parents[2]
 SITE = 'https://stejoy.com/'
 STEAM_URL = None   # 有了商店頁就填網址，頁上的「即將登上 Steam」會換成「加入願望清單」
+CH2_URL = None   # 第二章（DLC）的商店頁（2026-12-15 加第二章的預告）；有了就填網址，預告那一段的「DLC · 敬請期待」換成「在 Steam 取得第二章」
 MAIL = 'hello@stejoy.com'
 AUTHOR = 'Stephen Jia'   # 作者（使用者定：名字用 Stephen Jia；三種語言都寫這個名字，寫在頁尾）
 AUTHOR_URL = 'https://stephenjia.com/'   # 作者的個人主頁（使用者給的）
@@ -71,6 +72,12 @@ TEXT = {
             'zimin': ('字民與遁門', '字之後，還有更多字民走出字典：魄走近村子，守先敲梆子；信每三天捎回一則遠方的傳聞；在村裡烤肉、砍樹、修補衣甲，會寫出炙、析、初。海外另有兩座村。陸上每個地域有一棵遁門，點亮了，就能從大地圖上遁過去。'),   # 2026-12-12 加（使用者「跟著你的建議走」）：試玩只有本島與字，這幾樣是完整版的
         },
         'facts': ['單人、離線', '鍵盤與滑鼠；也能用手柄', '介面：繁體中文（預設）、簡體中文、英文、日文', '四種難度：逍遙、初履、人間、宗師'],
+        'ch2': {   # 第二章的預告（2026-12-15 使用者：「SteJoy 介紹頁要放預告」）：照遊戲裡的不劇透規矩——圖只露紙背的黑、燈帽的光與墨痕，字不寫人名，不提土正、土伯、翻紙與結局
+            'h': '第二章 · 紙背', 'tag': 'DLC · 敬請期待', 'get': '在 Steam 取得第二章',
+            'p': ['打完共工，你身上多了一截地維；另一截垂在天柱下的地縫裡，往紙的背面去。',
+                  '紙背跟地上同一個鐘，卻終日是黑的，看得見的只有頭上燈帽照著的一圈。低頭看紙，地上的墨痕透了過來；地上點亮過的若木，根在底下彼此相通。'],
+            'cap': '遊戲畫面：剛下到紙背，地縫透下光來。', 'alt': '紙背：黑紙上一道透光的地縫，「人」頭上點著燈帽。',
+        },
         'contact_h': '聯絡',
         'contact': '《墨畫蒼生》是長風「寫意」系列的第一部。想說什麼，寫信給我們：',
         'next': ('「寫意」系列第二部《力透紙背》', '敬請期待'),   # 首頁「聯絡」底下連到第二部的介紹頁（原本的第二部《人間塵世》暫停開發，使用者改定）
@@ -115,6 +122,12 @@ TEXT = {
             'zimin': ('字民与遁门', '字之后，还有更多字民走出字典：魄走近村子，守先敲梆子；信每三天捎回一则远方的传闻；在村里烤肉、砍树、修补衣甲，会写出炙、析、初。海外另有两座村。陆上每个地域有一棵遁门，点亮了，就能从大地图上遁过去。'),
         },
         'facts': ['单人、离线', '键盘与鼠标；也能用手柄', '界面：繁体中文（默认）、简体中文、英文、日文', '四种难度：逍遥、初履、人间、宗师'],
+        'ch2': {
+            'h': '第二章 · 纸背', 'tag': 'DLC · 敬请期待', 'get': '在 Steam 取得第二章',
+            'p': ['打完共工，你身上多了一截地维；另一截垂在天柱下的地缝里，往纸的背面去。',
+                  '纸背跟地上同一个钟，却终日是黑的，看得见的只有头上灯帽照着的一圈。低头看纸，地上的墨痕透了过来；地上点亮过的若木，根在底下彼此相通。'],
+            'cap': '游戏画面：刚下到纸背，地缝透下光来。', 'alt': '纸背：黑纸上一道透光的地缝，“人”头上点着灯帽。',
+        },
         'contact_h': '联系',
         'contact': '《墨画苍生》是长风“写意”系列的第一部。想说什么，写信给我们：',
         'next': ('“写意”系列第二部《力透纸背》', '敬请期待'),
@@ -160,6 +173,12 @@ TEXT = {
             'zimin': ('Character-folk and waygates', 'After 字, more character-folk walk out of the dictionary: 守 beats a clapper when spirits draw near the village; 信 brings back news from afar every three days; roasting, felling and mending in the village write 炙, 析 and 初. Two more villages lie overseas. Every land region has a waygate: light it once, and you can travel there from the big map.'),
         },
         'facts': ['Single-player, offline', 'Keyboard and mouse; gamepads work too', 'Text: English, Japanese, Traditional Chinese and Simplified Chinese', 'Four difficulties'],
+        'ch2': {
+            'h': 'Chapter Two · The Back of the Paper', 'tag': 'DLC · Coming soon', 'get': 'Get Chapter Two on Steam',
+            'p': ['Defeat Gonggong and you carry off one length of the cord of the earth; the other length hangs down the rift beneath the pillar of heaven, into the back of the paper.',
+                  'The back keeps the same clock as the surface, yet it is dark all day: all you can see is the ring of light from the lamp hat on your head. Look down at the paper and the ink from above shows through; the Ruomu trees you lit above are joined by their roots below.'],
+            'cap': 'In the game: just down on the back of the paper, with light falling through the rift.', 'alt': 'The back of the paper: a glowing rift across black paper, and 人 wearing a lit lamp hat.',
+        },
         'contact_h': 'Contact',
         'contact': 'InkWild is the first game in SteJoy\'s 寫意 (Xieyi) series. Write to us:',
         'next': ('Part 2 of the Xieyi series: Through the Page', 'coming soon'),
@@ -206,6 +225,12 @@ TEXT = {
             'zimin': ('字民と遁門', '字のあとにも、字民が字典から歩み出る。魄が村に近づけば守が拍子木を打ち、信は三日ごとに遠くの知らせを持ち帰る。村で肉を焼き、木を切り倒し、衣甲を繕えば、炙・析・初が書ける。海の向こうにも村が二つある。陸の地域ごとに遁門が一本あり、灯せば大地図から遁で行ける。'),
         },
         'facts': ['シングルプレイ・オフライン', 'キーボードとマウス（ゲームパッドも使える）', '表示言語：日本語・英語・繁体字中国語・簡体字中国語', '難易度は四段階（逍遙・初履・人間・宗師）'],
+        'ch2': {
+            'h': '第二章・紙背', 'tag': 'DLC・乞うご期待', 'get': 'Steam で第二章を入手',
+            'p': ['共工を倒すと、地維の片方が手に入る。もう片方は天柱の下の裂け目に垂れて、紙の裏へと続いている。',
+                  '紙の裏は表と同じ時計で動くが、一日じゅう暗く、見えるのは頭の上の灯の帽子が照らす輪の中だけ。紙を見下ろせば表の墨の跡が透けて見え、表でともした若木は、根の下でつながっている。'],
+            'cap': 'ゲーム画面：紙の裏に下りたところ。裂け目から光が差している。', 'alt': '紙の裏：黒い紙に光る裂け目と、灯の帽子をともした「人」。',
+        },
         'contact_h': 'お問い合わせ',
         'contact': '『墨畫蒼生』は長風の「写意」シリーズ第一部です。ご意見・ご感想はメールでどうぞ：',
         'next': ('「写意」シリーズ第二部『力透紙背』', '乞うご期待'),   # 「第○部」照《力透紙背》日文版標題畫面的寫法
@@ -256,6 +281,12 @@ TEXT = {
             'zimin': ('Cư dân chữ và Độn môn', 'Sau chữ 字, còn nhiều cư dân chữ khác bước ra khỏi tự điển: phách đến gần làng thì 守 (thủ) gõ mõ báo động; 信 (tín) cứ ba ngày lại mang về tin tức từ phương xa; nướng thịt, đốn cây, vá áo giáp trong làng sẽ viết nên 炙 (chích), 析 (tích) và 初 (sơ). Bên kia biển còn hai ngôi làng nữa. Mỗi vùng đất có một cây Độn môn (遁門): thắp sáng một lần, rồi bạn có thể mở bản đồ lớn mà dịch chuyển tới đó.'),
         },
         'facts': ['Chơi đơn, ngoại tuyến', 'Bàn phím và chuột; dùng được cả tay cầm', 'Ngôn ngữ: tiếng Anh, tiếng Nhật, tiếng Trung phồn thể và giản thể', 'Bốn độ khó: Tiêu Dao (逍遙), Sơ Lý (初履), Nhân Gian (人間), Tông Sư (宗師)'],
+        'ch2': {
+            'h': 'Chương hai · Mặt sau trang giấy', 'tag': 'DLC · Hãy đón chờ', 'get': 'Nhận chương hai trên Steam',
+            'p': ['Hạ gục Cộng Công, bạn có được một đoạn giềng đất; đoạn kia buông xuống khe nứt dưới chân cột trời, dẫn sang mặt sau trang giấy.',
+                  'Mặt sau chạy chung một đồng hồ với mặt trên, nhưng tối suốt ngày đêm: thứ duy nhất bạn thấy được là vòng sáng từ chiếc mũ đèn trên đầu. Cúi nhìn trang giấy, vết mực từ mặt trên thấm qua; những cây Nhược Mộc bạn đã thắp sáng ở trên nối liền với nhau bằng rễ ở bên dưới.'],
+            'cap': 'Hình ảnh trong trò chơi: vừa xuống tới mặt sau trang giấy, ánh sáng lọt qua khe nứt.', 'alt': 'Mặt sau trang giấy: một khe nứt sáng trên nền giấy đen, và chữ 人 đội chiếc mũ đèn đang sáng.',
+        },
         'contact_h': 'Liên hệ',
         'contact': 'InkWild (Mặc Họa Thương Sinh) là trò chơi đầu tiên trong loạt «Tả ý» (寫意) của SteJoy. Có điều gì muốn nói, hãy viết thư cho chúng tôi:',
         'next': ('Phần 2 của loạt «Tả ý»: Lực Thấu Chỉ Bối (力透紙背)', 'Hãy đón chờ'),
@@ -365,7 +396,8 @@ for _c, _t in TEXT.items():
 VI_NAMES = ['Mặc Họa Thương Sinh', 'Lực Thấu Chỉ Bối', 'Cộng Công', 'Bất Chu', 'Tu Xà', 'Phong Hy', 'Đại Phong', 'Thanh Long', 'Bạch Hổ', 'Chu Tước',
             'Huyền Vũ', 'Hoài Nam Tử', 'Sơn Hải Kinh', 'Thuyết văn giải tự', 'Tiêu Dao', 'Sơ Lý', 'Nhân Gian', 'Tông Sư', 'Tuế Tinh', 'Huỳnh Hoặc',
             'Thái Bạch', 'Cô Phàm', 'Phương Chu', 'Lý Bạch', 'Hành lộ nan', 'Trường Phong', 'Vương Hy Chi', 'Vệ phu nhân', 'Bút trận đồ', 'Tả ý',
-            'Lô hỏa thuần thanh', 'Nhập mộc tam phân', 'Thông thấu', 'Nhập môn', 'Cửu cửu quy nhất', 'Tiên thiên bát quái', 'Văn Miếu', 'Hùng Vương', 'Nguyên Đán', 'Thanh Khâu', 'Động Đình']
+            'Lô hỏa thuần thanh', 'Nhập mộc tam phân', 'Thông thấu', 'Nhập môn', 'Cửu cửu quy nhất', 'Tiên thiên bát quái', 'Văn Miếu', 'Hùng Vương', 'Nguyên Đán', 'Thanh Khâu', 'Động Đình',
+            'Nhược Mộc']   # 若木（第二章的預告，2026-12-15）
 def vi_nbsp(x):
     if isinstance(x, str):
         for n in VI_NAMES:
@@ -440,6 +472,9 @@ def page(code):
     story = ''.join(f'<p>{esc(p)}</p>' for p in T['story'])
     lang_note = f'<p class="lang-note">{esc(T["lang_note"])}</p>' if T.get('lang_note') else ''
     reading = f'\n  <p class="reading">{esc(T["reading"])}</p>' if T.get('reading') else ''   # 字標底下的漢越讀法（越南文頁）
+    c2 = T['ch2']   # 第二章的預告（2026-12-15）：完整版與聯絡之間一張黑紙；DLC 的商店頁有了（CH2_URL）就換成取得的鈕
+    ch2_cta = f'<a class="btn primary" href="{CH2_URL}">{esc(c2["get"])} ▸</a>' if CH2_URL else f'<span class="badge">{esc(c2["tag"])}</span>'
+    ch2_p = ''.join(f'<p>{esc(x)}</p>' for x in c2['p'])
     banner = json.dumps({c: [t, up + LANGS[c]['dir'] + INK] for c, t in T['banner'].items()}, ensure_ascii=False)
     return f'''<!doctype html>
 <html lang="{code}">
@@ -527,6 +562,17 @@ def page(code):
   <div class="feats">{feats}
   </div>
   <ul class="facts">{facts}</ul>
+</section>
+
+<section id="ch2" class="ch2">
+  <div class="ch2-card">
+    <figure class="ch2-pic"><img src="{a}media/ch2/back.jpg" alt="{esc(c2['alt'])}" loading="lazy" width="840" height="840"><figcaption>{esc(c2['cap'])}</figcaption></figure>
+    <div class="ch2-txt">
+      <h2>{esc(c2['h'])}</h2>
+      {ch2_p}
+      <p class="ch2-cta">{ch2_cta}</p>
+    </div>
+  </div>
 </section>
 
 <section id="contact" class="contact">
