@@ -4,6 +4,7 @@ export async function ranged(req, res) {
   if (res.status !== 200 || res.headers.get('Content-Encoding') || res.headers.get('Content-Range')) return res;
   const head = new Headers(res.headers);
   head.set('Accept-Ranges', 'bytes');
+  head.set('X-Content-Type-Options', 'nosniff');   // _headers 不套經過 worker 的回應，這裡自己加（2026-12-15）
   const want = req.headers.get('Range');
   const ifRange = req.headers.get('If-Range');
   const fresh = !ifRange || ifRange === res.headers.get('ETag') || ifRange === res.headers.get('Last-Modified');

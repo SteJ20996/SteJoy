@@ -12,6 +12,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
+import { execFileSync } from 'node:child_process';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const [demoFile, modules] = process.argv.slice(2);
@@ -48,7 +49,7 @@ for (const [pkg, weights] of FONTS) {
 }
 
 // 頁面
-const LANG_PICK = "<script>/* 從介紹頁點進來帶著 ?lang=：第一次開就是那種語言；玩家在遊戲裡選過的照舊（遊戲把選擇存在 xieyi.lang） */try{var q=new URLSearchParams(location.search).get('lang'),m={'zh-Hant':'hant','zh-Hans':'hans',en:'en',ja:'ja',vi:'en'};if(q&&m[q]&&!localStorage.getItem('xieyi.lang'))localStorage.setItem('xieyi.lang',m[q]);}catch(e){}</script>";
+const LANG_PICK = "<script>/* 從介紹頁點進來帶著 ?lang=：第一次開就是那種語言；玩家在遊戲裡選過的照舊（遊戲把選擇存在 xieyi.lang） */try{var q=new URLSearchParams(location.search).get('lang'),m={'zh-Hant':'hant','zh-Hans':'hans',en:'en',ja:'ja',vi:'en'};if(q&&Object.prototype.hasOwnProperty.call(m,q)&&!localStorage.getItem('xieyi.lang'))localStorage.setItem('xieyi.lang',m[q]);}catch(e){}</script>";
 const title = (/<title>([^<]*)<\/title>/.exec(frag) || [])[1] || '墨畫蒼生 · 試玩';
 let body = frag.replace(/<title>[^<]*<\/title>\s*/, '').replace(/<meta name="claude:[^>]*>\s*/g, '').replace(/<link[^>]*fonts\.(googleapis|gstatic)\.com[^>]*>\s*/g, '');
 if (/fonts\.(googleapis|gstatic)\.com/.test(body.replace(/<script[\s\S]*?<\/script>/g, ''))) stop('頁面裡還有 Google Fonts 的連結沒換掉');
@@ -65,5 +66,6 @@ const out = path.join(ROOT, 'mohuacangsheng', 'play');
 fs.mkdirSync(out, { recursive: true });
 fs.writeFileSync(path.join(out, 'index.html'), page, 'utf8');
 fs.writeFileSync(path.join(out, 'fonts.css'), css, 'utf8');
+execFileSync('python3', [path.join(ROOT, 'tools', 'site', 'harden.py'), path.join(out, 'index.html')], { stdio: 'inherit' });   // 安全加固（2026-12-15）：CSP 與網址守門
 console.log('mohuacangsheng/play/index.html ← ' + path.basename(demoFile) + '（遊戲 ' + ver + '，' + Buffer.byteLength(page) + ' 位元組）');
 console.log('字型：新抄進 assets/fonts/ ' + added + ' 個分片（' + (addedBytes / 1048576).toFixed(1) + ' MB），跟網站共用 ' + shared + ' 個');

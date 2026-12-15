@@ -45,6 +45,19 @@ stejoy.com 的網站：工作室**長風**的首頁（「寫意」系列，選�
 - DLC 的商店頁有了：`build-site.py` 的 `CH2_URL` 填網址再重新產生，「DLC · 敬請期待」換成「在 Steam 取得第二章」的鈕。
 - 檢查：`tools/site/check-intro.cjs` 多二十五項（共 60 項）：五種語言 × 電腦與手機——頂欄有「第二章」、排在聯絡前面、電腦上整排放得下，那一段在完整版與聯絡之間、標題對、圖載得到、電腦上圖左字右、手機上上下排不左右捲；那一段沒有第二章的人名與魔物、黃獸、翻紙、結局（中英日越），整頁沒有識破前藏著的名字與不再用的兩句標語。
 
+## 安全（2026-12-15）
+
+使用者：「請檢查一下網頁是有沒有問題，確保代碼盡量沒有潛在漏洞」。
+- **查過、沒找到問題的**：`site.js`、`home.js`、`litou.js` 的 `innerHTML` 只寫固定字串或頁面本身的內容；網址參數與 localStorage 只當白名單裡的鍵用，不會照它跳轉；worker 切 Range 的數字先過正規表示式、越界回 416、出錯退回原本的回應；README、`tools/`、`worker/`、`wrangler.jsonc`、`.git` 線上都是 404。
+- **找到、修了的**：
+  1. 兩個試玩頁：只給自動測試用的網址參數能蓋掉玩家的存檔。線上實測過：《墨畫蒼生》開 `?autostart=1&over=1`、《力透紙背》開 `?autostart=1`，原本那一局都被換成新局——別人丟一個連結就能清掉存檔。修法是網址守門：`tools/site/harden.py` 在兩個試玩頁的 `<head>` 最前面放一段腳本，遊戲讀網址以前把 `autostart`、`over`、`slot`、`pro`、`tut` 從網址拿掉。遊戲本身：《墨畫蒼生》在遊戲測試庫改成 `over=1` 只在本機有效（等使用者說上線）；《力透紙背》的遊戲還沒改（另一個工作階段在改那個庫），這裡的守門先擋著。
+  2. 回應沒有任何安全標頭：加 `_headers`（`X-Content-Type-Options: nosniff`、`X-Frame-Options: DENY` 與 `frame-ancestors 'none'`（不給別的網站用框架嵌入）、`Referrer-Policy`、`Permissions-Policy`（不要相機、麥克風、位置、付款、USB）、`Cross-Origin-Opener-Policy`、`Strict-Transport-Security`）。經過 worker 的 `/assets/media/*` 不套 `_headers`（Cloudflare 文件寫明），`worker/range.js` 自己加 nosniff。
+  3. 沒有 CSP：`harden.py` 替每一頁在 `<meta charset>` 正後面放一條 `<meta http-equiv="Content-Security-Policy">`：腳本只認同網域的檔與這一頁自己的行內腳本（照內容算 sha256，試玩頁三十幾段），被塞進頁面的 `<script>`、`onerror=` 這類事件屬性、`javascript:` 都不會執行；樣式照舊放行行內（介面與遊戲大量用 `style=`）；圖、影片、字型、連線只認同網域加 `data:`、`blob:`。《力透紙背》試玩頁照遊戲從 Google Fonts 載字型（上面記的例外），頁面裡有那兩個網域的 `<link>` 才放行。試玩頁裡的遊戲有很多 `innerHTML`，又能匯入別人給的存檔檔案：抽查過《墨畫蒼生》遁門的地名（讀檔時照種子重算，塞不進去），沒有逐一證明每個欄位；CSP 是兜底——就算哪裡漏了轉義，塞進去的東西也跑不起來。
+  4. 《墨畫蒼生》試玩頁的 `?lang=`：原本 `?lang=__proto__` 這類也算數（取到物件原型），改成只認自己列的鍵（`hasOwnProperty`）。
+- **庫裡修不到、要在 Cloudflare 後台開的**：`http://stejoy.com/` 直接用明碼回內容，沒有轉到 `https://`（SSL/TLS →「Always Use HTTPS」沒開）。`Strict-Transport-Security` 只對連過一次 https 的瀏覽器有效，第一次打 http 的照舊是明碼。
+- **以後要照的**：頁面裡的行內腳本改了要重跑 `python3 tools/site/harden.py`（不然那段腳本會被自己的 CSP 擋下）——`build-site.py` 產生完會替全站跑，`tools/site/play.mjs`、`tools/litou/play.py` 包完試玩頁也會跑；新加的頁面要叫 `index.html`、放在 `harden.pages()` 找得到的地方。新加外面的來源（字型、影片、分析工具）要先改 `harden.py` 的 `policy()`。
+- **檢查**：`tools/site/check-sec.cjs`（本機 36 項、線上多十八項共 54 項）：全站 17 頁的 CSP 在第一段腳本以前、載入與捲到底（試玩頁另開一局）沒有被擋的東西也沒有報錯、塞進去的 `onerror` 不會執行；兩個試玩頁先存一局再開帶測試參數的網址，存檔不變、參數拿掉了；線上另查每一頁的回應標頭與經過 worker 的影片（206、nosniff）。部署前對線上跑是 0／54，部署後見下一行。介紹頁 `check-intro.cjs`、試玩頁 `check-play.cjs` 加了 CSP 以後照舊全過（60、54）。
+
 ## 越南文（2026-11-12）
 
 使用者：《力透紙背》那一頁先有了越南文，整個 stejoy.com 與《墨畫蒼生》也要加，認真仔細地翻。`LANGS` 多一個 `vi`（`vi/`、`vi/mohuacangsheng/`、`vi/litouzhibei/`），首頁 `home.py`、《墨畫蒼生》`build-site.py` 各多一份 `TEXT['vi']`，其他四語的頁多一顆「VI」、hreflang、sitemap 與「Trang này cũng có bản tiếng Việt」那條提示。

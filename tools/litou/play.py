@@ -65,4 +65,6 @@ page = f'''<!doctype html>
 out = ROOT / 'litouzhibei' / 'play' / 'index.html'
 out.parent.mkdir(parents=True, exist_ok=True)
 out.write_text(page, encoding='utf-8')
+import subprocess   # 安全加固（2026-12-15）：CSP 與網址守門（tools/site/harden.py，README「安全」）
+subprocess.run([sys.executable, str(ROOT / 'tools' / 'site' / 'harden.py'), str(out)], check=True)
 print(out.relative_to(ROOT), len(page.encode()), 'bytes · 遊戲 v' + ver)

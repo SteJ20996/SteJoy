@@ -1,0 +1,12 @@
+# stejoy.com 的回應標頭（2026-12-15，使用者：「請檢查一下網頁是有沒有問題，確保代碼盡量沒有潛在漏洞」；README「安全」）。
+# Cloudflare Workers 的靜態檔照這個檔加標頭，這個檔本身不會被當成網頁給出去。經過 worker 的 /assets/media/*（影片拖進度）不套這裡，
+# 那裡在 worker/range.js 自己加 nosniff。每一頁的 CSP（腳本只認自己的）在頁面的 <meta>（tools/site/harden.py 產生）；
+# 這裡的 Content-Security-Policy 只管 meta 給不了的 frame-ancestors，兩條同時生效。
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Content-Security-Policy: frame-ancestors 'none'
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  Cross-Origin-Opener-Policy: same-origin
+  Strict-Transport-Security: max-age=31536000
