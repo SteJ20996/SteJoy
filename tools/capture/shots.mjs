@@ -13,8 +13,8 @@ export const COMMON = ({ tile, lang, bar }) => {
   // 日、越（韓暫停）的版本：遊戲沒有這幾種介面，錄英文介面（CAP_LANG=en），再把命條的名字、共工的方框、地上飄的字換成那一種語言（CAP_BAR=ja／vi／ko；叫法跟字幕一樣）。
   // 2026-11-17 使用者：對應語言的怪物血條資訊也要改成相應語言
   const BAR = bar ? ({
-    ja: { name: { Fengxi: '封豨', Xiushe: '修蛇', Dafeng: '大風', Gonggong: '共工' }, mode: { Sea: '海', Land: '陸', Sky: '空' }, box: '18px', note: [[/ · alone/, ' · 独力'], [/(\d+) seconds? left/, '残り $1 秒']] },
-    vi: { name: { Fengxi: 'Phong Hy', Xiushe: 'Tu Xà', Dafeng: 'Đại Phong', Gonggong: 'Cộng Công' }, mode: { Sea: 'Biển', Land: 'Đất', Sky: 'Trời' }, note: [[/ · alone/, ' · một mình'], [/(\d+) seconds? left/, 'còn $1 giây']] },
+    ja: { name: { Fengxi: '封豨', Xiushe: '修蛇', Dafeng: '大風', Gonggong: '共工' }, mode: { Sea: '海', Land: '陸', Sky: '空' }, box: '18px', note: [[/alone/, '独力'], [/seconds? left/, '秒 残り']] },
+    vi: { name: { Fengxi: 'Phong Hy', Xiushe: 'Tu Xà', Dafeng: 'Đại Phong', Gonggong: 'Cộng Công' }, mode: { Sea: 'Biển', Land: 'Đất', Sky: 'Trời' }, note: [[/alone/, 'một mình'], [/seconds? left/, 'giây còn lại']] },
     ko: { name: { Fengxi: '봉희', Xiushe: '수사', Dafeng: '대풍', Gonggong: '공공' }, mode: { Sea: '바다', Land: '땅', Sky: '하늘' }, font: '"Gowun Batang", "LXGW WenKai TC", serif' },
   })[bar] : null;
   // 畫布上的字的對照（英文 → 該語言）：sub 字串裡出現就換（長的先換）；exact 整句一樣才換（方位這種短字）；star 是觀星的「英文 · 漢字」標籤，照漢字換。
@@ -40,11 +40,20 @@ export const COMMON = ({ tile, lang, bar }) => {
       if (nm && BAR.name[nm.textContent]) nm.textContent = BAR.name[nm.textContent];
       if (md && BAR.mode[md.textContent]) md.textContent = BAR.mode[md.textContent];
       if (md && BAR.box) md.style.fontSize = BAR.box;
-      const nt = document.getElementById('bossbar-note'); if (nt && BAR.note) { let t = nt.textContent; for (const [re, to] of BAR.note) t = t.replace(re, to); if (t !== nt.textContent) nt.textContent = t; }   // 命條下面那行（第一支預告看得到）
+      const nt = document.getElementById('bossbar-note'); if (nt && BAR.note) { const w = document.createTreeWalker(nt, NodeFilter.SHOW_TEXT); for (let q; (q = w.nextNode());) { let t = q.nodeValue; for (const [re, to] of BAR.note) t = t.replace(re, to); if (t !== q.nodeValue) q.nodeValue = t; } }   // 命條下面那行（第一支預告看得到）
       if (BAR.font) for (const el of [nm, md]) if (el) el.style.fontFamily = BAR.font; };
     new MutationObserver(fix).observe(document.getElementById('bossbar'), { subtree: true, childList: true, characterData: true }); fix();   // 遊戲改了命條的字就換回來（截圖前就換好）
     if (BAR.font) { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'http://127.0.0.1:8126/extra.css'; document.head.appendChild(l); }   // 韓文字型（8126 要給 CORS，見 README）
   }
+  // 2027-01-02 照新介面重錄（遊戲 v0.9.230 起大魔王的血條在左上、電腦版是一個環，v0.9.231 起血少了冒火）：只留 #hud > #bars-top，擺在左上放大；placeBars() 是照五條、衣甲的位置擺的，錄影時那些都藏著，由這裡自己擺
+  // rest 是另外要藏的（例如環旁邊的命數）；__hp(k) 把血擺到剩幾成——要拍出火就給五成以下
+  window.__ring = (zoom, left, top, rest) => {
+    if (g.placeBars) g.placeBars = () => {};
+    const t = document.getElementById('bars-top'), b = document.getElementById('bossbar'); t.classList.add('left'); if (b.parentNode !== t) t.prepend(b);
+    document.getElementById('cine').textContent = 'body > *:not(#world):not(#sky):not(#hud){display:none!important} #hud > *:not(#bars-top){display:none!important} #minibars{display:none!important}'
+      + ' #bars-top{zoom:' + zoom + '!important;left:' + left / zoom + 'px!important;top:' + top / zoom + 'px!important}' + (rest ? ' ' + rest + '{display:none!important}' : '');
+  };
+  window.__hp = (k) => { const e = g.bossEnt(); if (e) e.hp = Math.round((e.max || G.DB[e.type].hp) * k); };
   g.ents.seaP = 0; g.ents.toothP = 0; g.ents.harpyP = 0; g.ents.birdP = 0; g.ents.snuffP = 0;
   w.fogP = 0; w.fogStep = 1e9; g.warnEnabled = false; g.visitsOn = false; w.hailP = 0;
   g.swellP = 0; g.billowP = 0; g.waves = [];   // 遊戲 v0.9.91 起海上會自己起湧、濤（真的隨機，各語言錄出來會不一樣、還會推船）；要的鏡頭自己擺
@@ -255,11 +264,9 @@ export const SHOTS = [
       p.bosses = { '修蛇': { day: 1 }, '封豨': { day: 1 }, '大風': { day: 1 } };
       const z = g.bossZone('共工'); const at = g.nearestTile(z.x + 6, z.y + 4, (x, y) => g.ents.canStand('人', x, y), 20) || [z.x + 6, z.y + 4];
       c.put(at[0], at[1]); p.fx = -1; p.fy = 0;
-      if (g.placeBars) g.placeBars = () => {};   // 2026-12-14：命條留在底下那一塊（遊戲 v0.9.143 起命條蓋到人時會挪到正上方）
       g.startFight('共工', 'none');
       const e = g.bossEnt(); if (e) { Object.assign(e, g.ents.gongFresh('land'), { modeT: 999 }); e.x = e.rx = at[0] - 5; e.y = e.ry = at[1] - 1; g.ents.gongSettle && g.ents.gongSettle(e); }
-      // 2026-12-14 照新畫風重錄：遊戲 v0.9.143 起命條收進 #hud > #bottom > #bars，原本「#hud 底下只留 #bossbar」整條藏掉了；只留 #bars，離底照舊 168 點（底下留給字幕）
-      document.getElementById('cine').textContent = 'body > *:not(#world):not(#sky):not(#hud){display:none!important} #hud > *:not(#bottom){display:none!important} #bottom > *:not(#bars){display:none!important} #minibars{display:none!important} #bottom{bottom:168px!important}';
+      window.__ring(1.7, 56, 20); window.__hp(0.18);   // 兩成以下：旺火
     },
   },
 ];

@@ -17,13 +17,7 @@ export const EXTRA = ({ seed2, bossbar, fx: fxIn, tile }) => {
   p.cour = g.levelAt(36); p.ctrl = true;
   g.ents.dashT = 1e9; g.ents.snuffP = 0;
   const DUR = { '鎢鋼刀': 112, '鎢鋼劍': 112, '鎢鋼戈': 112, '鎢鋼斧': 112, '九閽鳴雷': 199, '燭龍焚溟': 199, '青冥落羽': 199, '彈弓': 80 };
-  if (bossbar) {
-    // 2026-12-14 照新畫風重錄：遊戲 v0.9.143 起命條收進 #hud > #bottom > #bars（蓋到人時 placeBars() 會挪到 #bars-top），原本「#hud 底下只留 #bossbar」整條藏掉了。
-    // 改成只留 #bottom 裡的 #bars、整塊挪到正上方放大一倍半；placeBars() 不讓它挪
-    if (g.placeBars) g.placeBars = () => {};
-    document.getElementById('cine').textContent = 'body > *:not(#world):not(#sky):not(#hud){display:none!important} #hud > *:not(#bottom){display:none!important} #bottom > *:not(#bars){display:none!important} #minibars{display:none!important}'
-      + ' #bottom{top:46px!important;bottom:auto!important} #bars{zoom:1.5} #bossbar-note{display:none!important}';
-  }
+  if (bossbar) window.__ring(1.7, 56, 20, '#bossbar-note :is(.bn-hp, .bn-s)');   // 環在左上（名字與還剩幾息在環裡），下面留給字幕；環旁邊的命數不留
   // ---- 光影（2026-11-16 使用者：短片裡加一些特效，比如更宏觀的光影；好多 Steam 遊戲這麼安排）----
   // 只在錄影時疊在畫面上，遊戲本身不動：雲影（乘）、斜照的光束與閃光（濾色）、四角壓暗（乘）、照時段調色（柔光）；
   // 推鏡照 fx.zoom 慢慢放大格子；重擊（遊戲自己的畫面震動突然變大）時閃一下白。
@@ -314,7 +308,7 @@ export const SHOTS = [
     setup() {
       const c = window.__c, f = window.__f, g = XIEYI.game; c.at(33, 0.45);
       f.arm(['九閽鳴雷', '鎢鋼劍'], '九閽鳴雷');
-      const e = f.fight('封豨', 0, 0, 6, 0, { chargeCD: 0, quakeCD: 99, callCD: 99, eatCD: 99, moveT: 0.15 });
+      const e = f.fight('封豨', 0, 0, 6, 0, { chargeCD: 0, quakeCD: 99, callCD: 99, eatCD: 99, moveT: 0.15 }); window.__hp(0.58);
       f.face(1, 0); window.__e = e;
     },
     frame({ f }) {
@@ -342,7 +336,7 @@ export const SHOTS = [
       f.arm(['鎢鋼劍', '燭龍焚溟'], '鎢鋼劍');
       const z = g.bossZone('修蛇'), [x, y] = f.sea(z.x + 4, z.y + 2, /[湖]/); f.sail(x, y);
       g.startFight('修蛇', 'none');
-      const e = g.bossEnt(); if (e) { const b = f.near(x + 4, y + 1, '修蛇', 6); e.x = e.rx = b[0]; e.y = e.ry = b[1]; Object.assign(e, { diveCD: 99, gapeCD: 99, coilCD: 2.0, under: false, moveT: 0.1 }); }   // 纏舟晚一點，先看船蛇行
+      const e = g.bossEnt(); if (e) { const b = f.near(x + 4, y + 1, '修蛇', 6); e.x = e.rx = b[0]; e.y = e.ry = b[1]; Object.assign(e, { diveCD: 99, gapeCD: 99, coilCD: 2.0, under: false, moveT: 0.1 }); } window.__hp(0.44);   // 纏舟晚一點，先看船蛇行
       f.face(1, 0); window.__e = e;
     },
     frame({ f }) {
@@ -360,7 +354,7 @@ export const SHOTS = [
     setup() {
       const c = window.__c, f = window.__f, g = XIEYI.game, w = g.world; c.at(35, 0.5);
       f.arm(['青冥落羽', '鎢鋼刀'], '青冥落羽');
-      const e = f.fight('大風', 0, 0, -7, 0, { state: 'sky', galeCD: 99, diveCD: 99, whirlCD: 99, sandCD: 99, moveT: 0.3 });
+      const e = f.fight('大風', 0, 0, -7, 0, { state: 'sky', galeCD: 99, diveCD: 99, whirlCD: 99, sandCD: 99, moveT: 0.3 }); window.__hp(0.36);
       const p = g.player;
       for (let x = p.x - 5; x <= p.x - 2; x++) for (let y = p.y - 1; y <= p.y + 1; y++) w.set(x, y, (x + y) % 2 ? '木' : '林');
       for (const [x, y] of [[p.x - 1, p.y - 2], [p.x - 1, p.y + 2]]) w.set(x, y, '磚');
@@ -389,7 +383,7 @@ export const SHOTS = [
     setup() {
       const c = window.__c, f = window.__f, g = XIEYI.game; c.at(60, 0.5);
       g.player.bosses = { '修蛇': { day: 1 }, '封豨': { day: 1 }, '大風': { day: 1 } }; f.arm(['燭龍焚溟', '九閽鳴雷', '青冥落羽'], '燭龍焚溟');
-      const e = f.fight('共工', 6, 4, 6, 1, Object.assign(g.ents.gongFresh('sea'), { modeT: 999, digCD: 0 }));
+      const e = f.fight('共工', 6, 4, 6, 1, Object.assign(g.ents.gongFresh('sea'), { modeT: 999, digCD: 0 })); window.__hp(0.46);
       f.face(1, 0); window.__e = e;
     },
     frame({ f }) {
@@ -408,7 +402,7 @@ export const SHOTS = [
     setup() {
       const c = window.__c, f = window.__f, g = XIEYI.game; c.at(60, 0.5);
       g.player.bosses = { '修蛇': { day: 1 }, '封豨': { day: 1 }, '大風': { day: 1 } }; f.arm(['九閽鳴雷', '燭龍焚溟', '青冥落羽'], '九閽鳴雷');
-      const e = f.fight('共工', 6, 4, 4, 0, Object.assign(g.ents.gongFresh('land'), { modeT: 999, meteorCD: 0.8, buttCD: 2 }));
+      const e = f.fight('共工', 6, 4, 4, 0, Object.assign(g.ents.gongFresh('land'), { modeT: 999, meteorCD: 0.8, buttCD: 2 })); window.__hp(0.3);
       f.face(1, 0); window.__e = e;
     },
     frame({ f }) {
@@ -427,7 +421,7 @@ export const SHOTS = [
     setup() {
       const c = window.__c, f = window.__f, g = XIEYI.game; c.at(60, 0.5);
       g.player.bosses = { '修蛇': { day: 1 }, '封豨': { day: 1 }, '大風': { day: 1 } }; f.arm(['青冥落羽', '九閽鳴雷', '燭龍焚溟'], '青冥落羽');
-      const e = f.fight('共工', 6, 4, 4, -1, Object.assign(g.ents.gongFresh('sky'), { modeT: 999, starCD: 0.2, pressCD: 0.8 }));
+      const e = f.fight('共工', 6, 4, 4, -1, Object.assign(g.ents.gongFresh('sky'), { modeT: 999, starCD: 0.2, pressCD: 0.8 })); window.__hp(0.17);
       f.face(1, -1); window.__e = e;
     },
     frame({ f }) {
