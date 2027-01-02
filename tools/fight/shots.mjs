@@ -308,7 +308,7 @@ export const SHOTS = [
     setup() {
       const c = window.__c, f = window.__f, g = XIEYI.game; c.at(33, 0.45);
       f.arm(['九閽鳴雷', '鎢鋼劍'], '九閽鳴雷');
-      const e = f.fight('封豨', 0, 0, 6, 0, { chargeCD: 0, quakeCD: 99, callCD: 99, eatCD: 99, moveT: 0.15 }); window.__hp(0.58);
+      const e = f.fight('封豨', 0, 0, 6, 0, { chargeCD: 0, quakeCD: 99, callCD: 99, eatCD: 99, moveT: 0.15 }); window.__hp(0.51);
       f.face(1, 0); window.__e = e;
     },
     frame({ f }) {
