@@ -179,7 +179,7 @@ export const SHOTS = [
       if (plan[f]) g.boltWarn(plan[f][0], plan[f][1]);
     },
   },
-  {   // 六、五穀：一塊田，字一筆一筆長出來
+  {   // 六、五穀：一塊田，字一組一組長出來（遊戲 v0.9.236）
     name: 'crops', sec: 6, seed: 7,
     setup() {
       const c = window.__c, g = XIEYI.game, p = g.player, w = g.world; c.at(80, 0.45);

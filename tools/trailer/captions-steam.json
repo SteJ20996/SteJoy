@@ -4,7 +4,7 @@
   "night":   { "zh-Hant": "幾夜過後，魄夜行。點一盞燈，撐過這一夜。", "zh-Hans": "几夜过后，魄夜行。点一盏灯，撑过这一夜。", "en": "A few nights in, the spirits walk. Light a lamp and hold out until dawn.", "ja": "幾夜か過ぎると、魄が夜をさまよう。灯をともして、この夜を越えよう。", "vi": "Vài đêm trôi qua, phách bắt đầu đi đêm. Thắp một ngọn đèn, cầm cự đến sáng." },
   "snow":    { "zh-Hant": "照著節氣過日子：雪、", "zh-Hans": "照着节气过日子：雪、", "en": "Live by the solar terms: snow,", "ja": "節気とともに暮らす。雪、", "vi": "Sống theo tiết khí: tuyết," },
   "thunder": { "zh-Hant": "雷、風、雨。", "zh-Hans": "雷、风、雨。", "en": "thunder, wind and rain.", "ja": "雷、風、雨。", "vi": "sấm, gió, mưa." },
-  "crops":   { "zh-Hant": "種五穀，字一筆一筆長出來。", "zh-Hans": "种五谷，字一笔一笔长出来。", "en": "Sow the five grains and watch them grow, stroke by stroke.", "ja": "五穀を蒔けば、字が一画ずつ育っていく。", "vi": "Gieo ngũ cốc, chữ mọc lên từng nét một." },
+  "crops":   { "zh-Hant": "種五穀，字一天一天長全。", "zh-Hans": "种五谷，字一天一天长全。", "en": "Sow the five grains and watch their characters grow in.", "ja": "五穀を蒔けば、字が日に日に育っていく。", "vi": "Gieo ngũ cốc, chữ lớn lên từng ngày." },
   "zi":      { "zh-Hant": "把偏旁擺對，字就走出字典。", "zh-Hans": "把偏旁摆对，字就走出字典。", "en": "Put the parts in place, and a character steps out of the dictionary.", "ja": "字の部品を正しく置けば、字が字典から歩み出る。", "vi": "Ghép bộ thủ vào đúng chỗ, chữ liền bước ra khỏi tự điển." },
   "gaze":    { "zh-Hant": "夜裡抬頭，認星官。", "zh-Hans": "夜里抬头，认星官。", "en": "At night, look up and learn the stars.", "ja": "夜には空を見上げ、星官を覚える。", "vi": "Đêm xuống, ngẩng đầu nhận mặt các vì sao." },
   "sail":    { "zh-Hant": "膽氣夠了，就造船渡海。", "zh-Hans": "胆气够了，就造船渡海。", "en": "When your courage is enough, build a boat and cross the sea.", "ja": "胆力が十分についたら、舟を造って海を渡る。", "vi": "Khi đã đủ can đảm, hãy đóng thuyền vượt biển." },
