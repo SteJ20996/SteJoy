@@ -79,12 +79,13 @@ if (burn) {
       await page.setContent(`<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="${fonts}">${fontsExtra.map(u => `<link rel="stylesheet" href="${u}">`).join('')}
         <style>html,body{margin:0;width:1920px;height:1080px;background:transparent}
         .band{position:absolute;left:0;right:0;bottom:0;height:300px;background:linear-gradient(to top,rgba(18,14,10,.6),rgba(18,14,10,.32) 45%,rgba(18,14,10,0))}
+        .plate{position:absolute;bottom:66px;height:118px;border-radius:59px;background:rgba(18,14,10,.62);filter:blur(22px)}
         p{position:absolute;left:0;right:0;bottom:92px;margin:0;text-align:center;white-space:nowrap;font:${FONT[L] || '52px/1.3 "LXGW WenKai TC", serif'};
           color:#f6efdf;letter-spacing:${SPACING[L] || '.12em'};text-shadow:0 0 2px #1c1a17,0 0 10px rgba(28,26,23,.85),0 2px 18px rgba(28,26,23,.7)}</style></head>
-        <body>${edit.capBand ? '<div class="band"></div>' : ''}<p>${text.replace(/&/g, '&amp;').replace(/</g, '&lt;')}</p></body></html>`, { waitUntil: 'networkidle' });   // capBand（第二支預告）：字幕底下墊一條由下往上淡的暗帶，淺色的紙上也讀得清楚
+        <body>${edit.capBand ? '<div class="band"></div>' : ''}${edit.capPlate ? '<div class="plate"></div>' : ''}<p>${text.replace(/&/g, '&amp;').replace(/</g, '&lt;')}</p></body></html>`, { waitUntil: 'networkidle' });   // capPlate（第一支，2027-01-02）：字的正後面再墊一塊柔邊的暗底，底下是密密的字海也讀得清楚；capBand（兩支都有）：字幕底下墊一條由下往上淡的暗帶，淺色的紙上也讀得清楚
       const got = await page.evaluate(async () => { const p = document.querySelector('p'), f = getComputedStyle(p).font; await document.fonts.load(f, p.textContent); await document.fonts.ready; return document.fonts.check(f, p.textContent); });   // 有 unicode-range 的字要照這句話的字去載
       if (!got) fontFail.push(L + ' 第' + (k + 1) + '句');
-      await page.evaluate(() => { const p = document.querySelector('p'); let px = parseFloat(getComputedStyle(p).fontSize); const r = () => { const g = document.createRange(); g.selectNodeContents(p); return g.getBoundingClientRect().width; }; while (r() > 1760 && px > 30) { px -= 1; p.style.fontSize = px + 'px'; } });   // 一行放不下（左右各留八十點）就一點一點縮字，不換行
+      await page.evaluate(() => { const p = document.querySelector('p'); let px = parseFloat(getComputedStyle(p).fontSize); const r = () => { const g = document.createRange(); g.selectNodeContents(p); return g.getBoundingClientRect().width; }; while (r() > 1760 && px > 30) { px -= 1; p.style.fontSize = px + 'px'; } const q = document.querySelector('.plate'); if (q) { const w = r() + 110; q.style.width = w + 'px'; q.style.left = (1920 - w) / 2 + 'px'; } });   // 一行放不下（左右各留八十點）就一點一點縮字，不換行
       const f = path.join(dir, `c${k}.png`); await page.screenshot({ path: f, omitBackground: true }); pngs.push(f);
     }
     let g = '', last = '0:v';
