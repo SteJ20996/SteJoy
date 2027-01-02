@@ -8,7 +8,7 @@ export { COMMON } from '../capture/shots.mjs';
 export const PAUSE = true;   // 假時鐘停住、只照幀推（capture.mjs）
 
 export const EXTRA = ({ seed2, bossbar, fx: fxIn, tile }) => {
-  const g = XIEYI.game, w = g.world, p = g.player;
+  const g = XIEYI.game, w = g.world, p = g.player; window.__wild = true;   // 獸不收（COMMON 平常會收掉走近的兇獸）
   let s = (seed2 * 2654435761) >>> 0;   // mulberry32：獸的走位、招式的落點每次錄都一樣
   Math.random = () => { s = (s + 0x6D2B79F5) >>> 0; let t = s; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
   // 「真隨機」（天氣、雨澆燈、掉東西這類，遊戲用 crypto）也定下來，另一條數列、不動到上面那條：不定的話同一個鏡頭重錄，修蛇、大風會岔開（2026-11-17）
