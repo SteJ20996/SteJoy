@@ -1,5 +1,6 @@
 {
   "fade": 0.5,
+  "capBand": true,
   "clips": [
     { "shot": "title",   "from": 0.0, "dur": 4.6 },
     { "shot": "gather",  "from": 0.5, "dur": 4.0 },
