@@ -54,6 +54,8 @@ export const COMMON = ({ tile, lang, bar }) => {
       + ' #bars-top{zoom:' + zoom + '!important;left:' + left / zoom + 'px!important;top:' + top / zoom + 'px!important}' + (rest ? ' ' + rest + '{display:none!important}' : '');
   };
   window.__hp = (k) => { const e = g.bossEnt(); if (e) e.hp = Math.round((e.max || G.DB[e.type].hp) * k); };
+  // 2027-01-02：遊戲後來加的、會自己跑進鏡頭的也關掉——蠱（v0.9.226，會把旁邊的字弄「惑」、地上一片紫）、第三夜探路的魄（v0.9.223）、先去見玄武與「下一步換了」的字條（v0.9.235）
+  g.guOn = false; g.scoutOn = false; g.xuanOn = false; g.nextSayOn = false; g.ents.list = g.ents.list.filter(e => e.type !== '蠱');
   g.ents.seaP = 0; g.ents.toothP = 0; g.ents.harpyP = 0; g.ents.birdP = 0; g.ents.snuffP = 0;
   w.fogP = 0; w.fogStep = 1e9; g.warnEnabled = false; g.visitsOn = false; w.hailP = 0;
   g.swellP = 0; g.billowP = 0; g.waves = [];   // 遊戲 v0.9.91 起海上會自己起湧、濤（真的隨機，各語言錄出來會不一樣、還會推船）；要的鏡頭自己擺
