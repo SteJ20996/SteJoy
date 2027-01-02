@@ -14,7 +14,8 @@ export const COMMON = ({ tile, lang, bar }) => {
   // 2026-11-17 使用者：對應語言的怪物血條資訊也要改成相應語言
   const BAR = bar ? ({
     ja: { name: { Fengxi: '封豨', Xiushe: '修蛇', Dafeng: '大風', Gonggong: '共工' }, mode: { Sea: '海', Land: '陸', Sky: '空' }, box: '18px', note: [[/alone/, '独力'], [/seconds? left/, '秒 残り']] },
-    vi: { name: { Fengxi: 'Phong Hy', Xiushe: 'Tu Xà', Dafeng: 'Đại Phong', Gonggong: 'Cộng Công' }, mode: { Sea: 'Biển', Land: 'Đất', Sky: 'Trời' }, note: [[/alone/, 'một mình'], [/seconds? left/, 'giây còn lại']] },
+    vi: { name: { Fengxi: 'Phong Hy', Xiushe: 'Tu Xà', Dafeng: 'Đại Phong', Gonggong: 'Cộng Công' }, mode: { Sea: 'Biển', Land: 'Đất', Sky: 'Trời' }, note: [[/alone/, 'một mình'], [/seconds? left/, 'giây còn lại']], long: '12.5px' },   // long：電腦版的環裡，兩個詞的名字（Cộng Công、Phong Hy、Đại Phong）照原本的字級會折成兩行、壓到時間——不折行、縮到這個字級（2027-01-02）
+  
     ko: { name: { Fengxi: '봉희', Xiushe: '수사', Dafeng: '대풍', Gonggong: '공공' }, mode: { Sea: '바다', Land: '땅', Sky: '하늘' }, font: '"Gowun Batang", "LXGW WenKai TC", serif' },
   })[bar] : null;
   // 畫布上的字的對照（英文 → 該語言）：sub 字串裡出現就換（長的先換）；exact 整句一樣才換（方位這種短字）；star 是觀星的「英文 · 漢字」標籤，照漢字換。
@@ -38,6 +39,7 @@ export const COMMON = ({ tile, lang, bar }) => {
   if (BAR) {
     const fix = () => { const nm = document.getElementById('bossbar-name'), md = document.getElementById('bossbar-mode');
       if (nm && BAR.name[nm.textContent]) nm.textContent = BAR.name[nm.textContent];
+      if (nm && BAR.long) { nm.style.whiteSpace = 'nowrap'; nm.style.fontSize = nm.textContent.length > 6 ? BAR.long : ''; }
       if (md && BAR.mode[md.textContent]) md.textContent = BAR.mode[md.textContent];
       if (md && BAR.box) md.style.fontSize = BAR.box;
       const nt = document.getElementById('bossbar-note'); if (nt && BAR.note) { const w = document.createTreeWalker(nt, NodeFilter.SHOW_TEXT); for (let q; (q = w.nextNode());) { let t = q.nodeValue; for (const [re, to] of BAR.note) t = t.replace(re, to); if (t !== q.nodeValue) q.nodeValue = t; } }   // 命條下面那行（第一支預告看得到）
